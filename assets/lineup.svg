@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#43bde8"/><stop offset="0.65" stop-color="#8fd6ef"/><stop offset="1" stop-color="#f6dfae"/>
+    </linearGradient>
+    <filter id="paint" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="14"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <g filter="url(#paint)">
+    <g transform="translate(150,110)"><ellipse cx="0" cy="12" rx="130" ry="28" fill="#a8d9ee"/><ellipse cx="-40" cy="-4" rx="60" ry="28" fill="#fff"/><ellipse cx="30" cy="-12" rx="58" ry="32" fill="#fff"/></g>
+    <g transform="translate(800,80)"><ellipse cx="0" cy="12" rx="160" ry="30" fill="#a8d9ee"/><ellipse cx="-60" cy="-2" rx="66" ry="28" fill="#fff"/><ellipse cx="20" cy="-16" rx="72" ry="36" fill="#fff"/><ellipse cx="90" cy="2" rx="50" ry="24" fill="#f4fbfe"/></g>
+    <g transform="translate(1430,150)"><ellipse cx="0" cy="12" rx="130" ry="28" fill="#a8d9ee"/><ellipse cx="-40" cy="-4" rx="60" ry="28" fill="#fff"/><ellipse cx="35" cy="-10" rx="55" ry="30" fill="#fff"/></g>
+    <g transform="translate(420,250)"><ellipse cx="0" cy="10" rx="90" ry="22" fill="#a8d9ee"/><ellipse cx="-20" cy="-4" rx="48" ry="22" fill="#fff"/><ellipse cx="30" cy="0" rx="38" ry="18" fill="#f4fbfe"/></g>
+    <g transform="translate(1200,300)"><ellipse cx="0" cy="10" rx="100" ry="22" fill="#a8d9ee"/><ellipse cx="-25" cy="-4" rx="50" ry="22" fill="#fff"/><ellipse cx="35" cy="0" rx="40" ry="18" fill="#f4fbfe"/></g>
+  </g>
+
+  <g stroke="#111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+
+  <!-- ============ 1. DON BRER (boss rabbit) ============ -->
+  <g transform="translate(200,0)">
+    <path d="M-62 480 C-100 380 -92 250 -58 222 C-28 204 -12 300 -22 480 Z" fill="#ece7de"/>
+    <path d="M-52 445 C-76 370 -72 285 -54 258 C-40 272 -36 360 -38 445 Z" fill="#e9a3a8" stroke="none"/>
+    <path d="M20 480 C14 385 30 300 62 270 C92 245 142 250 152 282 C122 286 92 300 77 332 C62 372 57 425 60 480 Z" fill="#ece7de"/>
+    <path d="M36 445 C36 382 52 322 77 296 C97 281 120 276 132 282 C102 296 72 330 62 370 C54 402 50 425 50 445 Z" fill="#e9a3a8" stroke="none"/>
+    <!-- suit -->
+    <path d="M-190 1000 C-180 820 -130 700 -60 680 L60 680 C130 700 180 820 190 1000 Z" fill="#26262e"/>
+    <path d="M120 720 C160 780 180 880 190 1000 L110 1000 C125 900 130 800 120 720 Z" fill="#17171c" stroke="none"/>
+    <path d="M-52 682 L0 810 L52 682 Z" fill="#fff"/>
+    <path d="M-60 680 L-8 815 L-58 765 L-105 722 Z" fill="#3a3a46"/>
+    <path d="M60 680 L8 815 L58 765 L105 722 Z" fill="#3a3a46"/>
+    <path d="M-42 690 C-30 770 30 770 42 690" fill="none" stroke="#111" stroke-width="13"/>
+    <path d="M-42 690 C-30 770 30 770 42 690" fill="none" stroke="#f2c230" stroke-width="7" stroke-dasharray="10 5"/>
+    <!-- head -->
+    <ellipse cx="0" cy="565" rx="102" ry="112" fill="#ece7de"/>
+    <path d="M40 460 C85 480 102 520 102 565 C102 625 70 670 20 677 C60 640 72 600 70 560 C68 515 60 480 40 460 Z" fill="#c9c1b2" stroke="none"/>
+    <ellipse cx="0" cy="565" rx="102" ry="112" fill="none"/>
+    <path d="M-70 500 C-62 480 -45 470 -30 466" fill="none" stroke="#fff" stroke-width="8"/>
+    <!-- muzzle -->
+    <circle cx="-26" cy="612" r="32" fill="#fff" stroke-width="4"/>
+    <circle cx="26" cy="612" r="32" fill="#fff" stroke-width="4"/>
+    <path d="M-15 588 L15 588 L0 604 Z" fill="#e57f8a" stroke-width="4"/>
+    <path d="M-48 632 C-25 648 25 646 55 622" fill="none" stroke-width="4"/>
+    <rect x="-13" y="640" width="26" height="22" rx="3" fill="#fff" stroke-width="4"/>
+    <path d="M0 640 L0 662" stroke-width="3"/>
+    <path d="M-60 600 L-110 590 M-60 612 L-112 614 M60 600 L110 590 M60 612 L112 614" stroke-width="3"/>
+    <!-- shades -->
+    <path d="M-92 535 L92 535" stroke-width="7"/>
+    <rect x="-86" y="526" width="74" height="44" rx="14" fill="#141414"/>
+    <rect x="12" y="526" width="74" height="44" rx="14" fill="#141414"/>
+    <path d="M-70 538 L-50 538 M28 538 L48 538" stroke="#fff" stroke-width="4" opacity="0.85"/>
+  </g>
+
+  <!-- ============ 2. SLOW TERRY (HODL turtle) ============ -->
+  <g transform="translate(600,0)">
+    <ellipse cx="0" cy="880" rx="205" ry="190" fill="#8a6a3a"/>
+    <path d="M-150 760 L-90 720 L-60 800 L-120 850 Z M150 760 L90 720 L60 800 L120 850 Z" fill="#a8844c" stroke-width="4"/>
+    <path d="M-150 1000 C-140 830 -100 745 -50 722 L50 722 C100 745 140 830 150 1000 Z" fill="#6fbf73"/>
+    <path d="M-92 1000 C-96 875 -70 785 0 776 C70 785 96 875 92 1000 Z" fill="#ecd67e"/>
+    <path d="M-88 840 L88 840 M-94 910 L94 910 M-95 975 L95 975" stroke-width="4"/>
+    <rect x="-40" y="610" width="80" height="130" fill="#6fbf73" stroke="none"/>
+    <path d="M-40 610 L-40 730 M40 610 L40 730" />
+    <path d="M10 620 L40 620 L40 725 L20 725 Z" fill="#4f9a55" stroke="none"/>
+    <ellipse cx="0" cy="570" rx="98" ry="86" fill="#6fbf73"/>
+    <path d="M45 495 C85 512 98 540 98 570 C98 620 60 652 15 656 C55 625 66 595 62 565 C58 535 55 512 45 495 Z" fill="#4f9a55" stroke="none"/>
+    <ellipse cx="0" cy="570" rx="98" ry="86" fill="none"/>
+    <!-- beanie -->
+    <path d="M-96 548 C-98 440 98 440 96 548 Z" fill="#d9533b"/>
+    <rect x="-104" y="520" width="208" height="34" rx="12" fill="#b8402b"/>
+    <path d="M-60 520 L-60 554 M-20 520 L-20 554 M20 520 L20 554 M60 520 L60 554" stroke-width="3"/>
+    <circle cx="0" cy="448" r="20" fill="#f3eee4"/>
+    <!-- sleepy eyes -->
+    <ellipse cx="-36" cy="590" rx="24" ry="17" fill="#fff"/>
+    <ellipse cx="36" cy="590" rx="24" ry="17" fill="#fff"/>
+    <circle cx="-32" cy="596" r="7" fill="#111"/><circle cx="40" cy="596" r="7" fill="#111"/>
+    <path d="M-61 591 C-60 568 -12 568 -11 591 Z" fill="#6fbf73"/>
+    <path d="M11 591 C12 568 60 568 61 591 Z" fill="#6fbf73"/>
+    <path d="M-22 628 C-8 636 10 636 26 624" fill="none"/>
+    <!-- mug -->
+    <rect x="88" y="745" width="72" height="84" rx="6" fill="#fff"/>
+    <path d="M160 765 C190 765 190 810 160 810" fill="none" stroke-width="7"/>
+    <text x="124" y="795" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="20" fill="#111" stroke="none">HODL</text>
+    <path d="M105 735 C100 720 112 712 108 700 M135 735 C130 720 142 712 138 700" fill="none" stroke="#fff" stroke-width="4" opacity="0.9"/>
+    <ellipse cx="124" cy="842" rx="42" ry="22" fill="#6fbf73"/>
+  </g>
+
+  <!-- ============ 3. HOPPER (degen hare, crying-Wojak face) ============ -->
+  <g transform="translate(1000,0)">
+    <!-- red candles behind -->
+    <g stroke-width="4">
+      <path d="M130 330 L130 470" /><rect x="116" y="350" width="28" height="90" fill="#e5484d"/>
+      <path d="M175 420 L175 560" /><rect x="161" y="440" width="28" height="95" fill="#e5484d"/>
+      <path d="M-160 380 L-160 500" /><rect x="-174" y="395" width="28" height="80" fill="#e5484d"/>
+    </g>
+    <path d="M-55 490 C-115 455 -175 470 -182 525 C-150 512 -108 508 -55 528 Z" fill="#c89a6a"/>
+    <path d="M-62 500 C-110 478 -150 485 -165 510 C-135 505 -100 505 -62 515 Z" fill="#e9a3a8" stroke="none"/>
+    <path d="M55 490 C115 455 175 470 182 525 C150 512 108 508 55 528 Z" fill="#a57a4e"/>
+    <!-- hoodie -->
+    <path d="M-190 1000 C-180 820 -130 705 -60 685 L60 685 C130 705 180 820 190 1000 Z" fill="#8d97a6"/>
+    <path d="M120 725 C160 785 180 880 190 1000 L110 1000 C125 900 130 800 120 725 Z" fill="#6f7888" stroke="none"/>
+    <path d="M-80 678 C-70 745 70 745 80 678" fill="#7a8494"/>
+    <path d="M-25 735 L-30 830 M25 735 L30 830" stroke-width="4"/>
+    <!-- head -->
+    <ellipse cx="0" cy="575" rx="102" ry="112" fill="#c89a6a"/>
+    <path d="M40 470 C85 490 102 530 102 575 C102 635 70 680 20 687 C60 650 72 610 70 570 C68 525 60 490 40 470 Z" fill="#a57a4e" stroke="none"/>
+    <ellipse cx="0" cy="575" rx="102" ry="112" fill="none"/>
+    <!-- wojak-style crying -->
+    <path d="M-72 532 L-22 512 M72 532 L22 512" stroke-width="6"/>
+    <ellipse cx="-40" cy="555" rx="24" ry="15" fill="#fff" stroke="#c0392b" stroke-width="5"/>
+    <ellipse cx="40" cy="555" rx="24" ry="15" fill="#fff" stroke="#c0392b" stroke-width="5"/>
+    <circle cx="-38" cy="557" r="6" fill="#111" stroke="none"/><circle cx="38" cy="557" r="6" fill="#111" stroke="none"/>
+    <path d="M-48 572 C-55 600 -46 625 -58 665" fill="none" stroke="#6ec3f0" stroke-width="11"/>
+    <path d="M48 572 C55 600 46 625 58 665" fill="none" stroke="#6ec3f0" stroke-width="11"/>
+    <path d="M-12 590 L12 590 L0 603 Z" fill="#e57f8a" stroke-width="4"/>
+    <path d="M-40 650 C-25 618 25 618 40 650 C28 672 -28 672 -40 650 Z" fill="#6b1f1f"/>
+    <path d="M-30 636 C-15 626 15 626 30 636" fill="none" stroke="#fff" stroke-width="7"/>
+  </g>
+
+  <!-- ============ 4. BRER SHELL (turtle in rabbit hoodie, logo fusion) ============ -->
+  <g transform="translate(1400,0)">
+    <ellipse cx="0" cy="880" rx="208" ry="165" fill="#8a6a3a"/>
+    <path d="M-160 770 L-110 735 L-80 800 L-130 845 Z M160 770 L110 735 L80 800 L130 845 Z" fill="#a8844c" stroke-width="4"/>
+    <!-- hood ears -->
+    <path d="M-72 480 C-104 370 -88 262 -56 246 C-30 250 -24 360 -30 470 Z" fill="#1f1f22"/>
+    <path d="M-60 450 C-80 375 -72 300 -56 278 C-44 300 -42 370 -44 450 Z" fill="#f1f1ee" stroke="none"/>
+    <path d="M30 470 C24 360 34 262 62 246 C92 258 102 370 72 480 Z" fill="#1f1f22"/>
+    <path d="M44 450 C42 370 48 300 60 278 C76 300 84 375 64 450 Z" fill="#f1f1ee" stroke="none"/>
+    <!-- hoodie body -->
+    <path d="M-185 1000 C-175 825 -130 712 -60 690 L60 690 C130 712 175 825 185 1000 Z" fill="#1f1f22"/>
+    <circle cx="0" cy="860" r="46" fill="#f1f1ee"/>
+    <text x="0" y="874" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="34" fill="#1f1f22" stroke="none">DB</text>
+    <!-- hood -->
+    <ellipse cx="0" cy="575" rx="126" ry="130" fill="#1f1f22"/>
+    <path d="M60 470 C105 500 126 540 126 575 C126 640 90 690 40 702 C90 660 100 610 96 570 C92 530 80 495 60 470 Z" fill="#111114" stroke="none"/>
+    <path d="M-95 520 C-85 490 -65 470 -40 462" fill="none" stroke="#55555c" stroke-width="7"/>
+    <!-- face -->
+    <ellipse cx="0" cy="592" rx="84" ry="86" fill="#6fbf73"/>
+    <path d="M40 520 C72 540 84 565 84 592 C84 640 55 672 15 677 C50 645 60 615 58 590 C56 560 52 535 40 520 Z" fill="#4f9a55" stroke="none"/>
+    <!-- smug eyes -->
+    <ellipse cx="-32" cy="585" rx="21" ry="15" fill="#fff"/>
+    <ellipse cx="32" cy="585" rx="21" ry="15" fill="#fff"/>
+    <circle cx="-26" cy="589" r="7" fill="#111"/><circle cx="38" cy="589" r="7" fill="#111"/>
+    <path d="M-54 586 C-53 566 -11 566 -10 586 Z" fill="#6fbf73"/>
+    <path d="M10 583 C11 568 53 568 54 583 Z" fill="#6fbf73"/>
+    <path d="M14 556 L52 548" stroke-width="5"/>
+    <path d="M-22 630 C-2 640 22 634 36 616" fill="none"/>
+    <!-- chain -->
+    <path d="M-50 695 C-35 760 35 760 50 695" fill="none" stroke="#111" stroke-width="13"/>
+    <path d="M-50 695 C-35 760 35 760 50 695" fill="none" stroke="#f2c230" stroke-width="7" stroke-dasharray="10 5"/>
+  </g>
+  </g>
+
+  <!-- labels -->
+  <g font-family="Arial Black, Arial, sans-serif" font-weight="900" text-anchor="middle">
+    <g transform="translate(200,940)"><rect x="-150" y="-34" width="300" height="56" rx="10" fill="#fff" stroke="#111" stroke-width="5"/><text y="6" font-size="28" fill="#111">1 · DON BRER</text></g>
+    <g transform="translate(600,940)"><rect x="-150" y="-34" width="300" height="56" rx="10" fill="#fff" stroke="#111" stroke-width="5"/><text y="6" font-size="28" fill="#111">2 · SLOW TERRY</text></g>
+    <g transform="translate(1000,940)"><rect x="-150" y="-34" width="300" height="56" rx="10" fill="#fff" stroke="#111" stroke-width="5"/><text y="6" font-size="28" fill="#111">3 · HOPPER</text></g>
+    <g transform="translate(1400,940)"><rect x="-150" y="-34" width="300" height="56" rx="10" fill="#fff" stroke="#111" stroke-width="5"/><text y="6" font-size="28" fill="#111">4 · BRER SHELL</text></g>
+  </g>
+</svg>
