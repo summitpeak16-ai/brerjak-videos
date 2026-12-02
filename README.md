@@ -26,6 +26,7 @@ sh setup.sh            # copies pipeline to /home/claude/short, assets, converts
 - `ep_wins.py` — `chad()` character, `room_shell/box/poly` iso helpers, `street`, `rain`, `eyes_closeup`, `boardwalk`, `jak_stand`, `gold_chain`.
 - `ep_9to5.py` — **reference episode** (ep01): office, boss, toilet, subway, 3am, calendar montage, gold phone, quit, penthouse
   (`B._render_frame(T)` scenes from the Part-3 neon penthouse), `hud()`, `banner()`, `pop()` text, render plan + 12 fps hold logic.
+- `detail.py` — set dressing: posters/cracks/windows/string lights on walls, clutter (pizza, cans, ramen, laundry, roach), office props (NPC coworkers, cooler, printer, plants, clock, fluorescent lights) and FOREGROUND layers (`studio_fg`, `office_fg`). Every location must be this full.
 - `build_part3.py` — penthouse scenes/frames (`frame()` applies the hand-drawn filter). Env: `YETI=1 PRO=1 LUMINOUS=1 NOTEXT=1`.
 
 ## Make an episode
@@ -36,4 +37,4 @@ sh setup.sh            # copies pipeline to /home/claude/short, assets, converts
 4. Commit to `episodes/epNN-<slug>.mp4` and `pipeline/ep_<slug>.py`.
 
 ## Episodes
-- ep01 — 9-5 to millionaire (alarm, cubicle, toilet trading, subway, 3am, calendar, $CARROT gold, I QUIT, penthouse, boardwalk)
+- ep01 — 2026-12-02 — POV: you trade on the toilet at your 9-5 (alarm, cubicle, toilet trading, subway, 3am, calendar, $CARROT gold, I QUIT, penthouse, boardwalk)

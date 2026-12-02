@@ -9,6 +9,7 @@ import protos as PR
 import anatomy as AN
 import ep2 as E2
 import ep_wins as W
+import detail as DT
 from PIL import Image
 
 P, sface, INK = B.P, B.sface, "#111"
@@ -83,13 +84,19 @@ def boss(mood="yell", arm=None, t=0.0):
         s += '<ellipse cx="0" cy="-510" rx="14" ry="20" fill="#7a1530" stroke="#111" stroke-width="4"/>'
     return s
 
-def office_room():
+def office_room(t=0.0):
     s = W.room_shell("#5f6670", "#8f99a3", "#7d8791")
-    for v in range(80, 900, 130):                                          # ceiling-light panels on the wall
-        a = P(0, v, 600); s += f'<rect x="{a[0]:.0f}" y="{a[1] - 30:.0f}" width="60" height="18" fill="#e8f0ff" opacity="0.6"/>'
-    s += poly([P(0, 520, 300), P(0, 720, 300), P(0, 720, 420), P(0, 520, 420)], "#e8e8e8")
-    X, Y = P(0, 540, 330)
-    s += (f'<text transform="matrix(0.857,0.514,0,1,{X:.0f},{Y:.0f})" font-family="Arial Black" font-size="30" fill="#c0392b">SYNERGY</text>')
+    for k in range(0, 1000, 60):                                           # carpet tiles
+        a, b = P(k, 0, 0), P(k, 1000, 0)
+        s += f'<path d="M{a[0]:.0f} {a[1]:.0f} L{b[0]:.0f} {b[1]:.0f}" stroke="#565c66" stroke-width="2"/>'
+    s += DT.window_rw(80, 380, 330, 560, night=False)
+    s += DT.poster_lw(520, 720, 330, 480, "#e8e8e8", ("SYNERGY",), "#c0392b", 34)
+    s += DT.poster_lw(260, 420, 330, 500, "#bfe3ff", ("HANG IN", "THERE"), "#111", 28)
+    s += DT.poster_rw(450, 640, 330, 480, "#ffe14d", ("EMPLOYEE OF", "THE MONTH:", "NOT YOU"), "#111", 20)
+    s += DT.wall_clock(*P(0, 760, 480), t)
+    s += DT.fluorescent(300, 60, t) + DT.fluorescent(760, 120, t, flick=True)
+    s += DT.water_cooler(*P(80, 760), t) + DT.printer(*P(90, 600), t) + DT.plant(*P(60, 900), 0.9, dead=True)
+    s += DT.npc_cubicle(250, 900, t, 1, 0.8) + DT.npc_cubicle(420, 830, t, 2, 0.8) + DT.npc_cubicle(900, 1020, t, 3, 0.8)
     s += box(150, 520, 150, 170, 0, 230, "#b8a98e", "#9c8e75", "#ab9c82")      # cubicle wall
     s += box(150, 170, 170, 600, 0, 230, "#b8a98e", "#9c8e75", "#ab9c82")
     return s
@@ -101,16 +108,30 @@ def desk_front(x, y, monitor="sheet"):
           f'<rect x="{x + 114}" y="{y - 70}" width="22" height="30" fill="#2b2b35"/></g>')
     s += (f'<g stroke="#111" stroke-width="4"><rect x="{x - 200}" y="{y - 110}" width="120" height="70" fill="#f4f4f4"/>'
           f'<rect x="{x - 196}" y="{y - 140}" width="112" height="30" fill="#ececec"/></g>')          # paper stacks
+    s += DT.sticky(x + 50, y - 196, -8) + DT.sticky(x + 170, y - 190, 6, "#ff8fb1") + DT.sticky(x + 120, y - 196, 3, "#39ff88")
+    s += (f'<g stroke="#111" stroke-width="4"><path d="M{x - 40} {y - 90} L{x - 4} {y - 90} L{x - 8} {y - 40} L{x - 36} {y - 40} Z" fill="#ffffff"/>'
+          f'<path d="M{x - 4} {y - 80} C{x + 14} {y - 80} {x + 14} {y - 56} {x - 6} {y - 56}" fill="none"/></g>'
+          f'<text x="{x - 22}" y="{y - 58}" text-anchor="middle" font-family="Arial Black" font-size="11" fill="#111">#1 DAD</text>')
     return s
 
-def tiny_room(night=False):
+def tiny_room(night=False, t=0.0):
     s = W.room_shell("#4f4842", "#6d6259", "#5f554d", boards="#433d37")
-    s += poly([P(0, 200, 320), P(0, 420, 320), P(0, 420, 520), P(0, 200, 520)], "#0f1430" if night else "#3a4a6a")
+    s += DT.window_rw(150, 420, 300, 540, night=True)
+    s += DT.poster_lw(330, 520, 330, 560, "#f2c230", ("LAMBO", "SOON"), "#111", 34)
+    s += DT.poster_lw(560, 700, 300, 470, "#ffffff", ("HODL",), "#c0392b", 38)
+    s += DT.poster_lw(120, 260, 360, 520, "#1d1d24", ("TO THE", "MOON"), "#39ff88", 28)
+    s += DT.poster_rw(470, 620, 300, 460, "#e8e8e8", ("RENT", "DUE!!"), "#c0392b", 30)
+    s += DT.crack_lw(760, 720, 5, 1) + DT.crack_lw(250, 820, 4, 7) + DT.crack_rw(660, 760, 5, 3)
+    s += DT.string_lights([P(0, 0, 640), P(0, 300, 660), P(0, 620, 640)], t)
+    s += DT.string_lights([P(0, 0, 640), P(350, 0, 660), P(800, 0, 640)], t + 1)
     s += box(300, 520, 40, 380, 0, 34, "#d9d2c4", "#b9b1a2", "#c9c1b2")      # mattress on the floor
     s += box(300, 380, 50, 130, 34, 50, "#eeeeee", "#cfcfcf", "#dedede")      # pillow
-    for k, (u, v) in enumerate([(620, 120), (660, 200), (600, 260), (700, 330), (640, 420)]):   # pizza boxes / cans
-        x, y = P(u, v)
-        s += W.can(x, y) if k % 2 else box(u, u + 80, v, v + 80, 0, 10, "#d8c49c", "#b8a47c", "#c8b48c")
+    s += box(40, 160, 600, 700, 0, 120, "#e8e8e8", "#c9c9c9", "#d9d9d9")      # mini fridge
+    s += DT.pizza_stack(600, 120, 4) + DT.can_pyramid(700, 330, 3) + DT.laundry(560, 560) + DT.laundry(820, 200, 9)
+    s += DT.ramen(500, 460) + DT.ramen(520, 500) + DT.ramen(760, 520)
+    s += W.can(*P(640, 420)) + W.can(*P(860, 420))
+    s += DT.roach(*P(780, 700), t)
+    s += DT.bulb(540, 420, t, flicker=True)
     return s
 
 def subway_bg(t):
@@ -130,6 +151,22 @@ def subway_bg(t):
               '<circle cx="0" cy="-30" r="62" fill="#d9d9d9"/><path d="M-20 -40 L-8 -40 M8 -40 L20 -40" stroke-width="5"/>'
               '<path d="M-14 -4 L14 -4" stroke-width="5"/></g>')
     s += '<path d="M-100 330 L1200 330" stroke="#c9ced6" stroke-width="14"/>'
+    ads = [("GET RICH QUICK", "#ffe14d"), ("INJURED? 1-800-REKT", "#ffffff"), ("$CARROT ICO", "#39ff88"), ("HAIR LOSS?", "#bfe3ff")]
+    for k, (txt, c) in enumerate(ads):
+        x = -60 + k * 300
+        s += f'<rect x="{x}" y="350" width="270" height="60" fill="{c}" stroke="#111" stroke-width="5"/>'
+        s += f'<text x="{x + 135}" y="390" text-anchor="middle" font-family="Arial Black" font-size="22" fill="#111">{txt}</text>'
+    for x in (240, 820):
+        s += f'<path d="M{x} 330 L{x} 1540" stroke="#111" stroke-width="22"/><path d="M{x} 330 L{x} 1540" stroke="#f2c230" stroke-width="12"/>'
+    s += ('<g transform="translate(860,1120)" stroke="#111" stroke-width="5"><rect x="-70" y="-60" width="140" height="100" fill="#f4f1ea"/>'
+          '<text x="0" y="-20" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="18" fill="#111" stroke="none">MARKETS</text>'
+          '<text x="0" y="6" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="18" fill="#c0392b" stroke="none">CRASH</text></g>')
+    s += '<text x="420" y="1090" font-family="Arial Black" font-size="40" fill="#ffffff" stroke="#111" stroke-width="4" paint-order="stroke">zzz</text>'
+    for k, x in enumerate((120, 360, 700, 980)):
+        s += W.can(x, 1700 + 30 * (k % 2))
+    rx = (t * 600) % 1400 - 200
+    s += (f'<g transform="translate({rx:.0f},1820)" stroke="#111" stroke-width="4"><ellipse rx="40" ry="20" fill="#6b6b75"/>'
+          '<circle cx="38" cy="-6" r="14" fill="#6b6b75"/><path d="M-40 0 C-80 0 -90 -20 -110 -10" fill="none" stroke-width="4"/></g>')
     return s
 
 def phone_gold(t):
@@ -169,18 +206,18 @@ def calendar(t, d):
 
 # ---------------- shots ----------------
 def sh_alarm(t, d):          # 5:00 AM - smashes the alarm
-    body = tiny_room()
+    body = tiny_room(t=t)
     x, y = P(330, 200, 34)
     hit = t > d * 0.55
     arm = ((80, -240), (120, -360)) if not hit else ((110, -200), (150, -120))
     jak = W.jak_stand("deadpan", x + 40, y + 40, 0.9, arms=[((-80, -196), (-80, -100)), arm])
     cx, cy = P(330, 420, 0)
     clock = alarm_clock(cx + 40, cy - 10, t, ringing=not hit, broken=hit)
-    return finish(B.frame(body + jak + clock, "", zoom=1.05, zc=(520, 960)), 47.12, "#9aa3c7", False)
+    return finish(B.frame(body + jak + clock + DT.studio_fg(t), "", zoom=1.05, zc=(520, 960)), 47.12, "#9aa3c7", False)
 
 def sh_cubicle(t, d):        # trading under the desk... boss catches him
     caught = t > d * 0.5
-    body = office_room()
+    body = office_room(t)
     face = "alert" if caught else "smirk"
     jak = CH.jak_seated(sface(face), [((-96, -200), (-40, -120)), ((96, -200), (40, -120))], x=560, y=1180, sc=1.0,
                          top=(CH.sweat(4, t) if caught else ""))
@@ -193,7 +230,7 @@ def sh_cubicle(t, d):        # trading under the desk... boss catches him
     bx = 940 if caught else 1400
     bossg = CH.wrap(boss("yell", arm=((-120, -420), (-210, -470))), bx, 1220, 0.78) if caught else ""
     yell = pop("WHERE'S MY REPORT?!", 620, 640, 54, "#ffffff", -4) if caught else ""
-    return finish(B.frame(body + jak + glow + desk + bossg + papers, yell, shake=5 * math.sin(t * 60) if caught else 0), 47.12, "#9aa3c7", False)
+    return finish(B.frame(body + jak + glow + desk + bossg + papers + DT.office_fg(t), yell, shake=5 * math.sin(t * 60) if caught else 0), 47.12, "#9aa3c7", False)
 
 def sh_toilet(t, d):         # lunch break: trading on the toilet
     s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#9fb3a8"/>'
@@ -205,6 +242,20 @@ def sh_toilet(t, d):         # lunch break: trading on the toilet
     s += ('<g stroke="#111" stroke-width="7"><path d="M400 1560 L680 1560 L640 1760 L440 1760 Z" fill="#f4f4f4"/>'
           '<ellipse cx="540" cy="1520" rx="200" ry="60" fill="#ffffff"/><rect x="420" y="1240" width="240" height="250" rx="20" fill="#f4f4f4"/></g>')
     s += '<g stroke="#111" stroke-width="5"><rect x="820" y="1180" width="90" height="110" rx="10" fill="#c9ced6"/><circle cx="865" cy="1240" r="34" fill="#ffffff"/></g>'
+    s += ('<g stroke="#111" stroke-width="7"><path d="M-100 360 L130 420 L130 1640 L-100 1700 Z" fill="#6f8178"/>'
+          '<path d="M1180 360 L950 420 L950 1640 L1180 1700 Z" fill="#6f8178"/></g>')
+    s += ('<text x="20" y="760" font-family="Comic Sans MS, Marker Felt, cursive" font-size="40" fill="#111" transform="rotate(8 20 760)">BUY HIGH</text>'
+          '<text x="20" y="810" font-family="Comic Sans MS, Marker Felt, cursive" font-size="40" fill="#111" transform="rotate(8 20 810)">SELL LOW</text>'
+          '<text x="975" y="700" font-family="Comic Sans MS, cursive" font-size="44" fill="#c0392b" transform="rotate(-8 975 700)">WAGMI</text>'
+          '<text x="970" y="900" font-family="Comic Sans MS, cursive" font-size="30" fill="#111" transform="rotate(-8 970 900)">for a good time</text>'
+          '<text x="970" y="940" font-family="Comic Sans MS, cursive" font-size="30" fill="#111" transform="rotate(-8 970 940)">buy $CARROT</text>'
+          '<path d="M30 1000 l60 -30 l-10 60 Z" fill="none" stroke="#111" stroke-width="4"/>')
+    s += ('<g stroke="#111" stroke-width="5"><ellipse cx="1040" cy="1690" rx="44" ry="18" fill="#3a2a22"/><ellipse cx="1120" cy="1700" rx="44" ry="18" fill="#3a2a22"/>'
+          '<path d="M990 1670 L1160 1670 L1160 1640 L990 1640 Z" fill="#2f4a7a"/></g>')            # neighbour's feet + pants
+    for k in range(5):
+        s += f'<g stroke="#111" stroke-width="4"><ellipse cx="200" cy="{1700 - k * 46}" rx="50" ry="20" fill="#ffffff"/><rect x="150" y="{1660 - k * 46}" width="100" height="40" fill="#f4f4f4"/><ellipse cx="200" cy="{1660 - k * 46}" rx="50" ry="20" fill="#ffffff"/></g>'
+    s += '<g stroke="#111" stroke-width="5"><rect x="760" y="560" width="160" height="100" rx="14" fill="#c9ced6"/><path d="M800 660 L880 660 L870 690 L810 690 Z" fill="#9aa2ad"/></g>'
+    s += '<rect x="400" y="380" width="280" height="16" fill="#f4fbff" stroke="#111" stroke-width="4"/>'
     legs = [((-70, -60), (-50, 40)), ((70, -60), (50, 40))]
     jeans = '<path d="M-110 26 C-60 10 60 10 110 26 L104 60 L-104 60 Z" fill="#3c4a8a" stroke="#111" stroke-width="5"/>'      # pants round the ankles
     k = math.sin(t * 9)
@@ -224,7 +275,7 @@ def sh_subway(t, d):         # commute home: the trade dumps
     return finish(B.frame(s + strap + jak, "", tint="rgba(30,30,60,0.15)"), bal, "#ff3b5c", False)
 
 def sh_3am(t, d):            # 3 AM grind at home
-    body = tiny_room(night=True)
+    body = tiny_room(night=True, t=t)
     x, y = P(120, 420, 0)
     mons = ""
     for k in range(3):
@@ -233,7 +284,7 @@ def sh_3am(t, d):            # 3 AM grind at home
     body += '<rect x="330" y="680" width="440" height="40" fill="#5a4a3c" stroke="#111" stroke-width="5"/>' + mons
     jak = CH.jak_back(t * 3, 0.35, x=600, y=1180, sc=0.95)
     cx, cy = P(330, 420, 0)
-    return finish(B.frame(body + jak + alarm_clock(cx + 40, cy - 10, t, ringing=False, txt="3:00"), "", tint="rgba(10,10,40,0.35)", zoom=1.05, zc=(560, 900)), 0.0, "#ff3b5c", False)
+    return finish(B.frame(body + jak + alarm_clock(cx + 40, cy - 10, t, ringing=False, txt="3:00") + DT.studio_fg(t), "", tint="rgba(10,10,40,0.35)", zoom=1.05, zc=(560, 900)), 0.0, "#ff3b5c", False)
 
 def sh_calendar(t, d):
     return finish(B.frame(calendar(t, d), ""), None, ban=True)
@@ -245,13 +296,13 @@ def sh_eyes(t, d):
     return B.frame(eyes_gold(t), "")
 
 def sh_quit(t, d):           # makes it rain on the boss
-    body = office_room() + desk_front(560, 1150)
+    body = office_room(t) + desk_front(560, 1150)
     cyc = (t / 0.3) % 1
     arm = ((110, -300), (190, -380)) if cyc < 0.5 else ((120, -240), (230, -230))
     jak = W.jak_stand("win", 560, 1090, 1.0, arms=[((-90, -300), (-120, -400)), arm], top=W.gold_chain())
     bills = "".join(cash_stack(600 + (t * 900 + k * 140) % 420, 820 + 120 * math.sin(k + t * 4), k * 40 + t * 300, 0.9) for k in range(5))
     bossg = CH.wrap(boss("shock"), 960, 1300, 0.78)
-    return finish(B.frame(body + jak + bossg + bills, pop("I QUIT", 300, 720, 110, "#39ff88", -12), shake=4 * math.sin(t * 50)), 4200000, "#39ff88", True)
+    return finish(B.frame(body + jak + bossg + bills + DT.office_fg(t), pop("I QUIT", 300, 720, 110, "#39ff88", -12), shake=4 * math.sin(t * 50)), 4200000, "#39ff88", True)
 
 def sh_penthouse(t, d):      # rich: penthouse, girls on the bed
     svg = B._render_frame(3.0 + t)
