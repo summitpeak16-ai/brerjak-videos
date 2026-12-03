@@ -18,7 +18,7 @@ BEAT, FPS = 60 / 140, 24
 OUT = os.environ.get("EP_OUT", "/home/claude/short/p3/frames_rent")
 os.makedirs(OUT, exist_ok=True)
 poly, box, pop = W.poly, W.box, E.pop
-BANNER = "day in the life of a broke trader:"
+BANNER = "day in the life of a trader:"
 
 def finish(svg, bal=None, col="#9aa3c7", up=False, ban=True, dream=None):
     extra = (E.hud(bal, col, up) if bal is not None else "") + (E.banner(BANNER) if ban else "")
