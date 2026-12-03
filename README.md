@@ -36,5 +36,9 @@ sh setup.sh            # copies pipeline to /home/claude/short, assets, converts
    `ffmpeg -framerate 24 -i f%04d.png -i mix.wav -c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest out.mp4`
 4. Commit to `episodes/epNN-<slug>.mp4` and `pipeline/ep_<slug>.py`.
 
+## Series plan
+Follow SERIES.md for the next episode (slow rags-to-riches progression).
+
 ## Episodes
 - ep01 — 2026-12-02 — POV: you trade on the toilet at your 9-5 (alarm, cubicle, toilet trading, subway, 3am, calendar, $CARROT gold, I QUIT, penthouse, boardwalk)
+- ep02 — 2026-12-03 — POV: rent is due and you have $3.17 💀 #shorts (READY, not yet posted)
