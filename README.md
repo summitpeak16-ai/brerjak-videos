@@ -42,4 +42,4 @@ Follow SERIES.md for the next episode (slow rags-to-riches progression).
 ## Episodes
 - ep01 — 2026-12-02 — POV: you trade on the toilet at your 9-5 (alarm, cubicle, toilet trading, subway, 3am, calendar, $CARROT gold, I QUIT, penthouse, boardwalk)
 - ep02 — 2026-12-03 — POV: rent is due and you have $3.17 💀 #shorts (posted https://youtube.com/shorts/BrZ5ivA1Kgg)
-- ep03 — 2026-12-04 — POV: your car dies on the way to pay rent 🚗💀 #shorts (READY, not yet posted)
+- ep03 — 2026-12-04 — POV: your car dies on the way to pay rent 🚗💀 #shorts (posted https://youtube.com/shorts/iTBYpF7hxlo)
