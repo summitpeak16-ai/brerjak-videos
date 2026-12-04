@@ -231,3 +231,257 @@ def office_fg(t):
     s += sticky(60, 1760, -5) + sticky(300, 1770, 7, "#ff8fb1") + sticky(760, 1780, 4, "#39ff88")
     s += plant(560, 1960, 1.3)
     return s
+
+# ---------- ep03 'The Car Died': clunker, freeway, rainy sidewalk, garage ----------
+def jak_head(x, y, sc, face_svg, ears_up=True):
+    import protos as PR
+    return (f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})" stroke="#111" stroke-width="9">'
+            + PR.SH.EAR_L + (PR.SH.EAR_R_UP if ears_up else PR.SH.EAR_R_BENT) + PR.SH.HEAD + face_svg + '</g>')
+
+def clunker(x, y, sc=1.0, t=0.0, head="", smoke=0, hubcap=True, sign=False, bumper=True, bounce=True):
+    """rusty side-view hatchback facing right; origin = ground under the car centre"""
+    b = 5 * math.sin(t * 34) if bounce else 0
+    s = f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})"><g transform="translate(0,{b:.1f})" stroke="#111" stroke-width="7" stroke-linejoin="round">'
+    s += '<path d="M-310 -20 L-304 -96 L-210 -116 L-140 -206 L104 -206 L176 -118 L292 -100 L312 -40 L310 -20 Z" fill="#b59a6a"/>'
+    s += '<path d="M-20 -116 L120 -116 L176 -118 L292 -100 L300 -60 L-20 -60 Z" fill="#9a9a9a" stroke-width="5"/>'       # primer door
+    s += ('<path d="M-250 -96 C-230 -80 -200 -84 -190 -60 C-220 -50 -250 -60 -262 -80 Z" fill="#8a4b2a" stroke-width="4"/>'
+          '<path d="M210 -96 C230 -70 260 -76 270 -56 C240 -44 214 -60 200 -80 Z" fill="#8a4b2a" stroke-width="4"/>')
+    s += ('<path d="M-130 -194 L-20 -194 L-20 -122 L-190 -122 Z" fill="#a9c4d6"/>'
+          '<path d="M0 -194 L96 -194 L156 -122 L0 -122 Z" fill="#a9c4d6"/>'
+          '<path d="M60 -190 L80 -160 L70 -140 M80 -160 L110 -150" fill="none" stroke-width="3"/>')                     # cracked glass
+    s += head
+    s += '<path d="M-20 -206 L-20 -20" fill="none" stroke-width="5"/><path d="M110 -90 L140 -90" stroke-width="6"/>'
+    if sign:
+        s += ('<g transform="translate(-100,-160) rotate(-6)" stroke-width="4"><rect x="-62" y="-30" width="124" height="62" fill="#fff6c8"/>'
+              '<text x="0" y="-4" text-anchor="middle" font-family="Arial Black" font-size="20" fill="#c0392b" stroke="none">FOR SALE</text>'
+              '<text x="0" y="22" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#111" stroke="none">$1,200 OBO</text></g>')
+    if bumper:
+        s += ('<rect x="290" y="-50" width="40" height="34" rx="6" fill="#bfc6d0"/>'
+              '<path d="M296 -46 L324 -20 M324 -46 L296 -20" stroke="#8a8f98" stroke-width="8"/>')                       # duct tape
+    s += '<rect x="-330" y="-48" width="36" height="30" rx="6" fill="#bfc6d0"/>'
+    s += '<path d="M294 -92 L312 -84 L306 -70 L290 -74 Z" fill="#ffe14d" stroke-width="4"/>'
+    s += '</g>'
+    for wx in (-190, 190):
+        spin = (t * 900) % 360
+        s += (f'<g transform="translate({wx},0)" stroke="#111" stroke-width="7"><circle r="56" fill="#2b2b35"/>'
+              + (f'<circle r="26" fill="#bfc6d0"/><path d="M-20 0 L20 0 M0 -20 L0 20" stroke-width="4" transform="rotate({spin:.0f})"/>' if (hubcap or wx < 0) else '<circle r="14" fill="#6b4a33"/>')
+              + '</g>')
+    for k in range(smoke):
+        ph = (t * 1.3 + k / max(1, smoke)) % 1.0
+        r = 26 + 70 * ph
+        s += f'<circle cx="{-340 - 200 * ph:.0f}" cy="{-30 - 60 * ph - 20 * math.sin(k):.0f}" r="{r:.0f}" fill="#6e6e78" opacity="{0.85 * (1 - ph):.2f}" stroke="#111" stroke-width="4"/>'
+    return s + '</g>'
+
+def engine_smoke(x, y, t, n=7, big=1.0):
+    s = ""
+    for k in range(n):
+        ph = (t * 0.9 + k / n) % 1.0
+        r = (40 + 120 * ph) * big
+        s += (f'<circle cx="{x + 60 * math.sin(k * 2.1 + t) * ph:.0f}" cy="{y - 420 * ph * big:.0f}" r="{r:.0f}" fill="#d9d9de" '
+              f'opacity="{0.9 * (1 - ph):.2f}" stroke="#111" stroke-width="5"/>')
+    return s
+
+def grey_car(x, y, sc=1.0, col="#8a919b", flip=False):
+    f = -1 if flip else 1
+    return (f'<g transform="translate({x:.0f},{y:.0f}) scale({sc * f},{sc})" stroke="#111" stroke-width="6">'
+            f'<path d="M-260 -20 L-250 -90 L-130 -110 L-70 -180 L110 -180 L170 -100 L250 -86 L262 -20 Z" fill="{col}"/>'
+            '<path d="M-60 -170 L20 -170 L20 -104 L-110 -104 Z M36 -170 L100 -170 L150 -104 L36 -104 Z" fill="#c4d2de"/>'
+            '<circle cx="-10" cy="-126" r="26" fill="#d9d9d9"/><path d="M-20 -128 L-12 -128 M-4 -128 L4 -128" stroke-width="3"/>'
+            '<circle cx="-160" cy="-10" r="46" fill="#2b2b35"/><circle cx="160" cy="-10" r="46" fill="#2b2b35"/>'
+            '<circle cx="-160" cy="-10" r="18" fill="#bfc6d0"/><circle cx="160" cy="-10" r="18" fill="#bfc6d0"/></g>')
+
+def freeway(t, speed=1.0):
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#8b929c"/>'
+    s += '<ellipse cx="540" cy="760" rx="900" ry="300" fill="#a89a80" opacity="0.35"/>'                             # smog
+    r = random.Random(11)
+    off = (t * 120 * speed) % 260
+    x = -200 - off
+    while x < 1250:                                                                                                # far skyline scrolls slow
+        w = r.uniform(70, 150); h = r.uniform(200, 460)
+        s += f'<rect x="{x:.0f}" y="{1010 - h:.0f}" width="{w:.0f}" height="{h:.0f}" fill="#6e7683" stroke="#111" stroke-width="4"/>'
+        for wy in range(int(1030 - h), 990, 40):
+            s += f'<rect x="{x + 14:.0f}" y="{wy}" width="{w - 28:.0f}" height="12" fill="#8f9aa8"/>'
+        x += w + 10
+    bx = 760 - (t * 260 * speed) % 1700
+    s += (f'<g transform="translate({bx + 400:.0f},0)" stroke="#111" stroke-width="7"><path d="M0 1010 L0 760 M180 1010 L180 760" stroke-width="16"/>'
+          '<rect x="-160" y="520" width="500" height="250" fill="#f4f1ea"/><rect x="-146" y="534" width="472" height="222" fill="#141a3a"/>'
+          '<text x="90" y="606" text-anchor="middle" font-family="Arial Black" font-size="40" fill="#ffe14d" stroke="none">SUPERCARS</text>'
+          '<text x="90" y="660" text-anchor="middle" font-family="Arial Black" font-size="30" fill="#ffffff" stroke="none">0% APR*</text>'
+          '<text x="90" y="720" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="20" fill="#9aa3c7" stroke="none">*not for you</text></g>')
+    s += '<path d="M-100 1010 L1200 1010 L1200 2100 L-100 2100 Z" fill="#3a3f48" stroke="#111" stroke-width="6"/>'
+    s += '<path d="M-100 1010 L1200 1010" stroke="#bfc6d0" stroke-width="14"/>'
+    for x in range(-200, 1300, 90):                                                                               # guard rail posts
+        xx = x - (t * 500 * speed) % 90
+        s += f'<path d="M{xx:.0f} 1010 L{xx:.0f} 1060" stroke="#111" stroke-width="10"/>'
+    s += '<path d="M-100 1040 L1200 1040" stroke="#9aa3b0" stroke-width="18"/><path d="M-100 1040 L1200 1040" stroke="#111" stroke-width="3"/>'
+    for lane_y in (1230, 1560):
+        for x in range(-300, 1400, 300):
+            xx = x - (t * 1600 * speed) % 300
+            s += f'<rect x="{xx:.0f}" y="{lane_y}" width="160" height="20" fill="#e8e8e8"/>'
+    s += '<path d="M-100 1840 L1200 1840" stroke="#f2c230" stroke-width="12"/>'
+    return s
+
+def freeway_fg(t, speed=1.0):
+    s = '<path d="M-100 1740 L1200 1740 L1200 2100 L-100 2100 Z" fill="#5d6673" stroke="#111" stroke-width="6"/>'
+    s += '<path d="M-100 1740 L1200 1740" stroke="#f2c230" stroke-width="12"/>'
+    for x in range(-100, 1300, 170):
+        xx = (x - t * 1900 * speed) % 1400 - 160
+        s += f'<path d="M{xx:.0f} 1760 L{xx - 120:.0f} 2100" stroke="#4f5763" stroke-width="5"/>'
+    for k, x in enumerate((60, 380, 760, 1020, 1240)):
+        xx = (x - t * 1900 * speed) % 1400 - 160
+        if k % 2 == 0:
+            s += (f'<g transform="translate({xx:.0f},1840)" stroke="#111" stroke-width="5"><path d="M-40 30 L0 -100 L40 30 Z" fill="#ff7a1a"/>'
+                  '<path d="M-26 -24 L26 -24" stroke="#ffffff" stroke-width="12"/><rect x="-54" y="26" width="108" height="16" fill="#ff7a1a"/></g>')
+        else:
+            s += bill_paper(xx, 1830, 18, "TOLL") + trash_bag(xx + 90, 1900, 0.8)
+    sx = (1240 - t * 1900 * speed) % 1400 - 160
+    s += (f'<g transform="translate({sx:.0f},1800)" stroke="#111" stroke-width="6"><path d="M0 0 L0 -220" stroke-width="12"/>'
+          '<rect x="-90" y="-330" width="180" height="120" fill="#f4f1ea"/>'
+          '<text x="0" y="-282" text-anchor="middle" font-family="Arial Black" font-size="24" fill="#c0392b" stroke="none">NO</text>'
+          '<text x="0" y="-246" text-anchor="middle" font-family="Arial Black" font-size="24" fill="#c0392b" stroke="none">STOPPING</text></g>')
+    return s
+
+def bird(x, y, t, sc=1.0):
+    w = 18 * math.sin(t * 30)
+    return (f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})" stroke="#111" stroke-width="4"><ellipse rx="26" ry="16" fill="#9aa0a8"/>'
+            '<circle cx="24" cy="-10" r="12" fill="#9aa0a8"/><path d="M34 -10 L46 -6 L34 -4 Z" fill="#f2c230"/>'
+            f'<path d="M-6 -6 C-30 {-40 + w:.0f} -50 {-30 + w:.0f} -60 {-10 + w:.0f} Z" fill="#7d838c"/></g>')
+
+def storefronts(t):
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#59606c"/>'
+    shops = [(-80, 320, "#7a6a5a", "PAWN SHOP", "#f2c230"), (250, 300, "#6b7480", "PAYDAY LOANS", "#39ff88"),
+             (560, 300, "#7d6b7a", "LAUNDROMAT", "#bfe3ff"), (870, 320, "#6a7a6a", "CASH 4 GOLD", "#f2c230")]
+    for x, w, col, name, sc in shops:
+        s += f'<rect x="{x}" y="420" width="{w}" height="820" fill="{col}" stroke="#111" stroke-width="6"/>'
+        for yy in range(450, 760, 90):
+            for xx in range(x + 24, x + w - 60, 90):
+                s += f'<rect x="{xx}" y="{yy}" width="56" height="60" fill="#8f9aa8" stroke="#111" stroke-width="4"/>'
+        s += (f'<rect x="{x + 16}" y="790" width="{w - 32}" height="70" fill="#1d1d24" stroke="#111" stroke-width="5"/>'
+              f'<text x="{x + w / 2:.0f}" y="838" text-anchor="middle" font-family="Arial Black" font-size="34" fill="{sc}">{name}</text>')
+        s += f'<path d="M{x} 880 L{x + w} 880 L{x + w - 20} 960 L{x + 20} 960 Z" fill="#c0392b" stroke="#111" stroke-width="5"/>'
+        for k in range(int(w / 40)):
+            s += f'<path d="M{x + 20 + k * 40} 880 L{x + 30 + k * 40} 960" stroke="#e8e8e8" stroke-width="12" opacity="0.7"/>'
+        s += f'<rect x="{x + 40}" y="980" width="{w - 80}" height="230" fill="#9fb4c8" stroke="#111" stroke-width="6" opacity="0.85"/>'
+    s += ('<text x="400" y="1090" text-anchor="middle" font-family="Arial Black" font-size="30" fill="#c0392b">400% APR :)</text>'
+          '<text x="710" y="1060" text-anchor="middle" font-family="Arial Black" font-size="24" fill="#111">OUT OF ORDER</text>'
+          '<text x="1030" y="1080" text-anchor="middle" font-family="Arial Black" font-size="26" fill="#c0392b">WE BUY</text>'
+          '<text x="1030" y="1112" text-anchor="middle" font-family="Arial Black" font-size="26" fill="#c0392b">YOUR SOUL</text>')
+    s += crack_free(160, 520) + crack_free(700, 560)
+    s += '<path d="M-100 1240 L1200 1240 L1200 1600 L-100 1600 Z" fill="#7d8591" stroke="#111" stroke-width="6"/>'
+    for x in range(-100, 1200, 160):
+        s += f'<path d="M{x} 1240 L{x - 60} 1600" stroke="#6b737e" stroke-width="5"/>'
+    s += '<path d="M-100 1600 L1200 1600 L1200 2100 L-100 2100 Z" fill="#3a3f48" stroke="#111" stroke-width="6"/>'
+    s += '<ellipse cx="260" cy="1480" rx="150" ry="26" fill="#4f6a8a" opacity="0.8"/><ellipse cx="860" cy="1420" rx="120" ry="20" fill="#4f6a8a" opacity="0.8"/>'
+    s += ('<g stroke="#111" stroke-width="6"><path d="M980 1240 L980 1020" stroke-width="12"/><rect x="900" y="940" width="160" height="80" rx="8" fill="#2fae6a"/>'
+          '<text x="980" y="978" text-anchor="middle" font-family="Arial Black" font-size="24" fill="#fff" stroke="none">WORK</text>'
+          '<text x="980" y="1008" text-anchor="middle" font-family="Arial Black" font-size="24" fill="#fff" stroke="none">6 MI →</text></g>')
+    return s
+
+def crack_free(x, y, seed=5):
+    r = random.Random(seed + x)
+    pts = [(x, y)]
+    for _ in range(5):
+        x += r.uniform(-30, 30); y += r.uniform(25, 50); pts.append((x, y))
+    return '<path d="M' + " L".join(f"{a:.0f} {b:.0f}" for a, b in pts) + '" fill="none" stroke="#2a2420" stroke-width="4"/>'
+
+def npc_stand(x, y, sc=1.0, umbrella=False, coat="#7c838d", mood="meh", hair="#4a3a2e", arm_up=False):
+    mouth = {"meh": "M-12 -300 L12 -300", "laugh": "M-18 -306 C-12 -284 12 -284 18 -306 Z", "smug": "M-14 -302 C-4 -294 8 -294 16 -306"}[mood]
+    s = (f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})" stroke="#111" stroke-width="6">'
+         f'<path d="M-60 0 L-50 -240 C-30 -290 30 -290 50 -240 L60 0 Z" fill="{coat}"/>'
+         '<circle cx="0" cy="-320" r="54" fill="#d9d9d9"/>'
+         f'<path d="M-52 -336 C-50 -390 50 -390 52 -336 C30 -356 -30 -356 -52 -336 Z" fill="{hair}"/>'
+         '<path d="M-18 -326 L-6 -326 M6 -326 L18 -326" stroke-width="5"/>'
+         f'<path d="{mouth}" fill="#7a1530" stroke-width="5"/>')
+    if arm_up:
+        s += '<path d="M40 -230 L110 -320" stroke-width="22"/><path d="M40 -230 L110 -320" stroke="' + coat + '" stroke-width="12"/>'
+    if umbrella:
+        s += '<path d="M0 -380 L0 -270" stroke-width="5"/><path d="M-150 -380 C-120 -470 120 -470 150 -380 Z" fill="#2b2b35"/>'
+    return s + '</g>'
+
+def hydrant_dog(x, y, t):
+    lift = 6 * math.sin(t * 20)
+    s = (f'<g transform="translate({x},{y})" stroke="#111" stroke-width="5"><rect x="-26" y="-110" width="52" height="110" rx="10" fill="#c0392b"/>'
+         '<rect x="-40" y="-80" width="80" height="22" rx="8" fill="#c0392b"/><ellipse cx="0" cy="-112" rx="30" ry="12" fill="#a83226"/></g>')
+    s += (f'<g transform="translate({x + 110},{y})" stroke="#111" stroke-width="5"><ellipse cx="0" cy="-60" rx="60" ry="30" fill="#c9a27a"/>'
+          '<path d="M-40 -40 L-44 0 M40 -40 L44 0 M20 -40 L22 0" stroke-width="10"/>'
+          f'<path d="M-40 -60 L-90 {-90 - lift:.0f}" stroke-width="10"/>'
+          '<circle cx="66" cy="-86" r="28" fill="#c9a27a"/><path d="M78 -110 L92 -128 L96 -100 Z" fill="#8a6a4a"/><circle cx="74" cy="-90" r="4" fill="#111"/>'
+          '<path d="M-60 -56 L-80 -40" stroke-width="8"/></g>')
+    s += f'<path d="M{x + 20} {y - 70} C{x + 0} {y - 80} {x - 10} {y - 40} {x - 4} {y - 20}" fill="none" stroke="#f2e05a" stroke-width="6" opacity="0.9"/>'
+    return s
+
+def sidewalk_fg(t):
+    s = trash_bag(90, 1900, 1.1) + trash_bag(1000, 1920, 1.0)
+    s += ('<g stroke="#111" stroke-width="6"><rect x="700" y="1720" width="150" height="200" rx="8" fill="#2f6bff"/>'
+          '<rect x="716" y="1740" width="118" height="70" fill="#bfe3ff"/>'
+          '<text x="775" y="1786" text-anchor="middle" font-family="Arial Black" font-size="20" fill="#111" stroke="none">NEWS</text>'
+          '<text x="775" y="1860" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#fff" stroke="none">"CRYPTO</text>'
+          '<text x="775" y="1884" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#fff" stroke="none">IS DEAD"</text></g>')
+    s += bill_paper(400, 1900, -14, "OVERDUE")
+    return s
+
+def garage(t):
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#5a564e"/>'
+    for y in range(380, 1240, 90):                                                                                # cinder blocks
+        o = 0 if (y // 90) % 2 else 70
+        for x in range(-100 + o, 1200, 140):
+            s += f'<rect x="{x}" y="{y}" width="140" height="90" fill="none" stroke="#4a463f" stroke-width="4"/>'
+    s += ('<g stroke="#111" stroke-width="6"><rect x="40" y="460" width="420" height="300" fill="#b89a6a"/></g>')               # pegboard
+    for yy in range(480, 760, 26):
+        for xx in range(60, 460, 26):
+            s += f'<circle cx="{xx}" cy="{yy}" r="3" fill="#8a6f48"/>'
+    s += ('<g stroke="#111" stroke-width="7" fill="none"><path d="M110 500 L110 640 M90 500 L130 500" stroke-width="10"/>'
+          '<path d="M200 500 L200 660"/><circle cx="200" cy="500" r="22"/><path d="M300 520 L360 700" stroke-width="12"/>'
+          '<path d="M400 500 C430 540 430 600 400 640" stroke-width="9"/></g>')
+    s += ('<g stroke="#111" stroke-width="6"><rect x="600" y="440" width="400" height="200" fill="#f4f1ea"/>'
+          '<text x="800" y="510" text-anchor="middle" font-family="Arial Black" font-size="38" fill="#c0392b" stroke="none">WE FIX ANYTHING*</text>'
+          '<text x="800" y="570" text-anchor="middle" font-family="Arial Black" font-size="26" fill="#111" stroke="none">*except your life</text>'
+          '<text x="800" y="616" text-anchor="middle" font-family="Arial Black" font-size="22" fill="#c0392b" stroke="none">NO REFUNDS. NO CRYING.</text></g>')
+    s += ('<g stroke="#111" stroke-width="5"><rect x="620" y="680" width="160" height="200" fill="#e8e8e8"/>'
+          '<text x="700" y="720" text-anchor="middle" font-family="Arial Black" font-size="22" fill="#111" stroke="none">TIRE</text>'
+          '<text x="700" y="746" text-anchor="middle" font-family="Arial Black" font-size="22" fill="#111" stroke="none">CALENDAR</text>'
+          '<circle cx="700" cy="810" r="46" fill="#2b2b35"/><circle cx="700" cy="810" r="18" fill="#bfc6d0"/></g>')
+    s += fluorescent(300, 380, t, flick=True) + fluorescent(820, 380, t)
+    s += '<path d="M-100 1240 L1200 1240 L1200 2100 L-100 2100 Z" fill="#6e6a62" stroke="#111" stroke-width="6"/>'
+    s += '<ellipse cx="420" cy="1500" rx="220" ry="40" fill="#2b2a28" opacity="0.7"/><ellipse cx="900" cy="1700" rx="120" ry="24" fill="#2b2a28" opacity="0.6"/>'
+    for k in range(4):                                                                                            # tire stack
+        s += f'<ellipse cx="1000" cy="{1220 - k * 70}" rx="90" ry="40" fill="#2b2b35" stroke="#111" stroke-width="6"/><ellipse cx="1000" cy="{1220 - k * 70}" rx="40" ry="16" fill="#1a1a20" stroke="#111" stroke-width="4"/>'
+    s += ('<g stroke="#111" stroke-width="6"><rect x="60" y="1060" width="150" height="200" rx="10" fill="#2f6bff"/>'
+          '<path d="M60 1110 L210 1110 M60 1200 L210 1200" stroke-width="5"/>'
+          '<text x="135" y="1170" text-anchor="middle" font-family="Arial Black" font-size="24" fill="#fff" stroke="none">OIL</text></g>')
+    s += ('<g stroke="#111" stroke-width="5"><rect x="250" y="1100" width="90" height="120" rx="8" fill="#bfe3ff" opacity="0.85"/>'
+          '<text x="295" y="1170" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#111" stroke="none">SWEAR</text>'
+          '<text x="295" y="1190" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#111" stroke="none">JAR</text></g>')
+    s += cash_coins_jar(295, 1220)
+    return s
+
+def cash_coins_jar(x, y):
+    return "".join(f'<ellipse cx="{x - 24 + (k % 4) * 16}" cy="{y - 12 - (k // 4) * 8}" rx="9" ry="4" fill="#e0b030" stroke="#111" stroke-width="2"/>' for k in range(8))
+
+def mechanic(x, y, sc=1.0, t=0.0, mood="smug"):
+    s = npc_stand(0, 0, 1.0, coat="#3f5a7a", mood=mood, hair="#2b2b35")
+    s += ('<g stroke="#111" stroke-width="5"><path d="M-40 -250 L-40 -150 L40 -150 L40 -250" fill="#4f6d90"/>'
+          '<path d="M-60 -360 C-60 -400 60 -400 60 -360 L90 -356 L60 -346 Z" fill="#c0392b"/>'
+          '<circle cx="-24" cy="-200" r="10" fill="#2b2a28" stroke="none"/><circle cx="20" cy="-120" r="14" fill="#2b2a28" stroke="none"/>'
+          '<rect x="-30" y="-230" width="60" height="26" fill="#ffffff"/><text x="0" y="-210" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#111" stroke="none">GARY</text></g>')
+    return f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})">' + s + '</g>'
+
+def receipt(x, y, k, total="$1,450"):
+    L = 120 + 760 * k
+    s = f'<g transform="translate({x},{y})" stroke="#111" stroke-width="5"><path d="M-70 0 L70 0 L70 {L:.0f} L-70 {L:.0f} Z" fill="#f4f1ea"/>'
+    items = ["ENGINE ... $600", "TRANSMISSION $400", "'VIBES' ... $150", "LOOKED AT IT $200", "TAX ... $100"]
+    for i, it in enumerate(items):
+        yy = 40 + i * 60
+        if yy < L - 80:
+            s += f'<text x="0" y="{yy}" text-anchor="middle" font-family="Courier New" font-weight="bold" font-size="16" fill="#111" stroke="none">{it}</text>'
+    if k >= 1:
+        s += f'<text x="0" y="{L - 30:.0f}" text-anchor="middle" font-family="Arial Black" font-size="40" fill="#c0392b" stroke="none">{total}</text>'
+    return s + '</g>'
+
+def garage_fg(t):
+    s = ('<g stroke="#111" stroke-width="6"><path d="M-40 1780 L360 1780 L380 1960 L-40 1960 Z" fill="#c0392b"/>'
+         '<path d="M-40 1840 L370 1840" stroke-width="5"/><rect x="100" y="1800" width="80" height="20" rx="6" fill="#bfc6d0"/></g>')   # toolbox
+    s += ('<g transform="translate(900,1860) rotate(-20)" stroke="#111" stroke-width="6"><rect x="-120" y="-14" width="240" height="28" rx="10" fill="#bfc6d0"/>'
+          '<circle cx="-120" cy="0" r="30" fill="none" stroke-width="12"/></g>')                                     # giant wrench
+    s += '<ellipse cx="640" cy="1900" rx="110" ry="40" fill="#2b2b35" stroke="#111" stroke-width="6"/><ellipse cx="640" cy="1900" rx="50" ry="18" fill="#1a1a20"/>'
+    return s

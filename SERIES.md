@@ -19,7 +19,7 @@ Every episode different (new burden, new locations, new gags) but all on the sam
 
 ## Act 1 — Struggles & dreams (broke, no wins) — banner: "day in the life of a trader:"
 - ep02 Rent Day (ends: 4 DAYS LEFT until rent) — goal board, landlord banging, empty fridge, cereal with tap water, $3.17, bus-stop supercar splash, unpaid overtime, ramen vs sushi, $CARROT −90%, roach steals his ramen. ✅
-- ep03 The Car Broke Down (open: 3 DAYS LEFT; tries to sell the clunker for rent money) — clunker dies on the freeway, walks to work in the rain, late again, boss docks pay, mechanic's bill; dreams of a supercar.
+- ep03 The Car Broke Down (open: 3 DAYS LEFT; tries to sell the clunker for rent money) — clunker dies on the freeway, walks to work in the rain, late again, boss docks pay, mechanic's bill; dreams of a supercar. ✅
 - ep04 Date Night (Broke Edition) — card declined at dinner, she leaves with a Chad, splits a single fry; dreams of the two girls.
 - ep05 Family Dinner — mom asks "when will you get a real job?", cousin the dentist flexes, uncle's crypto advice; dreams of buying mom a house.
 - ep06 Laid Off — company "restructures", box of desk stuff, unemployment line, applies to 100 jobs; dreams of being his own boss.
