@@ -485,3 +485,195 @@ def garage_fg(t):
           '<circle cx="-120" cy="0" r="30" fill="none" stroke-width="12"/></g>')                                     # giant wrench
     s += '<ellipse cx="640" cy="1900" rx="110" ry="40" fill="#2b2b35" stroke="#111" stroke-width="6"/><ellipse cx="640" cy="1900" rx="50" ry="18" fill="#1a1a20"/>'
     return s
+
+# ---------- ep04 'Date Night': fancy restaurant, card terminal, dish pit ----------
+def chandelier(x, y, t):
+    f = 0.8 + 0.2 * math.sin(t * 9 + x)
+    s = f'<path d="M{x} -100 L{x} {y - 40}" stroke="#111" stroke-width="5"/><ellipse cx="{x}" cy="{y + 40}" rx="200" ry="120" fill="#ffd76a" opacity="{0.12 * f:.2f}"/>'
+    s += f'<g stroke="#111" stroke-width="5"><path d="M{x - 110} {y} C{x - 80} {y + 50} {x + 80} {y + 50} {x + 110} {y}" fill="none" stroke-width="7"/>'
+    for k in range(5):
+        cx = x - 100 + k * 50
+        s += f'<path d="M{cx} {y + 10 + abs(k - 2) * -6} L{cx} {y + 34}" stroke-width="4"/><circle cx="{cx}" cy="{y + 44}" r="11" fill="#ffe9a0"/>'
+    return s + '</g>'
+
+def painting(x, y, w, h, seed=1):
+    r = random.Random(seed)
+    s = f'<g stroke="#111" stroke-width="6"><rect x="{x - 12}" y="{y - 12}" width="{w + 24}" height="{h + 24}" fill="#b8963e"/><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#d9cfc0"/></g>'
+    for _ in range(4):
+        cx, cy, rr = x + r.uniform(20, w - 20), y + r.uniform(20, h - 20), r.uniform(12, 34)
+        s += f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{rr:.0f}" fill="{r.choice(["#c0392b", "#2f6bff", "#f2c230", "#111"])}" opacity="0.8"/>'
+    s += f'<path d="M{x + 10} {y + h - 20} C{x + w * 0.3} {y + 20} {x + w * 0.6} {y + h} {x + w - 10} {y + 30}" fill="none" stroke="#111" stroke-width="4"/>'
+    return s
+
+def couple_npc(x, y, sc=0.6, t=0.0, seed=0):
+    """two grey wojak NPCs at a small back table, one laughing at the other"""
+    s = npc_stand(x - 70 * sc / 0.6, y, sc, coat="#7c838d", mood="smug", hair="#3a3a3a")
+    s += npc_stand(x + 70 * sc / 0.6, y, sc, coat="#8a7f86", mood="laugh", hair="#b9a27a")
+    s += (f'<g stroke="#111" stroke-width="5"><rect x="{x - 120 * sc / 0.6:.0f}" y="{y - 120 * sc / 0.6:.0f}" width="{240 * sc / 0.6:.0f}" height="{30 * sc / 0.6:.0f}" fill="#ece6da"/>'
+          f'<path d="M{x - 110 * sc / 0.6:.0f} {y - 90 * sc / 0.6:.0f} L{x - 100 * sc / 0.6:.0f} {y + 6} L{x + 100 * sc / 0.6:.0f} {y + 6} L{x + 110 * sc / 0.6:.0f} {y - 90 * sc / 0.6:.0f} Z" fill="#ddd5c6"/></g>')
+    s += f'<circle cx="{x}" cy="{y - 136 * sc / 0.6:.0f}" r="{8 * sc / 0.6:.0f}" fill="#ffb020" stroke="#111" stroke-width="3"/>'
+    return s
+
+def restaurant(t):
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#5e4a4c"/>'
+    for x in range(-100, 1200, 70):                                                       # damask stripes
+        s += f'<rect x="{x}" y="380" width="30" height="760" fill="#57444a"/>'
+    s += '<rect x="-100" y="1000" width="1300" height="160" fill="#4a3a36" stroke="#111" stroke-width="6"/>'   # wainscot
+    for x in range(-60, 1200, 150):
+        s += f'<rect x="{x}" y="1020" width="110" height="120" fill="none" stroke="#3a2d2a" stroke-width="5"/>'
+    for x in (90, 840):                                                                   # night windows
+        s += (f'<g stroke="#111" stroke-width="7"><rect x="{x}" y="520" width="170" height="300" fill="#141a3a"/>'
+              f'<path d="M{x + 85} 520 L{x + 85} 820 M{x} 670 L{x + 170} 670" stroke-width="6"/></g>')
+        for k in range(6):
+            s += f'<rect x="{x + 14 + (k * 47) % 140}" y="{560 + (k * 71) % 230}" width="12" height="18" fill="#ffd76a" opacity="0.8"/>'
+        s += f'<path d="M{x - 20} 500 C{x + 40} 640 {x + 20} 760 {x - 10} 860 L{x - 30} 860 L{x - 30} 500 Z" fill="#7a2232" stroke="#111" stroke-width="5"/>'
+        s += f'<path d="M{x + 190} 500 C{x + 130} 640 {x + 150} 760 {x + 180} 860 L{x + 200} 860 L{x + 200} 500 Z" fill="#7a2232" stroke="#111" stroke-width="5"/>'
+    s += painting(340, 540, 150, 190, 3) + painting(590, 520, 150, 120, 8)
+    s += ('<g transform="translate(665,720) rotate(-3)" stroke="#111" stroke-width="5"><rect x="-90" y="-34" width="180" height="70" fill="#f4f1ea"/>'
+          '<text x="0" y="-6" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="20" fill="#111" stroke="none">LOBSTER:</text>'
+          '<text x="0" y="24" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="20" fill="#c0392b" stroke="none">MARKET PRICE</text></g>')
+    s += ('<g transform="translate(415,800) rotate(2)" stroke="#111" stroke-width="5"><rect x="-90" y="-30" width="180" height="60" fill="#1d1d24"/>'
+          '<text x="0" y="8" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="24" fill="#f2c230" stroke="none">Chez Pricey</text></g>')
+    s += crack_free(300, 400) + crack_free(980, 430)
+    s += string_lights([(-40, 420), (540, 470), (1120, 420)], t, cols=("#ffe9a0", "#ffd76a", "#fff3c4"))
+    s += chandelier(540, 300, t)
+    s += '<path d="M-100 1150 L1200 1150 L1200 2100 L-100 2100 Z" fill="#6e6460" stroke="#111" stroke-width="6"/>'   # checker floor
+    for i, y in enumerate(range(1150, 2100, 90)):
+        for j, x in enumerate(range(-100, 1200, 90)):
+            if (i + j) % 2:
+                s += f'<rect x="{x}" y="{y}" width="90" height="90" fill="#5a524e"/>'
+    s += couple_npc(180, 1150, 0.55, t, 1) + couple_npc(900, 1160, 0.55, t, 2)
+    s += plant(1040, 1180, 1.1) + plant(30, 1180, 1.0, dead=True)
+    return s
+
+def dinner_table(t, fry="whole", lobster=False, bill=False, glasses=2):
+    s = ('<g stroke="#111" stroke-width="7"><path d="M60 1400 L1020 1400 L1060 1900 L20 1900 Z" fill="#ece6da"/>'
+         '<path d="M60 1400 L1020 1400 L1030 1440 L50 1440 Z" fill="#f8f4ea"/></g>')
+    for x in range(120, 1000, 110):
+        s += f'<path d="M{x} 1450 L{x - 20 + (x - 540) * 0.05:.0f} 1890" stroke="#d6cfc0" stroke-width="5"/>'
+    s += candle_small(540, 1400, t)
+    for x in (280, 800):                                                                   # plates
+        s += f'<g stroke="#111" stroke-width="5"><ellipse cx="{x}" cy="1420" rx="130" ry="30" fill="#ffffff"/><ellipse cx="{x}" cy="1420" rx="90" ry="18" fill="#f1efe9"/></g>'
+    if fry == "whole":
+        s += '<rect x="230" y="1410" width="100" height="14" rx="5" fill="#f2c230" stroke="#111" stroke-width="4" transform="rotate(-6 280 1417)"/>'
+    elif fry == "half":
+        s += '<rect x="235" y="1410" width="48" height="14" rx="5" fill="#f2c230" stroke="#111" stroke-width="4"/>'
+        s += '<rect x="760" y="1410" width="48" height="14" rx="5" fill="#f2c230" stroke="#111" stroke-width="4"/>'
+    if lobster:
+        s += ('<g transform="translate(800,1400)" stroke="#111" stroke-width="5"><ellipse rx="70" ry="22" fill="#e0402a"/>'
+              '<path d="M60 -6 C100 -40 120 -20 96 0 C120 10 100 30 60 8 Z" fill="#e0402a"/><path d="M-60 -6 C-100 -40 -120 -20 -96 0 C-120 10 -100 30 -60 8 Z" fill="#e0402a"/></g>')
+    for gx in ((150, 930) if glasses == 2 else (150,)):
+        s += (f'<g stroke="#111" stroke-width="4"><path d="M{gx - 26} 1300 L{gx + 26} 1300 L{gx + 18} 1350 C{gx + 10} 1366 {gx - 10} 1366 {gx - 18} 1350 Z" fill="#e6f2ff" opacity="0.9"/>'
+              f'<path d="M{gx} 1364 L{gx} 1404 M{gx - 22} 1406 L{gx + 22} 1406" stroke-width="5"/></g>')
+    if bill:
+        s += ('<g transform="translate(540,1520) rotate(-4)" stroke="#111" stroke-width="5"><rect x="-90" y="-40" width="180" height="80" rx="6" fill="#1d1d24"/>'
+              '<text x="0" y="10" text-anchor="middle" font-family="Georgia" font-size="22" fill="#f2c230" stroke="none">the bill</text></g>')
+    s += ('<g transform="translate(910,1640) rotate(6)" stroke="#111" stroke-width="4"><rect x="-80" y="-30" width="160" height="60" fill="#f4f1ea"/>'
+          '<text x="0" y="8" text-anchor="middle" font-family="Arial Black" font-size="18" fill="#c0392b" stroke="none">RESERVED</text></g>')
+    return s
+
+def candle_small(x, y, t):
+    f = 0.85 + 0.15 * math.sin(t * 13)
+    return (f'<ellipse cx="{x}" cy="{y - 70}" rx="160" ry="120" fill="#ffd76a" opacity="{0.18 * f:.2f}"/>'
+            f'<g stroke="#111" stroke-width="5"><rect x="{x - 18}" y="{y - 80}" width="36" height="80" fill="#f4f1ea"/>'
+            f'<path d="M{x} {y - 80} C{x - 12} {y - 100 - 6 * f:.0f} {x} {y - 120 - 8 * f:.0f} {x + 8} {y - 92} Z" fill="#ffb020"/></g>')
+
+def waiter(x, y, sc=1.0, mood="smug", tray=False):
+    s = npc_stand(x, y, sc, coat="#1d1d24", mood=mood, hair="#2b2b35")
+    s += (f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})" stroke="#111" stroke-width="5">'
+          '<path d="M-14 -258 L0 -250 L-14 -242 Z M14 -258 L0 -250 L14 -242 Z" fill="#c0392b"/>'
+          '<path d="M-20 -240 L0 -60 L20 -240 Z" fill="#f4f1ea"/>'
+          '<path d="M-58 -150 L-80 -60 L-50 -60 Z" fill="#f4f1ea"/>'
+          '<path d="M-6 -330 C-20 -322 -30 -316 -34 -306 M6 -330 C20 -322 30 -316 34 -306" fill="none" stroke-width="4"/>')
+    if tray:
+        s += '<path d="M60 -200 L120 -250" stroke-width="18"/><ellipse cx="130" cy="-260" rx="70" ry="14" fill="#bfc6d0"/>'
+    return s + '</g>'
+
+def restaurant_fg(t):
+    s = npc_back(990, 1880, 1.3, "#b9a27a", t, 3)
+    s += plant(70, 1960, 1.6)
+    s += ('<g stroke="#111" stroke-width="6"><path d="M160 1960 L200 1760 L330 1760 L370 1960 Z" fill="#3a2d2a"/>'
+          '<rect x="190" y="1700" width="150" height="80" fill="#1d1d24"/>'
+          '<text x="265" y="1748" text-anchor="middle" font-family="Georgia" font-size="22" fill="#f2c230" stroke="none">TONIGHT:</text></g>'
+          '<text x="265" y="1810" text-anchor="middle" font-family="Georgia" font-size="20" fill="#f4f1ea">$400 WATER</text>')
+    return s
+
+def card_terminal(k, state="processing", t=0.0):
+    """hand-held card machine close-up. state: processing | declined"""
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#2a1e22" />'
+    s += '<path d="M-100 1500 L1200 1500 L1200 2100 L-100 2100 Z" fill="#ece6da" stroke="#111" stroke-width="8"/>'
+    s += candle_small(160, 1520, t) + candle_small(940, 1520, t + 1)
+    s += ('<g stroke="#111" stroke-width="10"><rect x="290" y="560" width="500" height="980" rx="70" fill="#3a3f4a"/>'
+          '<rect x="340" y="640" width="400" height="330" rx="20" fill="#cfe8c8"/></g>')
+    for i in range(12):                                                                      # keypad
+        x, y = 380 + (i % 3) * 120, 1040 + (i // 3) * 110
+        col = ["#e8e8e8"] * 9 + ["#ff3b5c", "#e8e8e8", "#39ff88"]
+        s += f'<rect x="{x}" y="{y}" width="90" height="80" rx="14" fill="{col[i]}" stroke="#111" stroke-width="5"/>'
+    s += '<rect x="330" y="1520" width="420" height="50" fill="#1d1d24" stroke="#111" stroke-width="6"/>'
+    s += '<rect x="420" y="1440" width="240" height="160" rx="10" fill="#2f6bff" stroke="#111" stroke-width="6" transform="rotate(-6 540 1520)"/>'
+    s += '<rect x="440" y="1470" width="60" height="44" rx="6" fill="#f2c230" stroke="#111" stroke-width="4" transform="rotate(-6 540 1520)"/>'
+    if state == "processing":
+        dots = "." * (1 + int(t * 4) % 3)
+        s += f'<text x="540" y="760" text-anchor="middle" font-family="Courier New" font-weight="bold" font-size="40" fill="#1d3a1a">TOTAL $212.40</text>'
+        s += f'<text x="540" y="860" text-anchor="middle" font-family="Courier New" font-weight="bold" font-size="40" fill="#1d3a1a">PROCESSING{dots}</text>'
+        s += f'<rect x="380" y="900" width="320" height="30" fill="none" stroke="#1d3a1a" stroke-width="4"/><rect x="384" y="904" width="{312 * min(1, k):.0f}" height="22" fill="#1d3a1a"/>'
+    else:
+        s = s.replace('fill="#cfe8c8"', 'fill="#ffb3b3"')
+        s += '<text x="540" y="790" text-anchor="middle" font-family="Courier New" font-weight="bold" font-size="76" fill="#a01020">DECLINED</text>'
+        s += '<text x="540" y="880" text-anchor="middle" font-family="Courier New" font-weight="bold" font-size="32" fill="#a01020">INSUFFICIENT FUNDS</text>'
+    return s
+
+def dish_pit(t):
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#9aa39c"/>'
+    for y in range(380, 1250, 60):                                                          # grimy tiles
+        for x in range(-100 + (30 if (y // 60) % 2 else 0), 1200, 60):
+            s += f'<rect x="{x}" y="{y}" width="60" height="60" fill="none" stroke="#868f88" stroke-width="3"/>'
+    s += crack_free(250, 420) + crack_free(820, 460) + crack_free(600, 800)
+    s += ('<g stroke="#111" stroke-width="6"><rect x="40" y="480" width="360" height="22" fill="#bfc6d0"/><rect x="40" y="640" width="360" height="22" fill="#bfc6d0"/>'
+          '<path d="M60 480 L60 900 M380 480 L380 900" stroke-width="8"/></g>')
+    for k in range(5):                                                                      # pots on shelves
+        s += f'<g stroke="#111" stroke-width="5"><rect x="{70 + k * 64}" y="{430 - (k % 2) * 10}" width="54" height="50" rx="6" fill="#8a919b"/></g>'
+        s += f'<g stroke="#111" stroke-width="5"><ellipse cx="{100 + k * 64}" cy="620" rx="28" ry="20" fill="#f4f1ea"/></g>'
+    s += '<path d="M600 380 L1100 380" stroke="#111" stroke-width="8"/>'                       # hanging pans
+    for k in range(5):
+        x = 640 + k * 95
+        s += f'<path d="M{x} 380 L{x} 430" stroke="#111" stroke-width="5"/><circle cx="{x}" cy="{470}" r="40" fill="#3a3f4a" stroke="#111" stroke-width="6"/><path d="M{x} 430 L{x} 440" stroke="#111" stroke-width="10"/>'
+    s += ('<g transform="translate(860,640) rotate(3)" stroke="#111" stroke-width="5"><rect x="-150" y="-80" width="300" height="160" fill="#f4f1ea"/>'
+          '<text x="0" y="-36" text-anchor="middle" font-family="Arial Black" font-size="22" fill="#111" stroke="none">EMPLOYEE OF</text>'
+          '<text x="0" y="-6" text-anchor="middle" font-family="Arial Black" font-size="22" fill="#111" stroke="none">THE MONTH:</text>'
+          '<text x="0" y="40" text-anchor="middle" font-family="Arial Black" font-size="30" fill="#c0392b" stroke="none">THE SPONGE</text></g>')
+    s += ('<g transform="translate(560,600) rotate(-4)" stroke="#111" stroke-width="5"><rect x="-90" y="-50" width="180" height="100" fill="#ffe14d"/>'
+          '<text x="0" y="-8" text-anchor="middle" font-family="Arial Black" font-size="20" fill="#111" stroke="none">WASH HANDS</text>'
+          '<text x="0" y="22" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#111" stroke="none">(and dishes, champ)</text></g>')
+    s += fluorescent(300, 330, t, flick=True)
+    s += '<path d="M-100 1250 L1200 1250 L1200 2100 L-100 2100 Z" fill="#6f7670" stroke="#111" stroke-width="6"/>'
+    for x in range(-100, 1200, 120):
+        s += f'<path d="M{x} 1250 L{x - 80} 2100" stroke="#5f665f" stroke-width="4"/>'
+    s += '<ellipse cx="760" cy="1500" rx="200" ry="30" fill="#8ccbe6" opacity="0.7"/>'
+    s += npc_stand(930, 1300, 0.85, coat="#f4f1ea", mood="laugh", hair="#2b2b35")              # chef laughing
+    s += '<g stroke="#111" stroke-width="5"><path d="M880 1000 C860 940 900 920 930 940 C950 910 1000 930 980 1000 Z" fill="#ffffff"/></g>'
+    return s
+
+def sink_and_dishes(t, n=14):
+    s = '<g stroke="#111" stroke-width="7"><rect x="120" y="1360" width="840" height="120" fill="#bfc6d0"/><rect x="120" y="1480" width="840" height="420" fill="#8a919b"/></g>'
+    s += '<rect x="300" y="1340" width="480" height="60" rx="20" fill="#9fc8dc" stroke="#111" stroke-width="6"/>'
+    for k in range(8):                                                                     # bubbles
+        ph = (t * 0.8 + k / 8) % 1
+        s += f'<circle cx="{320 + k * 60}" cy="{1340 - 120 * ph:.0f}" r="{12 + 10 * ph:.0f}" fill="#ffffff" opacity="{0.9 * (1 - ph):.2f}" stroke="#111" stroke-width="3"/>'
+    for k in range(n):                                                                     # mountain of plates
+        x = 180 + (k % 2) * 8
+        s += f'<ellipse cx="{x}" cy="{1350 - k * 20}" rx="70" ry="16" fill="#f4f1ea" stroke="#111" stroke-width="4"/>'
+        s += f'<ellipse cx="{880 - (k % 2) * 8}" cy="{1350 - k * 18}" rx="70" ry="16" fill="#f4f1ea" stroke="#111" stroke-width="4"/>'
+    for k in range(6):                                                                     # steam
+        ph = (t * 1.1 + k / 6) % 1
+        s += f'<circle cx="{350 + k * 80 + 20 * math.sin(t * 3 + k):.0f}" cy="{1300 - 400 * ph:.0f}" r="{30 + 50 * ph:.0f}" fill="#ffffff" opacity="{0.45 * (1 - ph):.2f}"/>'
+    return s
+
+def phone_notif(x, y, sc, who, l1, l2, l3=""):
+    s = (f'<g transform="translate({x},{y}) scale({sc})" stroke="#111" stroke-width="8"><rect x="-420" y="-150" width="840" height="300" rx="40" fill="#f4f1ea"/>'
+         '<circle cx="-330" cy="-70" r="40" fill="#ff8fb1" stroke-width="5"/>'
+         f'<text x="-270" y="-56" font-family="Arial Black" font-size="46" fill="#111" stroke="none">{who}</text>'
+         f'<text x="-370" y="30" font-family="Arial" font-weight="bold" font-size="40" fill="#111" stroke="none">{l1}</text>'
+         f'<text x="-370" y="80" font-family="Arial" font-weight="bold" font-size="40" fill="#111" stroke="none">{l2}</text>'
+         f'<text x="-370" y="130" font-family="Arial" font-weight="bold" font-size="40" fill="#111" stroke="none">{l3}</text></g>')
+    return s
