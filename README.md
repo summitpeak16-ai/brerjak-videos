@@ -44,4 +44,4 @@ Follow SERIES.md for the next episode (slow rags-to-riches progression).
 - ep02 — 2026-12-03 — POV: rent is due and you have $3.17 💀 #shorts (posted https://youtube.com/shorts/BrZ5ivA1Kgg)
 - ep03 — 2026-12-04 — POV: your car dies on the way to pay rent 🚗💀 #shorts (posted https://youtube.com/shorts/iTBYpF7hxlo)
 - ep04 — 2026-12-05 — POV: your card gets declined on the first date 💳💀 #shorts (posted https://youtube.com/shorts/iOB1wf586tA)
-- ep05 — 2026-12-06 — POV: mom asks when you'll get a real job 🦃💀 #shorts (READY, not yet posted)
+- ep05 — 2026-12-06 — POV: mom asks when you'll get a real job 🦃💀 #shorts (posted https://youtube.com/shorts/NM9_zNpo0Bo)
