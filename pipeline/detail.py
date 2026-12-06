@@ -677,3 +677,284 @@ def phone_notif(x, y, sc, who, l1, l2, l3=""):
          f'<text x="-370" y="80" font-family="Arial" font-weight="bold" font-size="40" fill="#111" stroke="none">{l2}</text>'
          f'<text x="-370" y="130" font-family="Arial" font-weight="bold" font-size="40" fill="#111" stroke="none">{l3}</text></g>')
     return s
+
+# ---------- ep05 'Family Dinner': relatives, mom's porch, dining room, kids table, mom's kitchen, backyard ----------
+def relative(kind, x, y, sc=1.0, mood="meh", t=0.0, arm_up=False):
+    """grey wojak relatives. kind: mom | grandma | cousin | uncle | kid"""
+    cfg = {"mom": ("#c98da0", "#8c8c8c"), "grandma": ("#9a8fb5", "#ececec"), "cousin": ("#f4f4f4", "#2b2b35"),
+           "uncle": ("#5c7a5c", "#d9d9d9"), "kid": ("#e0b04a", "#6b4a33"), "kid2": ("#6fa8dc", "#2b2b35")}[kind]
+    s = npc_stand(x, y, sc, coat=cfg[0], mood=mood, hair=cfg[1], arm_up=arm_up)
+    o = f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})" stroke="#111" stroke-width="5">'
+    if kind in ("mom", "grandma"):
+        o += f'<circle cx="0" cy="-392" r="24" fill="{cfg[1]}"/>'
+        o += '<circle cx="-14" cy="-326" r="13" fill="none" stroke-width="4"/><circle cx="14" cy="-326" r="13" fill="none" stroke-width="4"/>'
+    if kind == "mom":
+        o += '<path d="M-36 -230 L36 -230 L44 -20 L-44 -20 Z" fill="#f4f1ea"/><path d="M-20 -150 C-10 -136 10 -136 20 -150" fill="none" stroke="#e0304a" stroke-width="5"/>'
+    if kind == "grandma":
+        o += '<path d="M-60 -250 L0 -150 L60 -250 L56 -200 L0 -110 L-56 -200 Z" fill="#c9b8e0"/>'
+    if kind == "cousin":
+        o += '<path d="M-30 -250 C-40 -180 -10 -150 0 -150 C10 -150 40 -180 30 -250" fill="none" stroke="#3a3f4a" stroke-width="6"/><circle cx="0" cy="-146" r="12" fill="#bfc6d0"/>'
+        o += '<rect x="-30" y="-314" width="60" height="22" rx="6" fill="#ffffff" stroke-width="4"/><path d="M-15 -314 L-15 -292 M0 -314 L0 -292 M15 -314 L15 -292" stroke-width="2"/>'
+        o += '<text x="0" y="-60" text-anchor="middle" font-family="Arial Black" font-size="22" fill="#2f6bff" stroke="none">DDS</text>'
+        sp = 1 + 0.3 * math.sin(t * 20)
+        o += (f'<g transform="translate(44,-306) scale({sp:.2f})"><path d="M0 -26 L6 -6 L26 0 L6 6 L0 26 L-6 6 L-26 0 L-6 -6 Z" fill="#ffffff" stroke-width="3"/></g>')
+    if kind == "uncle":
+        o += '<path d="M-26 -308 C-14 -318 14 -318 26 -308 C14 -300 -14 -300 -26 -308 Z" fill="#6b5a4a"/>'
+        o += '<g stroke-width="4"><rect x="-44" y="-384" width="36" height="20" rx="6" fill="#111"/><rect x="8" y="-384" width="36" height="20" rx="6" fill="#111"/><path d="M-8 -374 L8 -374"/></g>'
+        o += '<text x="0" y="-150" text-anchor="middle" font-family="Arial Black" font-size="30" fill="#f2c230" stroke="none">HODL</text>'
+    return s + o + '</g>'
+
+def wilted_flowers(x, y, rot=-20):
+    s = f'<g transform="translate({x},{y}) rotate({rot})" stroke="#111" stroke-width="4">'
+    for k, a in enumerate((-30, -10, 10, 30)):
+        ex, ey = 60 * math.sin(math.radians(a)), -80 - 10 * (k % 2)
+        s += f'<path d="M0 0 Q{ex / 2:.0f} -40 {ex:.0f} {ey}" fill="none" stroke="#5a7a3a" stroke-width="5"/>'
+        s += f'<path d="M{ex:.0f} {ey} q-10 20 -18 26 q14 -2 18 8 q4 -10 18 -8 q-8 -6 -18 -26 Z" fill="#c98da0"/>'
+    s += '<path d="M-24 -30 L24 -30 L14 20 L-14 20 Z" fill="#d8c49c"/><text x="0" y="4" text-anchor="middle" font-family="Arial Black" font-size="11" fill="#c0392b" stroke="none">$2.99</text>'
+    return s + '</g>'
+
+def porch(t):
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#2c2f4a"/>'                       # dusk sky
+    s += '<circle cx="900" cy="560" r="60" fill="#e8d9a8" opacity="0.8"/>'
+    s += '<rect x="-100" y="480" width="1300" height="1000" fill="#8c8478"/>'                         # siding
+    for y in range(500, 1480, 46):
+        s += f'<path d="M-100 {y} L1200 {y}" stroke="#7a7266" stroke-width="5"/>'
+    s += '<path d="M-100 480 L540 380 L1200 480" fill="#5a4a44" stroke="#111" stroke-width="8"/>'       # roof edge
+    s += ('<g stroke="#111" stroke-width="8"><rect x="400" y="760" width="280" height="580" fill="#6b4a33"/>'   # door frame
+          '<rect x="380" y="740" width="320" height="30" fill="#f4f1ea"/></g>')
+    s += '<path d="M420 780 L660 780 L660 1340 L420 1340 Z" fill="#ffe9a0" opacity="0.85"/>'          # warm light from the open door
+    for wx in (90, 790):                                                                             # windows with family silhouettes
+        s += f'<g stroke="#111" stroke-width="7"><rect x="{wx}" y="700" width="200" height="240" fill="#ffd76a"/><path d="M{wx + 100} 700 L{wx + 100} 940 M{wx} 820 L{wx + 200} 820" stroke-width="5"/></g>'
+        s += f'<circle cx="{wx + 60}" cy="790" r="22" fill="#5a4a44" opacity="0.6"/><circle cx="{wx + 150}" cy="800" r="20" fill="#5a4a44" opacity="0.6"/>'
+        s += f'<rect x="{wx - 20}" y="680" width="40" height="280" fill="#3a5a44" stroke="#111" stroke-width="5"/><rect x="{wx + 180}" y="680" width="40" height="280" fill="#3a5a44" stroke="#111" stroke-width="5"/>'
+    s += ('<g transform="translate(540,640) rotate(-2)" stroke="#111" stroke-width="5"><rect x="-130" y="-40" width="260" height="80" fill="#f4f1ea"/>'
+          '<text x="0" y="-6" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="26" fill="#111" stroke="none">LIVE LAUGH</text>'
+          '<text x="0" y="26" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="26" fill="#c0392b" stroke="none">GET A REAL JOB</text></g>')
+    s += bulb(340, 820, t) + bulb(740, 820, t + 1)
+    s += crack_free(250, 1000) + crack_free(900, 1060)
+    s += string_lights([(-40, 500), (540, 560), (1120, 500)], t, cols=("#ffe9a0", "#ff4fa0", "#ffd76a"))
+    s += '<path d="M-100 1340 L1200 1340 L1200 2100 L-100 2100 Z" fill="#7a6a58" stroke="#111" stroke-width="6"/>'   # porch boards
+    for y in range(1380, 2100, 70):
+        s += f'<path d="M-100 {y} L1200 {y}" stroke="#665848" stroke-width="5"/>'
+    s += ('<g stroke="#111" stroke-width="6"><path d="M380 1350 L700 1350 L730 1440 L350 1440 Z" fill="#8a6a3a"/></g>'
+          '<text x="540" y="1410" text-anchor="middle" font-family="Arial Black" font-size="26" fill="#3a2a1a">WELCOME (mostly)</text>')
+    return s
+
+def boat_trailer(x, y, sc=1.0):
+    return (f'<g transform="translate({x},{y}) scale({sc})" stroke="#111" stroke-width="7">'
+            '<path d="M-260 -20 L260 -20 L200 80 L-200 80 Z" fill="#f4f4f4"/><path d="M-260 -20 L260 -20 L250 10 L-252 10 Z" fill="#2f6bff"/>'
+            '<path d="M-60 -20 L-40 -110 L120 -110 L150 -20 Z" fill="#cfe8ff"/>'
+            '<text x="0" y="60" text-anchor="middle" font-family="Georgia" font-style="italic" font-weight="bold" font-size="34" fill="#111" stroke="none">MOLAR EXPRESS</text>'
+            '<path d="M-220 100 L220 100" stroke-width="10"/><circle cx="-130" cy="120" r="30" fill="#2b2b35"/><circle cx="130" cy="120" r="30" fill="#2b2b35"/></g>')
+
+def porch_fg(t):
+    s = ''
+    for x in (-40, 120, 960, 1110):                                                                  # hedges
+        s += f'<ellipse cx="{x}" cy="1880" rx="140" ry="110" fill="#3a5a34" stroke="#111" stroke-width="6"/>'
+        s += f'<path d="M{x - 60} 1850 q20 -30 40 0 M{x + 10} 1830 q20 -30 40 0" fill="none" stroke="#2c4628" stroke-width="5"/>'
+    s += ('<g stroke="#111" stroke-width="6"><rect x="250" y="1700" width="16" height="230" fill="#6b4a33"/>'                  # mailbox
+          '<path d="M200 1640 L320 1640 L320 1710 L200 1710 Z" fill="#8a919b"/><path d="M200 1640 C200 1600 320 1600 320 1640" fill="#8a919b"/>'
+          '<rect x="316" y="1600" width="10" height="60" fill="#e0304a"/></g>'
+          '<text x="260" y="1690" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#111">BILLS</text>')
+    s += ('<g transform="translate(830,1760)" stroke="#111" stroke-width="5"><path d="M0 0 L0 120 M-10 120 L10 120" stroke-width="6"/>'           # flamingo
+          '<ellipse cx="0" cy="-20" rx="50" ry="30" fill="#ff8fb1"/><path d="M40 -30 C70 -100 30 -130 40 -150" fill="none" stroke="#ff8fb1" stroke-width="14"/>'
+          '<path d="M40 -30 C70 -100 30 -130 40 -150" fill="none" stroke="#111" stroke-width="3"/><circle cx="44" cy="-156" r="14" fill="#ff8fb1"/></g>')
+    s += ('<g transform="translate(680,1880)" stroke="#111" stroke-width="5"><path d="M-30 0 L30 0 L20 -60 L-20 -60 Z" fill="#2f6bff"/>'          # gnome
+          '<circle cx="0" cy="-76" r="20" fill="#d9d9d9"/><path d="M-22 -86 L0 -150 L22 -86 Z" fill="#e0304a"/><path d="M-16 -66 C-10 -40 10 -40 16 -66" fill="#f4f1ea"/></g>')
+    return s
+
+def dining_room(t):
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#8a8466"/>'                         # tired floral wallpaper
+    for i, y in enumerate(range(480, 1300, 110)):
+        for x in range(-60 + (55 if i % 2 else 0), 1200, 110):
+            s += f'<g transform="translate({x},{y})" opacity="0.5"><circle r="12" fill="#a39a74"/><circle cx="14" r="7" fill="#a39a74"/><circle cx="-14" r="7" fill="#a39a74"/></g>'
+    s += '<rect x="-100" y="1180" width="1300" height="40" fill="#5a4a3a" stroke="#111" stroke-width="6"/>'   # chair rail
+    s += '<rect x="-100" y="1220" width="1300" height="120" fill="#6b5a46"/>'
+    # photo wall: cousin's diploma huge & gold, Jak's photo tiny & crooked
+    s += ('<g stroke="#111" stroke-width="8"><rect x="300" y="500" width="300" height="340" fill="#f2c230"/><rect x="326" y="526" width="248" height="288" fill="#cfe8ff"/></g>'
+          '<circle cx="450" cy="640" r="60" fill="#d9d9d9" stroke="#111" stroke-width="6"/><path d="M390 600 C400 560 500 560 510 600 Z" fill="#2b2b35" stroke="#111" stroke-width="5"/>'
+          '<rect x="420" y="660" width="60" height="18" rx="5" fill="#ffffff" stroke="#111" stroke-width="3"/>'
+          '<path d="M380 560 L450 530 L520 560 L450 590 Z" fill="#111"/>'
+          '<text x="450" y="790" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="28" fill="#111">DR. KYLE, DDS</text>')
+    s += ('<g transform="translate(700,560) rotate(14)" stroke="#111" stroke-width="5"><rect x="-44" y="-50" width="88" height="100" fill="#8a919b"/><rect x="-34" y="-40" width="68" height="64" fill="#cfd4dc"/>'
+          '<text x="0" y="40" text-anchor="middle" font-family="Arial Black" font-size="14" fill="#111" stroke="none">?</text></g>')
+    s += ('<g transform="translate(160,600) rotate(-3)" stroke="#111" stroke-width="5"><rect x="-110" y="-60" width="220" height="120" fill="#f4f1ea"/>'
+          '<text x="0" y="-14" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="22" fill="#111" stroke="none">BLESS THIS</text>'
+          '<text x="0" y="22" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="22" fill="#c0392b" stroke="none">MESS (him)</text></g>')
+    s += ('<g stroke="#111" stroke-width="7"><rect x="800" y="500" width="240" height="680" fill="#5a3e2b"/>'                    # china cabinet
+          '<rect x="824" y="530" width="192" height="280" fill="#b9c8cf"/><rect x="824" y="840" width="192" height="300" fill="#4a3324"/></g>')
+    for k in range(6):
+        s += f'<ellipse cx="{860 + (k % 3) * 60}" cy="{620 + (k // 3) * 110}" rx="24" ry="30" fill="#f4f1ea" stroke="#111" stroke-width="4"/>'
+    s += wall_clock(170, 820, t) + crack_free(240, 950) + crack_free(700, 760)
+    s += ('<g stroke="#111" stroke-width="6"><path d="M540 380 L540 430" /><path d="M470 430 L610 430 L580 480 L500 480 Z" fill="#c9b07a"/></g>'
+          '<ellipse cx="540" cy="500" rx="300" ry="90" fill="#ffe9a0" opacity="0.18"/>')
+    s += string_lights([(-40, 470), (540, 500), (1120, 470)], t, cols=("#ffe9a0", "#ffd76a", "#fff3c4"))
+    s += '<path d="M-100 1340 L1200 1340 L1200 2100 L-100 2100 Z" fill="#7a6248" stroke="#111" stroke-width="6"/>'   # wood floor
+    for x in range(-100, 1200, 90):
+        s += f'<path d="M{x} 1340 L{x - 60} 2100" stroke="#6a5440" stroke-width="4"/>'
+    return s
+
+def family_table(t, turkey=True, plates=4):
+    s = ('<g stroke="#111" stroke-width="7"><path d="M-20 1560 L1100 1560 L1140 2000 L-60 2000 Z" fill="#ece6da"/>'
+         '<path d="M-20 1560 L1100 1560 L1106 1600 L-26 1600 Z" fill="#f8f4ea"/></g>')
+    for x in range(40, 1080, 100):
+        s += f'<path d="M{x} 1610 L{x - 20 + (x - 540) * 0.05:.0f} 1990" stroke="#d6cfc0" stroke-width="5"/>'
+    if turkey:
+        s += ('<g transform="translate(540,1560)" stroke="#111" stroke-width="6"><ellipse cx="0" cy="10" rx="170" ry="34" fill="#ffffff"/>'
+              '<path d="M-120 0 C-120 -110 120 -110 120 0 Z" fill="#c9823a"/><path d="M-80 -40 C-40 -70 40 -70 80 -40" fill="none" stroke="#a8652a" stroke-width="5"/>'
+              '<path d="M110 -20 L170 -60 M-110 -20 L-170 -60" stroke-width="16"/><circle cx="176" cy="-64" r="12" fill="#f4f1ea"/><circle cx="-176" cy="-64" r="12" fill="#f4f1ea"/></g>')
+    for x in (110, 330, 760, 980)[:plates]:
+        s += f'<g stroke="#111" stroke-width="5"><ellipse cx="{x}" cy="1580" rx="90" ry="22" fill="#ffffff"/><ellipse cx="{x}" cy="1580" rx="60" ry="12" fill="#f1efe9"/></g>'
+    s += ('<g stroke="#111" stroke-width="5"><ellipse cx="250" cy="1660" rx="70" ry="26" fill="#f4f1ea"/><ellipse cx="250" cy="1650" rx="50" ry="24" fill="#fff8e0"/>'
+          '<path d="M820 1680 L880 1680 L870 1640 L830 1640 Z" fill="#8a5a3a"/><ellipse cx="850" cy="1640" rx="22" ry="7" fill="#6b3a1a"/></g>'
+          '<text x="250" y="1720" text-anchor="middle" font-family="Arial Black" font-size="18" fill="#7a6248">MASHED</text>')
+    for gx in (200, 440, 660, 900):
+        s += (f'<g stroke="#111" stroke-width="4"><path d="M{gx - 20} 1500 L{gx + 20} 1500 L{gx + 14} 1540 C{gx + 8} 1552 {gx - 8} 1552 {gx - 14} 1540 Z" fill="#7a1530" opacity="0.9"/>'
+              f'<path d="M{gx} 1550 L{gx} 1576" stroke-width="5"/></g>')
+    return s
+
+def dining_fg(t):
+    s = ('<g transform="translate(110,1900)" stroke="#111" stroke-width="6"><ellipse cx="0" cy="0" rx="120" ry="70" fill="#8a919b"/>'           # fat cat on a chair
+         '<circle cx="80" cy="-50" r="44" fill="#8a919b"/><path d="M50 -84 L60 -120 L80 -90 Z M96 -88 L116 -118 L118 -80 Z" fill="#8a919b"/>'
+         '<path d="M66 -54 L76 -50 M92 -54 L102 -50" stroke-width="4"/><path d="M-110 10 C-170 0 -170 -60 -130 -70" fill="none" stroke-width="14"/></g>')
+    s += ('<g transform="translate(960,1900) rotate(-6)" stroke="#111" stroke-width="5"><rect x="-110" y="-60" width="220" height="110" rx="10" fill="#f4f1ea"/>'
+          '<text x="0" y="-10" text-anchor="middle" font-family="Arial Black" font-size="22" fill="#111" stroke="none">KIDS TABLE</text>'
+          '<text x="0" y="24" text-anchor="middle" font-family="Arial Black" font-size="18" fill="#c0392b" stroke="none">(+ cousin\'s bro)</text></g>')
+    return s
+
+def kids_table(t):
+    s = ('<g stroke="#111" stroke-width="6"><rect x="200" y="1560" width="680" height="40" fill="#ff8fb1"/>'
+         '<path d="M240 1600 L240 1800 M840 1600 L840 1800" stroke-width="12"/></g>')
+    s += ('<g stroke="#111" stroke-width="4"><rect x="300" y="1520" width="70" height="40" fill="#ffffff"/>'
+          '<path d="M320 1530 L350 1550 M310 1550 L340 1530" stroke="#2f6bff" stroke-width="5"/>'
+          '<rect x="640" y="1500" width="40" height="60" rx="8" fill="#39ff88"/><rect x="650" y="1484" width="20" height="18" fill="#e0304a"/></g>')
+    for k, c in enumerate(("#e0304a", "#2f6bff", "#f2c230", "#2fae6a")):
+        s += f'<rect x="{430 + k * 30}" y="1540" width="12" height="40" rx="3" fill="{c}" stroke="#111" stroke-width="3" transform="rotate({-20 + 14 * k} {436 + k * 30} 1560)"/>'
+    return s
+
+def moms_kitchen(t):
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#9a9a7a"/>'
+    for y in range(820, 1180, 50):                                                                   # backsplash tiles
+        for x in range(-100 + (25 if (y // 50) % 2 else 0), 1200, 50):
+            s += f'<rect x="{x}" y="{y}" width="50" height="50" fill="none" stroke="#86866a" stroke-width="3"/>'
+    s += ('<g stroke="#111" stroke-width="7"><rect x="-20" y="480" width="520" height="300" fill="#a87a4a"/><path d="M240 480 L240 780" stroke-width="5"/>'
+          '<rect x="640" y="480" width="440" height="740" fill="#e8e8e0"/><path d="M640 820 L1080 820" stroke-width="6"/>'
+          '<path d="M680 600 L680 720 M680 880 L680 1040" stroke-width="12"/></g>')
+    s += ('<g transform="translate(860,680)" stroke="#111" stroke-width="4"><rect x="-70" y="-80" width="140" height="160" fill="#cfe8ff"/>'      # fridge photo: cousin
+          '<circle cx="0" cy="-10" r="40" fill="#d9d9d9"/><rect x="-20" y="4" width="40" height="12" fill="#ffffff"/>'
+          '<text x="0" y="66" text-anchor="middle" font-family="Comic Sans MS, cursive" font-size="20" fill="#111" stroke="none">our DOCTOR</text></g>')
+    s += ('<g transform="translate(900,960) rotate(5)" stroke="#111" stroke-width="4"><rect x="-60" y="-30" width="120" height="60" fill="#f4f1ea"/>'
+          '<text x="0" y="-4" text-anchor="middle" font-family="Comic Sans MS, cursive" font-size="16" fill="#111" stroke="none">his drawing</text>'
+          '<text x="0" y="18" text-anchor="middle" font-family="Comic Sans MS, cursive" font-size="16" fill="#c0392b" stroke="none">(age 6) A+</text></g>')
+    for k, c in enumerate(("#e0304a", "#2f6bff", "#f2c230")):
+        s += f'<circle cx="{760 + k * 90}" cy="{880 + 40 * (k % 2)}" r="14" fill="{c}" stroke="#111" stroke-width="4"/>'
+    s += ('<g stroke="#111" stroke-width="6"><rect x="40" y="840" width="200" height="200" fill="#1a2a4a"/><path d="M140 840 L140 1040 M40 940 L240 940" stroke-width="5"/></g>'
+          '<circle cx="190" cy="890" r="20" fill="#e8d9a8"/>')
+    s += ('<g transform="translate(400,900)" stroke="#111" stroke-width="5"><rect x="-70" y="-40" width="140" height="80" fill="#f4f1ea"/>'
+          '<text x="0" y="-6" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="18" fill="#111" stroke="none">KITCHEN CLOSED</text>'
+          '<text x="0" y="22" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="18" fill="#c0392b" stroke="none">(except for KYLE)</text></g>')
+    s += fluorescent(300, 420, t) + crack_free(540, 500)
+    s += '<g stroke="#111" stroke-width="7"><rect x="-100" y="1180" width="760" height="60" fill="#d8c49c"/><rect x="-100" y="1240" width="760" height="300" fill="#a87a4a"/></g>'
+    for k in range(4):
+        s += f'<g stroke="#111" stroke-width="5"><rect x="{60 + k * 110}" y="{1110 - (k % 2) * 20}" width="80" height="{70 + (k % 2) * 20}" rx="8" fill="#8a919b"/></g>'
+    s += '<path d="M-100 1540 L1200 1540 L1200 2100 L-100 2100 Z" fill="#c8c0a8" stroke="#111" stroke-width="6"/>'
+    for i, y in enumerate(range(1540, 2100, 80)):
+        for j, x in enumerate(range(-100, 1200, 80)):
+            if (i + j) % 2:
+                s += f'<rect x="{x}" y="{y}" width="80" height="80" fill="#b0a890"/>'
+    s += ('<g stroke="#111" stroke-width="5"><rect x="120" y="1060" width="120" height="70" rx="10" fill="#f4f1ea"/><rect x="130" y="1046" width="100" height="18" fill="#e0304a"/></g>'
+          '<text x="180" y="1104" text-anchor="middle" font-family="Arial Black" font-size="14" fill="#111">LEFTOVERS</text>')
+    return s
+
+def backyard(t):
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#0e1230"/>'
+    for k in range(30):
+        s += f'<circle cx="{(k * 137) % 1100}" cy="{480 + (k * 71) % 500}" r="{2 + k % 3}" fill="#ffffff" opacity="{0.4 + 0.5 * ((k * 7) % 3) / 2:.2f}"/>'
+    s += '<circle cx="180" cy="560" r="56" fill="#e8d9a8"/><circle cx="200" cy="548" r="50" fill="#0e1230"/>'
+    s += '<path d="M-100 1000 L1200 1000 L1200 1300 L-100 1300 Z" fill="#3a3028"/>'                   # fence
+    for x in range(-100, 1200, 70):
+        s += f'<path d="M{x} 1300 L{x} 990 L{x + 30} 960 L{x + 60} 990 L{x + 60} 1300 Z" fill="#5a4a3a" stroke="#111" stroke-width="5"/>'
+    s += ('<g stroke="#111" stroke-width="8"><rect x="620" y="760" width="440" height="560" fill="#6a6258"/><path d="M600 780 L840 640 L1080 780 Z" fill="#4a3a34"/>'
+          '<rect x="700" y="880" width="260" height="200" fill="#ffd76a"/><path d="M830 880 L830 1080 M700 980 L960 980" stroke-width="5"/></g>')
+    for k, (x, sz) in enumerate(((740, 26), (800, 24), (880, 28), (930, 20))):                       # family laughing inside
+        s += f'<circle cx="{x}" cy="{940 + 6 * math.sin(t * 8 + k):.0f}" r="{sz}" fill="#5a4a44" opacity="0.65"/>'
+    s += ('<g transform="translate(830,840)" stroke="#111" stroke-width="4"><text x="0" y="0" text-anchor="middle" font-family="Arial Black" font-size="26" fill="#ffffff" stroke="none">HAHAHA</text></g>')
+    s += string_lights([(-40, 960), (540, 1010), (1120, 960)], t, cols=("#ffe9a0", "#ff4fa0", "#ffd76a", "#39ff88"))
+    s += '<path d="M-100 1300 L1200 1300 L1200 2100 L-100 2100 Z" fill="#26341e" stroke="#111" stroke-width="6"/>'
+    for k in range(40):
+        x, y = (k * 113) % 1200 - 60, 1340 + (k * 59) % 700
+        s += f'<path d="M{x} {y} l6 -22 l6 22 l6 -18 l4 18" fill="none" stroke="#3a4a2c" stroke-width="4"/>'
+    s += ('<g stroke="#111" stroke-width="6"><rect x="80" y="1340" width="150" height="110" rx="20" fill="#2b2b35"/><path d="M100 1450 L80 1560 M210 1450 L230 1560" stroke-width="8"/>'
+          '<path d="M60 1330 C80 1260 230 1260 250 1330 Z" fill="#3a3f4a"/></g>'
+          '<text x="155" y="1410" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#f2c230">GRILL DAD</text>')
+    return s
+
+def backyard_fg(t):
+    s = ('<g stroke="#111" stroke-width="6"><path d="M700 1900 C760 1820 900 1840 960 1900" fill="none" stroke="#2fae6a" stroke-width="16"/>'
+         '<circle cx="640" cy="1880" r="56" fill="none" stroke="#2fae6a" stroke-width="16"/></g>')
+    s += ('<g transform="translate(150,1880)" stroke="#111" stroke-width="5"><path d="M-30 0 L30 0 L20 -60 L-20 -60 Z" fill="#2f6bff"/>'
+          '<circle cx="0" cy="-76" r="20" fill="#d9d9d9"/><path d="M-22 -86 L0 -150 L22 -86 Z" fill="#e0304a"/></g>')
+    for x in (-40, 1100):
+        s += f'<ellipse cx="{x}" cy="1900" rx="150" ry="120" fill="#1e2a18" stroke="#111" stroke-width="6"/>'
+    return s
+
+def dream_house_cloud(t, dy=140):
+    """mom's new house drawn straight into the dream cloud (clipped to the cloud circles)"""
+    import ep_rent as R
+    clip = "".join(f'<circle cx="{x}" cy="{y + dy}" r="{r + 6}"/>' for x, y, r in R.CLOUD)
+    s = f'<defs><clipPath id="dhc">{clip}</clipPath></defs><g clip-path="url(#dhc)">'
+    s += f'<rect x="100" y="{300 + dy}" width="900" height="900" fill="#9fdcff"/>'
+    s += f'<circle cx="840" cy="{430 + dy}" r="60" fill="#ffe14d" stroke="#111" stroke-width="5"/>'
+    s += f'<rect x="100" y="{860 + dy}" width="900" height="300" fill="#6fd06a"/>'
+    g = f'<g transform="translate(560,{780 + dy})" stroke="#111" stroke-width="7">'
+    g += '<rect x="-230" y="-150" width="460" height="230" fill="#ffffff"/><path d="M-260 -140 L0 -290 L260 -140 Z" fill="#e05a4a"/>'
+    for cx in (-170, -60, 60, 170):
+        g += f'<rect x="{cx - 14}" y="-140" width="28" height="220" fill="#f4f1ea"/>'
+    g += '<rect x="-30" y="-10" width="60" height="90" fill="#6b4a33"/>'
+    for wx in (-120, 100):
+        g += f'<rect x="{wx}" y="-110" width="44" height="40" fill="#ffe14d"/>'
+    g += '<path d="M-60 -150 L60 -150 M0 -190 L0 -110" stroke="#e0304a" stroke-width="18"/><circle cx="0" cy="-150" r="22" fill="#e0304a"/>'
+    g += '</g>'
+    s += g
+    s += relative("mom", 400, 1020 + dy, 0.55, "laugh", t, arm_up=True)
+    s += ('<g transform="translate(760,%d) rotate(-6)" stroke="#111" stroke-width="5"><rect x="-70" y="-40" width="140" height="80" fill="#ffffff"/>' % (980 + dy) +
+          '<text x="0" y="12" text-anchor="middle" font-family="Arial Black" font-size="34" fill="#e0304a" stroke="none">SOLD</text></g>')
+    for k in range(6):
+        ph = (t * 0.8 + k / 6) % 1
+        x = 260 + k * 110
+        s += f'<path d="M{x} {600 + dy - 30 * ph:.0f} l8 18 l20 4 l-16 12 l4 20 l-16 -10 l-16 10 l4 -20 l-16 -12 l20 -4 Z" fill="#ffe14d" stroke="#111" stroke-width="3" opacity="{1 - ph:.2f}"/>'
+    return s + '</g>'
+
+def scratch_ticket(k_scratch, reveal=False, t=0.0):
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#2a2a1e"/>'
+    s += '<path d="M-100 1500 L1200 1500 L1200 2100 L-100 2100 Z" fill="#a87a4a" stroke="#111" stroke-width="8"/>'
+    s += ('<g transform="translate(540,1080) rotate(-3)" stroke="#111" stroke-width="10"><rect x="-360" y="-480" width="720" height="960" rx="20" fill="#f2c230"/>'
+          '<rect x="-330" y="-450" width="660" height="900" rx="14" fill="none" stroke="#c0392b" stroke-width="8" stroke-dasharray="20 14"/>'
+          '<text x="0" y="-350" text-anchor="middle" font-family="Arial Black" font-size="64" fill="#c0392b" stroke="none">LUCKY CARROT</text>'
+          '<text x="0" y="-270" text-anchor="middle" font-family="Arial Black" font-size="46" fill="#111" stroke="none">WIN $1,000,000</text>'
+          '<text x="0" y="-210" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="30" fill="#111" stroke="none">match 3 carrots</text>')
+    carrot = '<path d="M-40 -50 L40 -50 L0 70 Z" fill="#ff8a1e" stroke-width="6"/><path d="M-20 -50 L-30 -90 M0 -50 L0 -96 M20 -50 L30 -90" stroke="#2fae6a" stroke-width="10"/>'
+    for i, x in enumerate((-220, 0, 220)):
+        s += f'<g transform="translate({x},20)"><rect x="-95" y="-120" width="190" height="240" rx="16" fill="#f4f1ea" stroke-width="7"/>'
+        shown = k_scratch > i + 0.5 if i < 2 else reveal
+        if shown and i < 2:
+            s += carrot
+        elif shown:
+            s += '<text x="0" y="-6" text-anchor="middle" font-family="Arial Black" font-size="40" fill="#111" stroke="none">TRY</text><text x="0" y="44" text-anchor="middle" font-family="Arial Black" font-size="40" fill="#111" stroke="none">AGAIN</text>'
+        else:
+            s += '<rect x="-80" y="-104" width="160" height="208" rx="10" fill="#9aa3ad" stroke-width="4"/>'
+            if i == 2:
+                s += '<text x="0" y="20" text-anchor="middle" font-family="Arial Black" font-size="80" fill="#6b7480" stroke="none">?</text>'
+        s += '</g>'
+    s += ('<text x="0" y="300" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="40" fill="#111" stroke="none">"for my favorite grandson"</text>'
+          '<text x="0" y="370" text-anchor="middle" font-family="Comic Sans MS, cursive" font-size="32" fill="#c0392b" stroke="none">- grandma &lt;3</text></g>')
+    return s
+
+def tupperware(x, y, sc=1.0, note=True):
+    s = (f'<g transform="translate({x},{y}) scale({sc})" stroke="#111" stroke-width="6"><rect x="-90" y="-50" width="180" height="90" rx="14" fill="#f4f1ea" opacity="0.95"/>'
+         '<rect x="-96" y="-66" width="192" height="26" rx="8" fill="#2f6bff"/><ellipse cx="-30" cy="0" rx="34" ry="18" fill="#c9823a" stroke-width="4"/><ellipse cx="34" cy="4" rx="30" ry="16" fill="#fff8e0" stroke-width="4"/>')
+    if note:
+        s += ('<g transform="translate(40,-96) rotate(8)"><rect x="-80" y="-34" width="160" height="68" fill="#ffe14d" stroke-width="4"/>'
+              '<text x="0" y="-4" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="18" fill="#111" stroke="none">proud of you</text>'
+              '<text x="0" y="20" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="18" fill="#c0392b" stroke="none">anyway &lt;3 mom</text></g>')
+    return s + '</g>'
