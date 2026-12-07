@@ -45,3 +45,4 @@ Follow SERIES.md for the next episode (slow rags-to-riches progression).
 - ep03 — 2026-12-04 — POV: your car dies on the way to pay rent 🚗💀 #shorts (posted https://youtube.com/shorts/iTBYpF7hxlo)
 - ep04 — 2026-12-05 — POV: your card gets declined on the first date 💳💀 #shorts (posted https://youtube.com/shorts/iOB1wf586tA)
 - ep05 — 2026-12-06 — POV: mom asks when you'll get a real job 🦃💀 #shorts (posted https://youtube.com/shorts/NM9_zNpo0Bo)
+- ep06 — 2026-12-07 — POV: you get laid off and the severance is a $5 gift card 💀 #shorts (READY, not yet posted)

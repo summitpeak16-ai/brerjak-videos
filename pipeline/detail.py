@@ -958,3 +958,204 @@ def tupperware(x, y, sc=1.0, note=True):
               '<text x="0" y="-4" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="18" fill="#111" stroke="none">proud of you</text>'
               '<text x="0" y="20" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="18" fill="#c0392b" stroke="none">anyway &lt;3 mom</text></g>')
     return s + '</g>'
+
+# ---------- ep06 'Laid Off': HR office, cardboard box, HR Karen, security guard, unemployment office, CEO dream ----------
+def role_npc(kind, x, y, sc=1.0, mood="meh", t=0.0, arm_up=False):
+    """grey wojak NPCs with a job. kind: karen (HR) | guard | clerk | job (job seeker, random coat)"""
+    if kind == "karen":
+        s = npc_stand(x, y, sc, coat="#b07aa0", mood=mood, hair="#d9b36a", arm_up=arm_up)
+        o = (f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})" stroke="#111" stroke-width="5">'
+             '<path d="M-56 -336 C-70 -300 -64 -276 -50 -268 M56 -336 C70 -300 64 -276 50 -268" fill="none" stroke="#d9b36a" stroke-width="16"/>'
+             '<rect x="-36" y="-340" width="28" height="18" rx="4" fill="none" stroke-width="4"/><rect x="8" y="-340" width="28" height="18" rx="4" fill="none" stroke-width="4"/>'
+             '<path d="M-30 -262 L0 -150 L30 -262" fill="none" stroke="#2f6bff" stroke-width="5"/><rect x="-22" y="-150" width="44" height="56" rx="4" fill="#f4f1ea" stroke-width="4"/>'
+             '<text x="0" y="-116" text-anchor="middle" font-family="Arial Black" font-size="14" fill="#c0392b" stroke="none">HR</text></g>')
+        return s + o
+    if kind == "guard":
+        s = npc_stand(x, y, sc, coat="#2b3a66", mood=mood, hair="#2b2b35", arm_up=arm_up)
+        o = (f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})" stroke="#111" stroke-width="5">'
+             '<path d="M-58 -356 C-50 -400 50 -400 58 -356 L70 -350 L-70 -350 Z" fill="#1d2440"/><rect x="-10" y="-394" width="20" height="16" fill="#f2c230" stroke-width="3"/>'
+             '<rect x="-44" y="-340" width="36" height="20" rx="6" fill="#111" stroke-width="4"/><rect x="8" y="-340" width="36" height="20" rx="6" fill="#111" stroke-width="4"/>'
+             '<path d="M-30 -200 L-10 -200 L-14 -176 L-26 -176 Z" fill="#f2c230" stroke-width="3"/>'
+             '<text x="0" y="-100" text-anchor="middle" font-family="Arial Black" font-size="22" fill="#f2c230" stroke="none">SECURITY</text></g>')
+        return s + o
+    if kind == "clerk":
+        s = npc_stand(x, y, sc, coat="#7a8a6a", mood=mood, hair="#888888", arm_up=arm_up)
+        o = (f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})" stroke="#111" stroke-width="5">'
+             '<path d="M-20 -300 L20 -300" stroke-width="6"/><path d="M-22 -312 C-10 -318 10 -318 22 -312" fill="none" stroke-width="3"/></g>')
+        return s + o
+    r = random.Random(int(x * 7 + y))
+    coat = r.choice(["#7c838d", "#8a7a6a", "#6a7a8a", "#8a6a7a", "#7a8a7a"])
+    hair = r.choice(["#4a3a2e", "#2b2b35", "#d9b36a", "#888888", "#6b4a33"])
+    s = npc_stand(x, y, sc, coat=coat, mood=mood, hair=hair, arm_up=arm_up)
+    return s
+
+def cardboard_box(x, y, sc=1.0, items=True, broken=False):
+    s = f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})" stroke="#111" stroke-width="6">'
+    if items:
+        s += ('<path d="M-60 -60 C-90 -130 -110 -150 -96 -180 C-70 -150 -60 -110 -50 -60 Z" fill="#8a7a3a"/>'           # dead plant
+              '<path d="M-40 -60 C-30 -140 -10 -160 -6 -190 C6 -150 -4 -110 -20 -60 Z" fill="#8a7a3a"/>'
+              '<rect x="10" y="-110" width="44" height="54" rx="4" fill="#ffffff"/><path d="M54 -100 C74 -100 74 -74 54 -74" fill="none" stroke-width="5"/>'
+              '<text x="32" y="-76" text-anchor="middle" font-family="Arial Black" font-size="11" fill="#111" stroke="none">#1 DAD</text>'
+              '<rect x="64" y="-84" width="50" height="22" rx="6" fill="#c0392b"/>'                                         # stapler
+              '<rect x="-14" y="-150" width="60" height="80" fill="#cfe8ff" transform="rotate(-10 16 -110)"/>')            # framed photo
+    s += ('<path d="M-130 -60 L130 -60 L120 80 L-120 80 Z" fill="#c9a26a"/>'
+          '<path d="M-130 -60 L-160 -100 L-110 -60 M130 -60 L160 -100 L110 -60" fill="#b88a5a"/>'
+          '<path d="M-60 -10 L60 -10" stroke="#8a6a3a" stroke-width="4"/>'
+          '<text x="0" y="40" text-anchor="middle" font-family="Arial Black" font-size="24" fill="#6b4a33" stroke="none">YOUR STUFF</text>')
+    if broken:
+        s += '<path d="M-120 80 L-80 60 L-40 90 L0 64 L40 92 L80 62 L120 80" fill="none" stroke-width="6"/>'
+    return s + '</g>'
+
+def hr_office(t):
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#8c8a80"/>'
+    for x in range(-100, 1200, 140):
+        s += f'<path d="M{x} 460 L{x} 1300" stroke="#807e74" stroke-width="5"/>'
+    s += ('<g stroke="#111" stroke-width="7"><rect x="40" y="520" width="360" height="300" fill="#bfd8e8"/></g>')          # window w/ blinds
+    for y in range(530, 820, 26):
+        s += f'<path d="M44 {y} L396 {y}" stroke="#8a919b" stroke-width="9"/>'
+    s += '<path d="M220 520 L220 860" stroke="#111" stroke-width="3"/>'
+    s += ('<g transform="translate(700,640) rotate(2)" stroke="#111" stroke-width="6"><rect x="-150" y="-110" width="300" height="220" fill="#f4f1ea"/>'
+          '<text x="0" y="-60" text-anchor="middle" font-family="Arial Black" font-size="26" fill="#111" stroke="none">ORG CHART 2027</text>'
+          '<rect x="-30" y="-44" width="60" height="30" fill="#ffe14d" stroke-width="3"/><path d="M0 -14 L0 10 M-90 10 L90 10 M-90 10 L-90 30 M0 10 L0 30 M90 10 L90 30" stroke-width="3"/>'
+          '<rect x="-120" y="30" width="60" height="30" fill="#bfe3ff" stroke-width="3"/><rect x="-30" y="30" width="60" height="30" fill="#bfe3ff" stroke-width="3"/><rect x="60" y="30" width="60" height="30" fill="#ff8fb1" stroke-width="3"/>'
+          '<text x="90" y="82" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="18" fill="#111" stroke="none">jak</text>'
+          '<path d="M50 24 L130 92 M130 24 L50 92" stroke="#c0392b" stroke-width="8"/></g>')
+    s += ('<g transform="translate(990,620) rotate(-3)" stroke="#111" stroke-width="5"><rect x="-90" y="-70" width="180" height="140" fill="#1d1d24"/>'
+          '<text x="0" y="-20" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="26" fill="#f2c230" stroke="none">WE\'RE A</text>'
+          '<text x="0" y="14" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="26" fill="#f2c230" stroke="none">FAMILY</text>'
+          '<text x="0" y="46" text-anchor="middle" font-family="Arial" font-size="16" fill="#9aa3c7" stroke="none">(not legally)</text></g>')
+    s += ('<g stroke="#111" stroke-width="5">' + "".join(f'<path d="M{80 + k * 120} 920 L{140 + k * 120} 960 L{200 + k * 120} 920 Z" fill="{c}"/>'
+          for k, c in enumerate(("#ff8fb1", "#ffe14d", "#39ff88", "#21f3ff", "#ff8fb1", "#ffe14d", "#39ff88", "#21f3ff")))
+          + '<path d="M60 918 L1060 918" stroke-width="4"/></g>'
+          )
+    s += wall_clock(470, 590, t, hour=9) + fluorescent(300, 420, t) + fluorescent(800, 430, t, flick=True)
+    s += crack_free(420, 1040) + crack_free(960, 760)
+    s += ('<g stroke="#111" stroke-width="6"><rect x="880" y="1040" width="180" height="300" fill="#8a919b"/>'                   # filing cabinet + shredder
+          '<path d="M880 1140 L1060 1140 M880 1240 L1060 1240" stroke-width="5"/><rect x="940" y="1080" width="60" height="12" fill="#5a606a"/><rect x="940" y="1180" width="60" height="12" fill="#5a606a"/>'
+          '<rect x="-20" y="1120" width="160" height="220" fill="#5a606a"/><rect x="-6" y="1090" width="132" height="36" fill="#3a3f48"/></g>'
+          '<text x="60" y="1240" text-anchor="middle" font-family="Arial Black" font-size="20" fill="#f2c230">SHREDDER</text>'
+          '<text x="60" y="1270" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#f4f1ea">(your CV)</text>')
+    for k in range(5):
+        s += f'<path d="M{10 + k * 26} 1090 l6 -{30 + 10 * (k % 2)}" stroke="#f4f1ea" stroke-width="8"/>'
+    s += plant(980, 1040, 0.8, dead=True)
+    s += '<path d="M-100 1340 L1200 1340 L1200 2100 L-100 2100 Z" fill="#6a6c72" stroke="#111" stroke-width="6"/>'
+    for x in range(-100, 1200, 80):
+        s += f'<path d="M{x} 1340 L{x - 40} 2100" stroke="#5c5e64" stroke-width="3"/>'
+    return s
+
+def hr_desk(t, box=True, envelope=False):
+    s = ('<g stroke="#111" stroke-width="7"><path d="M-40 1540 L1120 1540 L1120 1600 L-40 1600 Z" fill="#c9b591"/>'
+         '<path d="M-20 1600 L1100 1600 L1100 2000 L-20 2000 Z" fill="#a8956f"/></g>')
+    s += ('<g transform="translate(560,1500)" stroke="#111" stroke-width="5"><path d="M-130 40 L130 40 L110 -10 L-110 -10 Z" fill="#3a3f48"/>'
+          '<text x="0" y="28" text-anchor="middle" font-family="Arial Black" font-size="20" fill="#f2c230" stroke="none">KAREN • PEOPLE &amp; CULTURE</text></g>')
+    s += ('<g stroke="#111" stroke-width="5"><rect x="80" y="1460" width="120" height="80" fill="#bfe3ff"/><path d="M110 1460 C120 1420 150 1420 160 1460" fill="#ffffff"/></g>'
+          '<text x="140" y="1514" text-anchor="middle" font-family="Arial Black" font-size="13" fill="#111">TISSUES</text>'
+          '<text x="140" y="1532" text-anchor="middle" font-family="Arial Black" font-size="11" fill="#c0392b">(1 per person)</text>')
+    s += ('<g stroke="#111" stroke-width="5"><ellipse cx="300" cy="1530" rx="56" ry="16" fill="#f4f1ea"/>'
+          + "".join(f'<circle cx="{270 + k * 20}" cy="{1518 - (k % 2) * 6}" r="9" fill="{c}"/>' for k, c in enumerate(("#e0304a", "#ffffff", "#2fae6a", "#ffffff"))) + '</g>')
+    if box:
+        s += cardboard_box(860, 1470, 0.8, items=False)
+    if envelope:
+        s += ('<g transform="translate(560,1420) rotate(-4)" stroke="#111" stroke-width="6"><rect x="-120" y="-70" width="240" height="140" fill="#f4f1ea"/>'
+              '<path d="M-120 -70 L0 10 L120 -70" fill="none"/><text x="0" y="52" text-anchor="middle" font-family="Arial Black" font-size="22" fill="#c0392b" stroke="none">SEVERANCE</text></g>')
+    for x in range(20, 1080, 110):
+        s += f'<path d="M{x} 1620 L{x + 10} 1990" stroke="#97845f" stroke-width="4"/>'
+    s += bill_paper(240, 1720, -8, "NDA") + bill_paper(760, 1760, 10, "SIGN HERE") + sticky(480, 1700, 6)
+    return s
+
+def unemployment_office(t, serving=3):
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#7f8a80"/>'
+    s += '<rect x="-100" y="1080" width="1300" height="260" fill="#6c7a6e"/><path d="M-100 1080 L1200 1080" stroke="#111" stroke-width="6"/>'
+    for k in range(9):                                                                               # water stains
+        s += f'<ellipse cx="{(k * 173) % 1200 - 50}" cy="{500 + (k * 97) % 160}" rx="{40 + k % 3 * 18}" ry="{18 + k % 2 * 10}" fill="#6f7a70" opacity="0.6"/>'
+    s += ('<g stroke="#111" stroke-width="8"><rect x="300" y="500" width="480" height="150" rx="10" fill="#1d1d24"/></g>'
+          '<text x="540" y="560" text-anchor="middle" font-family="Arial Black" font-size="34" fill="#9aa3c7">NOW SERVING</text>'
+          f'<text x="540" y="630" text-anchor="middle" font-family="Courier New, monospace" font-weight="bold" font-size="64" fill="#ff3b5c">{serving:03d}</text>')
+    s += ('<g stroke="#111" stroke-width="7"><rect x="-40" y="700" width="520" height="330" fill="#9aa39a"/><rect x="-20" y="720" width="480" height="230" fill="#cfe0e8" opacity="0.7"/>'
+          '<rect x="620" y="700" width="460" height="330" fill="#9aa39a"/><rect x="640" y="720" width="420" height="230" fill="#2b2b35"/></g>'
+          '<g transform="translate(850,830) rotate(-4)" stroke="#111" stroke-width="4"><rect x="-120" y="-40" width="240" height="80" fill="#f4f1ea"/>'
+          '<text x="0" y="-4" text-anchor="middle" font-family="Arial Black" font-size="30" fill="#c0392b" stroke="none">CLOSED</text>'
+          '<text x="0" y="28" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="18" fill="#111" stroke="none">(lunch. since 2019)</text></g>'
+          '<text x="220" y="1000" text-anchor="middle" font-family="Arial Black" font-size="28" fill="#111">WINDOW 1</text>')
+    s += role_npc("clerk", 220, 960, 0.55, "meh", t)
+    s += poster_free(110, 1180, "#ffe14d", ["PLEASE WAIT", "(forever)"], -3) + poster_free(470, 1190, "#bfe3ff", ["HAVE YOU TRIED", "HAVING MONEY?"], 2)
+    s += poster_free(860, 1180, "#ff8fb1", ["JOBS!", "(none)"], -2)
+    s += ('<g stroke="#111" stroke-width="5"><rect x="1000" y="1230" width="70" height="90" rx="8" fill="#e0304a"/><rect x="1014" y="1252" width="42" height="20" fill="#f4f1ea"/></g>'
+          '<text x="1035" y="1222" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#111">TAKE #</text>')
+    s += wall_clock(150, 560, t, hour=4) + fluorescent(260, 420, t, flick=True) + fluorescent(820, 430, t)
+    s += crack_free(880, 480) + crack_free(60, 1100)
+    s += string_lights([(-40, 470), (540, 488), (1120, 470)], t, cols=("#e8f6ff", "#bfc6d0", "#ffe14d"))
+    s += '<path d="M-100 1340 L1200 1340 L1200 2100 L-100 2100 Z" fill="#9a9a86" stroke="#111" stroke-width="6"/>'
+    for i, y in enumerate(range(1340, 2100, 90)):
+        for j, x in enumerate(range(-100, 1200, 90)):
+            if (i + j) % 2:
+                s += f'<rect x="{x}" y="{y}" width="90" height="90" fill="#8a8a76"/>'
+    return s
+
+def poster_free(x, y, col, lines, rot=0):
+    s = (f'<g transform="translate({x},{y}) rotate({rot})" stroke="#111" stroke-width="5"><rect x="-150" y="-60" width="300" height="120" fill="{col}"/>'
+         '<circle cx="-130" cy="-46" r="6" fill="#c0392b"/><circle cx="130" cy="-46" r="6" fill="#c0392b"/>')
+    for k, ln in enumerate(lines):
+        s += f'<text x="0" y="{-6 + k * 36}" text-anchor="middle" font-family="Arial Black" font-size="{28 if k == 0 else 22}" fill="#111" stroke="none">{ln}</text>'
+    return s + '</g>'
+
+def plastic_chairs(y, xs, t):
+    s = ""
+    for x in xs:
+        s += (f'<g stroke="#111" stroke-width="6"><path d="M{x - 60} {y - 120} L{x + 60} {y - 120} L{x + 56} {y - 20} L{x - 56} {y - 20} Z" fill="#e07a3a"/>'
+              f'<rect x="{x - 66}" y="{y - 24}" width="132" height="24" rx="6" fill="#e07a3a"/><path d="M{x - 50} {y} L{x - 56} {y + 90} M{x + 50} {y} L{x + 56} {y + 90}" stroke-width="8"/></g>')
+    return s
+
+def unemp_fg(t):
+    s = ""
+    for x in (-20, 360, 720, 1100):                                                                  # stanchions + rope
+        s += f'<g stroke="#111" stroke-width="6"><rect x="{x - 10}" y="1720" width="20" height="200" fill="#c9a24a"/><ellipse cx="{x}" cy="1925" rx="44" ry="12" fill="#c9a24a"/><circle cx="{x}" cy="1712" r="16" fill="#e0c060"/></g>'
+    for a, b in ((-20, 360), (360, 720), (720, 1100)):
+        s += f'<path d="M{a} 1740 Q{(a + b) / 2} 1810 {b} 1740" fill="none" stroke="#111" stroke-width="18"/><path d="M{a} 1740 Q{(a + b) / 2} 1810 {b} 1740" fill="none" stroke="#c0392b" stroke-width="10"/>'
+    s += ('<g transform="translate(560,1900)" stroke="#111" stroke-width="5"><path d="M-60 0 L0 -150 L60 0 Z" fill="#ffe14d"/>'
+          '<text x="0" y="-40" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#111" stroke="none">WET</text>'
+          '<text x="0" y="-18" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#111" stroke="none">FLOOR</text></g>')
+    s += bill_paper(200, 1880, -12, "FORM 27-B") + bill_paper(880, 1890, 9, "FORM 27-C")
+    return s
+
+def number_ticket(x, y, n, rot=-8, sc=1.0):
+    return (f'<g transform="translate({x},{y}) rotate({rot}) scale({sc})" stroke="#111" stroke-width="4"><rect x="-56" y="-34" width="112" height="68" fill="#ff8fb1"/>'
+            f'<text x="0" y="16" text-anchor="middle" font-family="Courier New, monospace" font-weight="bold" font-size="40" fill="#111" stroke="none">#{n}</text></g>')
+
+def ceo_dream_cloud(t, dy=140):
+    """being his own boss, drawn into the dream cloud: corner office, CEO nameplate, the old boss brings coffee"""
+    import ep_rent as R, chars as CH, ep_9to5 as E
+    clip = "".join(f'<circle cx="{x}" cy="{y + dy}" r="{r + 6}"/>' for x, y, r in R.CLOUD)
+    s = f'<defs><clipPath id="ceo">{clip}</clipPath></defs><g clip-path="url(#ceo)">'
+    s += f'<rect x="100" y="{300 + dy}" width="900" height="900" fill="#ffb347"/>'
+    s += f'<rect x="100" y="{300 + dy}" width="900" height="300" fill="#ff8f6a"/>'
+    for k, (bx, bh) in enumerate(((180, 260), (280, 360), (400, 220), (520, 400), (650, 300), (760, 380), (880, 250))):
+        s += f'<rect x="{bx}" y="{820 + dy - bh}" width="90" height="{bh}" fill="#3a3a66" stroke="#111" stroke-width="4"/>'
+        for w in range(3):
+            s += f'<rect x="{bx + 14 + w * 24}" y="{840 + dy - bh}" width="12" height="16" fill="#ffd76a"/>'
+    s += f'<path d="M100 {820 + dy} L1000 {820 + dy}" stroke="#111" stroke-width="8"/>'
+    s += f'<rect x="100" y="{820 + dy}" width="900" height="400" fill="#5a3e2b"/>'
+    s += (f'<g transform="translate(560,{700 + dy})" stroke="#111" stroke-width="6"><path d="M-110 -40 C-110 -150 110 -150 110 -40 L110 120 L-110 120 Z" fill="#7a1530"/></g>')  # big chair
+    s += DT_head(560, 690 + dy, 0.62, t)
+    s += (f'<g transform="translate(560,{900 + dy})" stroke="#111" stroke-width="7"><rect x="-300" y="-40" width="600" height="60" fill="#3a2418"/>'
+          '<path d="M-150 -40 L150 -40 L130 -70 L-130 -70 Z" fill="#f2c230"/>'
+          '<text x="0" y="-48" text-anchor="middle" font-family="Arial Black" font-size="26" fill="#111" stroke="none">CEO: BRERJAK</text></g>')
+    for k in range(4):
+        s += E.cash_stack(300 + k * 30, 845 + dy - k * 12, -6 + 4 * k, 0.9)
+    s += CH.wrap(E.boss("shock", arm=((90, -420), (150, -470))), 860, 1130 + dy, 0.42)
+    s += (f'<g transform="translate(925,{920 + dy})" stroke="#111" stroke-width="4"><path d="M-16 -24 L16 -24 L12 20 L-12 20 Z" fill="#ffffff"/>'
+          '<path d="M-14 -30 C-6 -46 6 -46 14 -30" fill="none" stroke="#bfc6d0"/></g>')
+    s += (f'<g transform="translate(820,{620 + dy}) rotate(4)" stroke="#111" stroke-width="4"><rect x="-90" y="-26" width="180" height="52" rx="10" fill="#ffffff"/>'
+          '<text x="0" y="9" text-anchor="middle" font-family="Arial Black" font-size="20" fill="#111" stroke="none">your latte, sir</text></g>')
+    for k in range(6):
+        ph = (t * 0.8 + k / 6) % 1
+        x = 260 + k * 110
+        s += f'<path d="M{x} {560 + dy - 30 * ph:.0f} l8 18 l20 4 l-16 12 l4 20 l-16 -10 l-16 10 l4 -20 l-16 -12 l20 -4 Z" fill="#ffe14d" stroke="#111" stroke-width="3" opacity="{1 - ph:.2f}"/>'
+    return s + '</g>'
+
+def DT_head(x, y, sc, t):
+    import build_part3 as B
+    shades = (f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})" stroke="#111" stroke-width="6">'
+              '<rect x="-150" y="-40" width="130" height="60" rx="20" fill="#111"/><rect x="20" y="-40" width="130" height="60" rx="20" fill="#111"/>'
+              '<path d="M-20 -20 L20 -20" stroke-width="10"/><path d="M-130 -30 L-60 -30" stroke="#ffffff" stroke-width="6" opacity="0.6"/></g>')
+    return jak_head(x, y + 40 * sc, sc, B.sface("win")) + shades

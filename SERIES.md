@@ -22,7 +22,7 @@ Every episode different (new burden, new locations, new gags) but all on the sam
 - ep03 The Car Broke Down (open: 3 DAYS LEFT; tries to sell the clunker for rent money) — clunker dies on the freeway, walks to work in the rain, late again, boss docks pay, mechanic's bill; dreams of a supercar. ✅
 - ep04 Date Night (Broke Edition) — card declined at dinner, she leaves with a Chad, splits a single fry; dreams of the two girls. ✅
 - ep05 Family Dinner — mom asks "when will you get a real job?", cousin the dentist flexes, uncle's crypto advice; dreams of buying mom a house. ✅
-- ep06 Laid Off — company "restructures", box of desk stuff, unemployment line, applies to 100 jobs; dreams of being his own boss.
+- ep06 Laid Off — company "restructures", box of desk stuff, unemployment line, applies to 100 jobs; dreams of being his own boss. ✅
 - ep07 Two Jobs — night-shift security guard + day barista, falls asleep everywhere; dreams of sleeping in.
 - ep08 The Course Scam — buys a guru's $997 trading course, it's a PDF that says "buy low sell high"; dreams of a Lambo.
 
