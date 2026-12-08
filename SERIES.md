@@ -23,7 +23,7 @@ Every episode different (new burden, new locations, new gags) but all on the sam
 - ep04 Date Night (Broke Edition) — card declined at dinner, she leaves with a Chad, splits a single fry; dreams of the two girls. ✅
 - ep05 Family Dinner — mom asks "when will you get a real job?", cousin the dentist flexes, uncle's crypto advice; dreams of buying mom a house. ✅
 - ep06 Laid Off — company "restructures", box of desk stuff, unemployment line, applies to 100 jobs; dreams of being his own boss. ✅
-- ep07 Two Jobs — night-shift security guard + day barista, falls asleep everywhere; dreams of sleeping in.
+- ep07 Two Jobs — night-shift security guard + day barista, falls asleep everywhere; dreams of sleeping in. ✅
 - ep08 The Course Scam — buys a guru's $997 trading course, it's a PDF that says "buy low sell high"; dreams of a Lambo.
 
 ## Act 2 — Grinding & learning (tiny wins, painful losses) — banner: "day in the life of a grinding trader:"
