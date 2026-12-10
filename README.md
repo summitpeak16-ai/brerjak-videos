@@ -48,3 +48,4 @@ Follow SERIES.md for the next episode (slow rags-to-riches progression).
 - ep06 — 2026-12-07 — POV: you get laid off and the severance is a $5 gift card 💀 #shorts (posted https://youtube.com/shorts/3C-WkUfAAXA)
 - ep07 — 2026-12-08 — POV: you work 2 jobs and payday leaves you $1.31 💀 #shorts (posted https://youtube.com/shorts/oR5wVQLyJ-I)
 - ep08 — 2026-12-09 — POV: you pawn everything for a $997 trading course 💀 #shorts (posted https://youtube.com/shorts/1QNRSk_qQrU)
+- ep09 — 2026-12-10 — POV: your first green day lasts until bedtime 📈💀 #shorts (READY, not yet posted)

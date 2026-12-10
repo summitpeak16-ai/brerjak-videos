@@ -1654,3 +1654,126 @@ def library_card(x, y, rot=-6):
             '<text x="0" y="-50" text-anchor="middle" font-family="Arial Black" font-size="34" fill="#111" stroke="none">PUBLIC LIBRARY</text>'
             '<text x="0" y="10" text-anchor="middle" font-family="Arial Black" font-size="28" fill="#2f6bff" stroke="none">MEMBER: BRERJAK</text>'
             '<text x="0" y="70" text-anchor="middle" font-family="Arial Black" font-size="40" fill="#2fae6a" stroke="none">COST: $0</text></g>')
+
+# ---------------- ep09 First Green Day: public library, librarian, $1 bills, party props ----------------
+def bookshelf(x, y, w, h, seed=1, t=0.0):
+    import random
+    r = random.Random(seed)
+    s = f'<g stroke="#111" stroke-width="6"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#6b5a46"/>'
+    rows = max(1, int(h // 130))
+    rh = h / rows
+    cols = ("#8a6f6f", "#6f7f8a", "#7f8a6f", "#9a8a6a", "#6e6a80", "#8a7a5a", "#5f6f6a")
+    for i in range(rows):
+        yy = y + i * rh
+        s += f'<rect x="{x + 10}" y="{yy + 10:.0f}" width="{w - 20}" height="{rh - 20:.0f}" fill="#4a3e31" stroke-width="4"/>'
+        xx = x + 14
+        while xx < x + w - 34:
+            bw = r.choice((18, 22, 26, 30))
+            bh = rh - 26 - r.choice((0, 6, 12, 18))
+            if r.random() < 0.08:          # a leaning book
+                s += f'<rect x="{xx:.0f}" y="{yy + rh - 12 - bh:.0f}" width="{bw}" height="{bh:.0f}" fill="{r.choice(cols)}" stroke-width="3" transform="rotate(14 {xx:.0f} {yy + rh - 12:.0f})"/>'
+                xx += bw + 22
+                continue
+            s += f'<rect x="{xx:.0f}" y="{yy + rh - 12 - bh:.0f}" width="{bw}" height="{bh:.0f}" fill="{r.choice(cols)}" stroke-width="3"/>'
+            if r.random() < 0.4:
+                s += f'<path d="M{xx + 4:.0f} {yy + rh - 40:.0f} L{xx + bw - 4:.0f} {yy + rh - 40:.0f}" stroke="#d8c49c" stroke-width="3"/>'
+            xx += bw + 2
+    return s + '</g>'
+
+def library(t, sign_shh=True):
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#7d7a68"/>'
+    for k in range(8):                                                                           # water stains
+        s += f'<ellipse cx="{(k * 191) % 1200 - 40}" cy="{520 + (k * 83) % 180}" rx="{36 + k % 3 * 16}" ry="{16 + k % 2 * 8}" fill="#6f6c5c" opacity="0.6"/>'
+    s += bookshelf(-60, 560, 330, 720, 3, t) + bookshelf(810, 560, 330, 720, 4, t)
+    # tall window in the middle with the city outside
+    s += ('<g stroke="#111" stroke-width="8"><rect x="350" y="520" width="380" height="380" fill="#9fb7c9"/>'
+          '<path d="M540 520 L540 900 M350 710 L730 710" stroke-width="6"/></g>')
+    for k in range(6):
+        s += f'<rect x="{370 + k * 60}" y="{760 - (k * 37) % 90}" width="44" height="{140 + (k * 37) % 90}" fill="#7f8ea0" stroke="#111" stroke-width="3"/>'
+    s += poster_free(540, 980, "#f4f1ea", ["QUIET PLEASE", "(we mean it)"], -2)
+    s += ('<g transform="translate(940,500) rotate(4)" stroke="#111" stroke-width="4"><rect x="-90" y="-36" width="180" height="72" fill="#ffe14d"/>'
+          '<text x="0" y="-6" text-anchor="middle" font-family="Arial Black" font-size="20" fill="#111" stroke="none">PRINTING</text>'
+          '<text x="0" y="22" text-anchor="middle" font-family="Arial Black" font-size="20" fill="#c0392b" stroke="none">$0.10/page</text></g>'
+          '<g transform="translate(150,500) rotate(-4)" stroke="#111" stroke-width="4"><rect x="-96" y="-36" width="192" height="72" fill="#bfe3ff"/>'
+          '<text x="0" y="-6" text-anchor="middle" font-family="Arial Black" font-size="20" fill="#111" stroke="none">FREE WIFI</text>'
+          '<text x="0" y="22" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="18" fill="#2f6bff" stroke="none">pw: readabook</text></g>')
+    s += fluorescent(260, 430, t, flick=True) + fluorescent(820, 430, t)
+    s += crack_free(330, 1180) + crack_free(760, 470)
+    # back row of public PCs with grey NPCs
+    s += '<g stroke="#111" stroke-width="6"><rect x="-100" y="1240" width="1300" height="40" fill="#8c7a5e"/></g>'
+    for k, x in enumerate((90, 330, 750, 990)):
+        s += (f'<g stroke="#111" stroke-width="5"><rect x="{x - 70}" y="1110" width="140" height="100" rx="6" fill="#c9c4b4"/>'
+              f'<rect x="{x - 58}" y="1120" width="116" height="78" fill="#2b3550"/><rect x="{x - 14}" y="1210" width="28" height="30" fill="#c9c4b4"/></g>')
+        if k != 1:
+            s += npc_back(x, 1330, 0.75, ("#2b2b35", "#d9b36a", "#4a3a2e", "#8a8a8a")[k], t, k)
+    # carpet
+    s += '<path d="M-100 1280 L1200 1280 L1200 2100 L-100 2100 Z" fill="#6d6a5a" stroke="#111" stroke-width="6"/>'
+    for i, y in enumerate(range(1300, 2100, 70)):
+        for j, x in enumerate(range(-100, 1200, 70)):
+            if (i + j) % 3 == 0:
+                s += f'<circle cx="{x + 35}" cy="{y + 35}" r="9" fill="#5f5c4e"/>'
+    return s
+
+def librarian(x, y, sc=1.0, t=0.0, angry=True):
+    s = npc_stand(x, y, sc, coat="#8a6f8a", mood="meh", hair="#9a9a9a", arm_up=angry)
+    s += (f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})" stroke="#111" stroke-width="5">'
+          '<circle cx="0" cy="-392" r="30" fill="#9a9a9a"/>'                                               # bun
+          '<circle cx="-14" cy="-326" r="16" fill="none" stroke-width="5"/><circle cx="18" cy="-326" r="16" fill="none" stroke-width="5"/>'
+          '<path d="M2 -326 L4 -326" stroke-width="4"/>'
+          '<path d="M-8 -298 C-4 -306 4 -306 8 -298" fill="#7a1530"/>'
+          '<path d="M-60 -120 L60 -120" stroke="#f4f1ea" stroke-width="8"/></g>')
+    return s
+
+def library_fg(t):
+    s = ('<g stroke="#111" stroke-width="6"><rect x="-40" y="1700" width="360" height="150" rx="8" fill="#8c6a4a"/>'
+         '<rect x="-40" y="1680" width="360" height="30" fill="#a07a56"/>'
+         '<circle cx="20" cy="1870" r="26" fill="#2b2b35"/><circle cx="260" cy="1870" r="26" fill="#2b2b35"/></g>')
+    import random
+    r = random.Random(11)
+    xx = -20
+    while xx < 300:
+        bw = r.choice((22, 28, 34)); bh = r.choice((90, 110, 130))
+        s += f'<rect x="{xx}" y="{1680 - bh}" width="{bw}" height="{bh}" fill="{r.choice(("#8a6f6f", "#6f7f8a", "#9a8a6a", "#6e6a80"))}" stroke="#111" stroke-width="4"/>'
+        xx += bw + 3
+    s += '<text x="140" y="1790" text-anchor="middle" font-family="Arial Black" font-size="28" fill="#f4f1ea">RETURNS</text>'
+    # stacked books + a sleeping NPC's arm, front right
+    for k in range(5):
+        s += f'<rect x="{830 + (k % 2) * 14}" y="{1870 - k * 36}" width="230" height="34" fill="{("#6f7f8a", "#8a6f6f", "#7f8a6f", "#9a8a6a", "#6e6a80")[k]}" stroke="#111" stroke-width="5"/>'
+    s += ('<g transform="translate(950,1680) rotate(-8)" stroke="#111" stroke-width="4"><rect x="-80" y="-34" width="160" height="68" fill="#f4f1ea"/>'
+          '<text x="0" y="-4" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#111" stroke="none">HOW TO TRADE</text>'
+          '<text x="0" y="20" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="14" fill="#c0392b" stroke="none">(due 1998)</text></g>')
+    return s
+
+def dollar_bill(x, y, rot=0, sc=1.0):
+    return (f'<g transform="translate({x:.0f},{y:.0f}) rotate({rot:.0f}) scale({sc})" stroke="#111" stroke-width="4">'
+            '<rect x="-60" y="-28" width="120" height="56" rx="4" fill="#9fd88a"/><rect x="-50" y="-19" width="100" height="38" fill="none" stroke="#3f7a3a" stroke-width="3"/>'
+            '<circle cx="0" cy="0" r="14" fill="#cfeec2" stroke="#3f7a3a" stroke-width="3"/>'
+            '<text x="-38" y="-4" font-family="Arial Black" font-size="14" fill="#3f7a3a" stroke="none">1</text>'
+            '<text x="30" y="16" font-family="Arial Black" font-size="14" fill="#3f7a3a" stroke="none">1</text></g>')
+
+def party_hat(col="#ff4fa0"):
+    return (f'<g transform="translate(30,-470) rotate(14)" stroke="#111" stroke-width="5"><path d="M-40 0 L0 -110 L40 0 Z" fill="{col}"/>'
+            '<path d="M-26 -36 L26 -36 M-14 -72 L14 -72" stroke="#ffe14d" stroke-width="8"/><circle cx="0" cy="-114" r="12" fill="#ffe14d"/></g>')
+
+def soda_spray(x, y, t):
+    s = (f'<g transform="translate({x},{y}) rotate(-30)" stroke="#111" stroke-width="5"><rect x="-22" y="-50" width="44" height="80" rx="8" fill="#c0392b"/>'
+         '<rect x="-22" y="-30" width="44" height="18" fill="#f4f1ea"/></g>')
+    for k in range(10):
+        ph = (t * 2.2 + k / 10) % 1
+        s += f'<circle cx="{x + 40 + 260 * ph:.0f}" cy="{y - 80 - 300 * ph + 380 * ph * ph:.0f}" r="{10 + 6 * (k % 3)}" fill="#f4f1ea" stroke="#111" stroke-width="3" opacity="{1 - 0.6 * ph:.2f}"/>'
+    return s
+
+def calc_screen(lines, t=0.0):
+    """a calculator close-up listing compounding money, last line big"""
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#1b1b28"/>'
+    s += ('<g stroke="#111" stroke-width="10"><rect x="170" y="520" width="740" height="1300" rx="50" fill="#3a3f48"/>'
+          '<rect x="220" y="580" width="640" height="640" rx="14" fill="#a9c49a"/></g>')
+    for k, ln in enumerate(lines[-7:]):
+        last = k == len(lines[-7:]) - 1
+        s += (f'<text x="830" y="{660 + k * 80}" text-anchor="end" font-family="Courier New, monospace" font-weight="bold" '
+              f'font-size="{62 if last else 46}" fill="#1d2a17">{ln}</text>')
+    for i in range(3):
+        for j in range(4):
+            s += f'<rect x="{230 + j * 160}" y="{1270 + i * 170}" width="140" height="140" rx="18" fill="{"#f2a33a" if j == 3 else "#5a606a"}" stroke="#111" stroke-width="6"/>'
+            s += f'<text x="{300 + j * 160}" y="{1360 + i * 170}" text-anchor="middle" font-family="Arial Black" font-size="54" fill="#f4f1ea">{"789x456-123=" [i * 4 + j]}</text>'
+    return s
