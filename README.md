@@ -49,4 +49,4 @@ Follow SERIES.md for the next episode (slow rags-to-riches progression).
 - ep07 — 2026-12-08 — POV: you work 2 jobs and payday leaves you $1.31 💀 #shorts (posted https://youtube.com/shorts/oR5wVQLyJ-I)
 - ep08 — 2026-12-09 — POV: you pawn everything for a $997 trading course 💀 #shorts (posted https://youtube.com/shorts/1QNRSk_qQrU)
 - ep09 — 2026-12-10 — POV: your first green day lasts until bedtime 📈💀 #shorts (posted https://youtube.com/shorts/GjBFdBPSNTw)
-- ep10 — 2026-12-11 — POV: you study charts all night and you're 33 cents short 📉💀 #shorts (READY, not yet posted)
+- ep10 — 2026-12-11 — POV: you study charts all night and you're 33 cents short 📉💀 #shorts (posted https://youtube.com/shorts/mCD-hg4kPxQ)
