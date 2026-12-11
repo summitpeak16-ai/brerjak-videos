@@ -28,7 +28,7 @@ Every episode different (new burden, new locations, new gags) but all on the sam
 
 ## Act 2 — Grinding & learning (tiny wins, painful losses) — banner: "day in the life of a grinding trader:"
 - ep09 First Green Day (+$12) — celebrates like he won the lottery, loses it by bedtime. ✅
-- ep10 Studying Charts — library at 3am, sticky notes everywhere, wall of strings like a conspiracy board.
+- ep10 Studying Charts — library at 3am, sticky notes everywhere, wall of strings like a conspiracy board. ✅
 - ep11 Side Hustle — flips sneakers / delivers food, saves every dollar in a jar.
 - ep12 Discipline Arc — gym at 5am, cold showers, no more junk food (fails comedically, then sticks).
 - ep13 The $1,000 Account — first real stake; a scam DM tries to steal it, he blocks it.

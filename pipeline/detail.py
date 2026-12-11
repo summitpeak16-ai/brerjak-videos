@@ -1777,3 +1777,211 @@ def calc_screen(lines, t=0.0):
             s += f'<rect x="{230 + j * 160}" y="{1270 + i * 170}" width="140" height="140" rx="18" fill="{"#f2a33a" if j == 3 else "#5a606a"}" stroke="#111" stroke-width="6"/>'
             s += f'<text x="{300 + j * 160}" y="{1360 + i * 170}" text-anchor="middle" font-family="Arial Black" font-size="54" fill="#f4f1ea">{"789x456-123=" [i * 4 + j]}</text>'
     return s
+
+# ---------------- ep10 Studying Charts: library at night (outside), conspiracy wall, vending hallway ----------------
+def streetlamp(x, y, t, sc=1.0):
+    f = 0.8 + 0.2 * math.sin(t * 17) * (1 if int(t * 5) % 4 else 0)
+    return (f'<ellipse cx="{x + 60 * sc}" cy="{y - 260 * sc + 380 * sc}" rx="{230 * sc}" ry="{360 * sc}" fill="#ffd76a" opacity="{0.10 * f:.2f}"/>'
+            f'<g transform="translate({x},{y}) scale({sc})" stroke="#111" stroke-width="7"><path d="M0 0 L0 -560 C0 -620 60 -620 90 -600" fill="none" stroke-width="16"/>'
+            '<path d="M60 -600 L130 -600 L120 -570 L70 -570 Z" fill="#3a3f48"/>'
+            f'<ellipse cx="95" cy="-566" rx="26" ry="10" fill="#fff3b0" opacity="{f:.2f}"/><rect x="-24" y="-10" width="48" height="16" fill="#3a3f48"/></g>')
+
+def raccoon(x, y, sc, t):
+    bob = 4 * math.sin(t * 10)
+    return (f'<g transform="translate({x},{y + bob:.0f}) scale({sc})" stroke="#111" stroke-width="5">'
+            '<path d="M60 -20 C120 -30 140 -70 120 -100" fill="none" stroke="#6b6b70" stroke-width="22"/>'
+            '<path d="M60 -20 C120 -30 140 -70 120 -100" fill="none" stroke="#2b2b35" stroke-width="22" stroke-dasharray="14 14"/>'
+            '<ellipse cx="0" cy="-40" rx="70" ry="50" fill="#7a7a80"/><circle cx="-60" cy="-90" r="40" fill="#8a8a90"/>'
+            '<path d="M-92 -116 L-84 -146 L-70 -122 Z M-48 -124 L-36 -150 L-30 -118 Z" fill="#7a7a80"/>'
+            '<path d="M-96 -96 C-80 -110 -40 -110 -26 -96 L-40 -80 L-82 -80 Z" fill="#2b2b35"/>'
+            '<circle cx="-74" cy="-94" r="6" fill="#fff" stroke="none"/><circle cx="-46" cy="-94" r="6" fill="#fff" stroke="none"/>'
+            '<circle cx="-98" cy="-76" r="7" fill="#111"/></g>')
+
+def library_outside(t, closed=True):
+    """the public library at 3 AM, from the sidewalk: brick facade, CLOSED door, BOOK RETURN slot"""
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#141a30"/>'
+    for k in range(14):                                                                   # stars
+        s += f'<circle cx="{(k * 173) % 1100}" cy="{480 + (k * 61) % 120}" r="{2 + k % 2}" fill="#dfe6ff" opacity="{0.5 + 0.4 * math.sin(t * 3 + k):.2f}"/>'
+    s += '<circle cx="930" cy="540" r="40" fill="#f4f1ea" stroke="#111" stroke-width="5"/><circle cx="946" cy="530" r="34" fill="#141a30"/>'
+    # brick facade
+    s += '<rect x="-100" y="620" width="1300" height="900" fill="#6a4a40" stroke="#111" stroke-width="8"/>'
+    for i, yy in enumerate(range(640, 1500, 44)):
+        for xx in range(-100 + (i % 2) * 50, 1200, 100):
+            s += f'<rect x="{xx}" y="{yy}" width="96" height="40" fill="#74524a" stroke="#4e352f" stroke-width="3"/>'
+    s += ('<g stroke="#111" stroke-width="8"><rect x="140" y="640" width="800" height="110" fill="#4a3e31"/></g>'
+          '<text x="540" y="718" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="66" fill="#d8c49c">PUBLIC LIBRARY</text>')
+    # columns
+    for x in (150, 870):
+        s += f'<g stroke="#111" stroke-width="6"><rect x="{x}" y="760" width="60" height="660" fill="#b9b1a0"/><rect x="{x - 14}" y="760" width="88" height="26" fill="#cfc7b4"/></g>'
+        for k in range(3):
+            s += f'<path d="M{x + 15 + k * 15} 790 L{x + 15 + k * 15} 1410" stroke="#9a927f" stroke-width="3"/>'
+    # dark windows
+    for x in (270, 690):
+        s += (f'<g stroke="#111" stroke-width="7"><rect x="{x}" y="800" width="120" height="200" fill="#1b2238"/>'
+              f'<path d="M{x + 60} 800 L{x + 60} 1000 M{x} 900 L{x + 120} 900" stroke-width="5"/></g>')
+    # door with CLOSED sign
+    s += ('<g stroke="#111" stroke-width="8"><rect x="420" y="820" width="240" height="600" fill="#3b2a22"/>'
+          '<path d="M540 820 L540 1420" stroke-width="5"/><circle cx="520" cy="1130" r="10" fill="#d8c49c"/><circle cx="560" cy="1130" r="10" fill="#d8c49c"/></g>'
+          '<g transform="translate(540,930) rotate(-3)" stroke="#111" stroke-width="5"><rect x="-90" y="-36" width="180" height="72" fill="#c0392b"/>'
+          '<text x="0" y="14" text-anchor="middle" font-family="Arial Black" font-size="38" fill="#fff" stroke="none">CLOSED</text></g>'
+          '<g transform="translate(540,1030)" stroke="#111" stroke-width="4"><rect x="-80" y="-30" width="160" height="60" fill="#f4f1ea"/>'
+          '<text x="0" y="-4" text-anchor="middle" font-family="Arial Black" font-size="18" fill="#111" stroke="none">HOURS</text>'
+          '<text x="0" y="20" text-anchor="middle" font-family="Arial Black" font-size="18" fill="#111" stroke="none">9 AM - 5 PM</text></g>')
+    # BOOK RETURN slot box on the right wall
+    s += ('<g stroke="#111" stroke-width="7"><rect x="720" y="1150" width="170" height="270" rx="10" fill="#2f5a8a"/>'
+          '<rect x="745" y="1190" width="120" height="34" rx="6" fill="#0b0f22"/></g>'
+          '<text x="805" y="1270" text-anchor="middle" font-family="Arial Black" font-size="24" fill="#f4f1ea">BOOK</text>'
+          '<text x="805" y="1300" text-anchor="middle" font-family="Arial Black" font-size="24" fill="#f4f1ea">RETURN</text>')
+    s += poster_free(250, 1110, "#ffe14d", ["CHESS CLUB", "tue 6pm (bring snacks)"], -4)
+    s += ('<g transform="translate(230,1290) rotate(5)" stroke="#111" stroke-width="4"><rect x="-90" y="-40" width="180" height="80" fill="#bfe3ff"/>'
+          '<text x="0" y="-8" text-anchor="middle" font-family="Arial Black" font-size="18" fill="#111" stroke="none">LOST CAT</text>'
+          '<text x="0" y="20" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="16" fill="#111" stroke="none">answers to "Kevin"</text></g>')
+    s += crack_free(120, 800) + crack_free(990, 860, 7) + crack_free(640, 1200, 9)
+    s += ('<text x="1000" y="1380" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="30" fill="#39ff88" transform="rotate(-8 1000 1380)">HODL</text>')
+    # sidewalk
+    s += '<path d="M-100 1420 L1200 1420 L1200 2100 L-100 2100 Z" fill="#5a5c62" stroke="#111" stroke-width="8"/>'
+    for x in range(-100, 1200, 180):
+        s += f'<path d="M{x} 1420 L{x - 120} 2100" stroke="#4a4c52" stroke-width="5"/>'
+    s += '<path d="M-100 1700 L1200 1700" stroke="#4a4c52" stroke-width="5"/>'
+    s += streetlamp(40, 1520, t, 1.0)
+    return s
+
+def outside_fg(t):
+    s = ('<g stroke="#111" stroke-width="7"><rect x="760" y="1640" width="330" height="230" fill="#2f5f3a"/>'
+         '<path d="M760 1640 L1090 1640 L1060 1590 L790 1590 Z" fill="#3a7046"/></g>'
+         '<text x="925" y="1780" text-anchor="middle" font-family="Arial Black" font-size="30" fill="#bfe3c0">DUMPSTER</text>')
+    s += raccoon(860, 1600, 0.9, t)
+    s += trash_bag(1040, 1890, 0.9) + trash_bag(120, 1880, 0.8)
+    for k, (x, y, r) in enumerate([(300, 1850, -14), (420, 1900, 10), (640, 1880, -6)]):
+        s += bill_paper(x, y, r, ["OVERDUE", "FINAL NOTICE", "LATE FEE"][k])
+    s += ('<g transform="translate(560,1960)" stroke="#111" stroke-width="6"><rect x="-200" y="-40" width="400" height="30" fill="#8c6a4a"/>'
+          '<path d="M-170 -10 L-170 60 M170 -10 L170 60" stroke-width="12"/></g>')
+    return s
+
+def chart_print(x, y, rot, kind, sc=1.0):
+    """a printed chart pattern pinned to the wall"""
+    paths = {"hs": "M-70 40 L-50 0 L-30 20 L0 -40 L30 20 L50 0 L70 40",
+             "cup": "M-70 -30 C-60 40 -10 40 10 -30 L30 -10 L50 -30 L70 -50",
+             "db": "M-70 -30 L-40 30 L-10 -10 L20 30 L50 -20 L70 -50",
+             "flag": "M-70 40 L-30 -40 L-10 -30 L10 -40 L30 -30 L70 -60",
+             "wedge": "M-70 -40 L-40 20 L-20 -20 L0 10 L20 -10 L40 0 L70 40"}
+    cap = {"hs": "HEAD &amp; SHOULDERS", "cup": "CUP &amp; HANDLE", "db": "DOUBLE BOTTOM", "flag": "BULL FLAG", "wedge": "FALLING WEDGE"}[kind]
+    return (f'<g transform="translate({x},{y}) rotate({rot}) scale({sc})" stroke="#111" stroke-width="4"><rect x="-90" y="-70" width="180" height="150" fill="#f4f1ea"/>'
+            f'<path d="{paths[kind]}" fill="none" stroke="#2f6bff" stroke-width="6"/>'
+            f'<text x="0" y="66" text-anchor="middle" font-family="Arial Black" font-size="15" fill="#c0392b" stroke="none">{cap}</text>'
+            '<circle cx="0" cy="-62" r="7" fill="#e0304a"/></g>')
+
+WALL_PINS = [(200, 640, -6, "hs"), (540, 600, 4, "cup"), (880, 660, -3, "flag"), (330, 920, 7, "db"), (760, 940, -8, "wedge"),
+             (160, 1200, 5, "S1"), (540, 1180, -5, "MOON?"), (900, 1220, 6, "S2"), (330, 1420, -7, "S3"), (760, 1440, 8, "S4")]
+NOTE_TXT = {"S1": ("BUY LOW", "#ffe14d"), "S2": ("SELL HIGH?", "#ff8fb1"), "S3": ("RSI = ??", "#39ff88"), "S4": ("FIBONACCI", "#bfe3ff"),
+            "MOON?": ("MOON?", "#ffe14d")}
+
+def conspiracy_wall(n, t):
+    """cork wall of the library study room; n pins appear one by one and red strings connect them"""
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#5e5a4c"/>'
+    s += fluorescent(540, 440, t, flick=True)
+    s += ('<g stroke="#111" stroke-width="10"><rect x="40" y="500" width="1000" height="1100" rx="10" fill="#a07a4c"/>'
+          '<rect x="60" y="520" width="960" height="1060" fill="#c99d6c" stroke-width="4"/></g>')
+    for k in range(70):
+        s += f'<circle cx="{80 + (k * 97) % 930}" cy="{540 + (k * 59) % 1020}" r="3" fill="#a07a4c"/>'
+    pins = WALL_PINS[:n]
+    for a in range(len(pins)):                                                    # red strings
+        for b in range(a + 1, len(pins)):
+            if (a * 3 + b) % 3 == 0 or b == a + 1:
+                (x0, y0, _, _), (x1, y1, _, _) = pins[a], pins[b]
+                s += f'<path d="M{x0} {y0 - 62} L{x1} {y1 - 62}" stroke="#e0304a" stroke-width="4"/>'
+    for (x, y, r, k) in pins:
+        if k in NOTE_TXT:
+            txt, c = NOTE_TXT[k]
+            s += (f'<g transform="translate({x},{y}) rotate({r})" stroke="#111" stroke-width="4"><rect x="-80" y="-70" width="160" height="130" fill="{c}"/>'
+                  f'<text x="0" y="6" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="26" fill="#111" stroke="none">{txt}</text>'
+                  '<circle cx="0" cy="-62" r="7" fill="#e0304a"/></g>')
+        else:
+            s += chart_print(x, y, r, k)
+    # tiny stickies everywhere
+    for k in range(min(18, n * 2)):
+        s += sticky(100 + (k * 151) % 880, 560 + (k * 233) % 980, (k * 37) % 30 - 15, ("#ffe14d", "#ff8fb1", "#39ff88", "#bfe3ff")[k % 4])
+    s += '<path d="M-100 1600 L1200 1600 L1200 2100 L-100 2100 Z" fill="#6d6a5a" stroke="#111" stroke-width="6"/>'
+    return s
+
+def wall_fg(t):
+    s = ('<g stroke="#111" stroke-width="7"><path d="M-60 1700 L1140 1700 L1140 1760 L-60 1760 Z" fill="#8c6a4a"/>'
+         '<path d="M0 1760 L0 1960 M1080 1760 L1080 1960" stroke-width="16"/></g>')
+    for k in range(5):
+        s += f'<rect x="{40 + (k % 2) * 12}" y="{1660 - k * 32}" width="210" height="30" fill="{("#6f7f8a", "#8a6f6f", "#7f8a6f", "#9a8a6a", "#6e6a80")[k]}" stroke="#111" stroke-width="4"/>'
+    for k in range(4):                                                            # crumpled paper balls
+        s += f'<circle cx="{340 + k * 70}" cy="{1680 - (k % 2) * 8}" r="22" fill="#f4f1ea" stroke="#111" stroke-width="4"/><path d="M{326 + k * 70} {1676} l14 8 l10 -12" stroke="#999" stroke-width="3" fill="none"/>'
+    for k in range(3):
+        s += energy_can(780 + k * 70, 1700, (k - 1) * 8, 0.8)
+    s += ('<g transform="translate(1010,1660)" stroke="#111" stroke-width="5"><rect x="-30" y="-60" width="60" height="60" rx="8" fill="#c0392b"/>'
+          '<text x="0" y="-24" text-anchor="middle" font-family="Arial Black" font-size="14" fill="#fff" stroke="none">PINS</text></g>')
+    return s
+
+def energy_can(x, y, rot=0, sc=1.0, crushed=False):
+    h = 50 if crushed else 110
+    return (f'<g transform="translate({x},{y}) rotate({rot}) scale({sc})" stroke="#111" stroke-width="5">'
+            f'<rect x="-26" y="{-h}" width="52" height="{h}" rx="8" fill="#2b2b35"/>'
+            f'<path d="M-26 {-h * 0.7:.0f} L26 {-h * 0.4:.0f}" stroke="#b6ff3a" stroke-width="10"/>'
+            f'<text x="0" y="{-h * 0.15:.0f}" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#b6ff3a" stroke="none">ZAP</text></g>')
+
+def vending_hall(t, cans=7, hour="4:47"):
+    """library basement hallway at 4 AM: vending machine, flickering light, janitor, posters"""
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#6f7466"/>'
+    for i, yy in enumerate(range(560, 1400, 60)):                                  # cinder blocks
+        for xx in range(-100 + (i % 2) * 70, 1200, 140):
+            s += f'<rect x="{xx}" y="{yy}" width="136" height="56" fill="#787d6e" stroke="#5f6457" stroke-width="3"/>'
+    s += fluorescent(300, 470, t, flick=True) + fluorescent(860, 470, t)
+    # vending machine
+    s += ('<g stroke="#111" stroke-width="9"><rect x="560" y="620" width="400" height="800" rx="14" fill="#c0392b"/>'
+          '<rect x="590" y="660" width="250" height="560" fill="#1b2238"/><rect x="860" y="700" width="70" height="160" fill="#2b2b35"/>'
+          '<rect x="600" y="1260" width="240" height="90" fill="#0b0f22"/></g>'
+          '<text x="760" y="1400" text-anchor="middle" font-family="Arial Black" font-size="30" fill="#f4f1ea">ZAP ENERGY</text>')
+    for r in range(4):
+        for c in range(4):
+            empty = r * 4 + c < cans + 6
+            if not empty:
+                s += f'<rect x="{605 + c * 58}" y="{690 + r * 130}" width="40" height="90" rx="6" fill="#2b2b35" stroke="#111" stroke-width="3"/><path d="M{605 + c * 58} {720 + r * 130} l40 20" stroke="#b6ff3a" stroke-width="6"/>'
+            s += f'<path d="M{595 + c * 58} {790 + r * 130} L{655 + c * 58} {790 + r * 130}" stroke="#9aa3c7" stroke-width="4"/>'
+    s += ('<g transform="translate(895,900)" stroke="#111" stroke-width="4"><rect x="-34" y="-18" width="68" height="36" fill="#0b0f22"/>'
+          '<text x="0" y="8" text-anchor="middle" font-family="Courier New, monospace" font-weight="bold" font-size="20" fill="#ff3b5c" stroke="none">$1.00</text></g>'
+          '<g transform="translate(760,610) rotate(-4)" stroke="#111" stroke-width="4"><rect x="-120" y="-30" width="240" height="56" fill="#ffe14d"/>'
+          '<text x="0" y="8" text-anchor="middle" font-family="Arial Black" font-size="20" fill="#111" stroke="none">NO REFUNDS. EVER.</text></g>')
+    # wall clock with the hour + posters
+    s += ('<g transform="translate(260,720)" stroke="#111" stroke-width="6"><rect x="-130" y="-60" width="260" height="120" rx="14" fill="#0b0f22"/>'
+          f'<text x="0" y="28" text-anchor="middle" font-family="Courier New, monospace" font-weight="bold" font-size="78" fill="#ff3b5c" stroke="none">{hour}</text></g>'
+          '<text x="260" y="830" text-anchor="middle" font-family="Arial Black" font-size="26" fill="#2b2b35">AM</text>')
+    s += poster_free(260, 960, "#f4f1ea", ["SLEEP IS FOR", "the poor (- management)"], 3)
+    s += poster_free(250, 1160, "#bfe3ff", ["STAFF ONLY", "(that means you, rabbit)"], -4)
+    s += crack_free(470, 600) + crack_free(1000, 1000, 3)
+    # floor
+    s += '<path d="M-100 1420 L1200 1420 L1200 2100 L-100 2100 Z" fill="#8a8e80" stroke="#111" stroke-width="6"/>'
+    for i, y in enumerate(range(1420, 2100, 90)):
+        for j, x in enumerate(range(-100, 1200, 90)):
+            if (i + j) % 2 == 0:
+                s += f'<rect x="{x}" y="{y}" width="90" height="90" fill="#7d8173"/>'
+    s += janitor(120, 1640, 0.8, t)
+    return s
+
+def vending_fg(t, cans=7):
+    s = ""
+    for k in range(cans):
+        s += energy_can(120 + (k * 137) % 860, 1880 - (k % 3) * 40, (k * 47) % 80 - 40, 0.9, crushed=k % 2 == 0)
+    s += ('<g stroke="#111" stroke-width="6"><path d="M880 1960 L900 1740 L1060 1740 L1080 1960 Z" fill="#f2c230"/></g>'
+          '<text x="980" y="1830" text-anchor="middle" font-family="Arial Black" font-size="26" fill="#111">CAUTION</text>'
+          '<text x="980" y="1866" text-anchor="middle" font-family="Arial Black" font-size="22" fill="#111">WET FLOOR</text>')
+    return s
+
+def cup_chart(k, called=False):
+    """monitor inner: a cup & handle forming; k in 0..1 reveals the candles"""
+    vals = [300, 240, 190, 150, 130, 135, 160, 200, 250, 300, 280, 265, 270, 290]
+    n = max(2, int(len(vals) * k))
+    s = ('<text x="540" y="660" text-anchor="middle" font-family="Arial Black" font-size="44" fill="#ffffff">$CARROT  1H</text>')
+    for i, h in enumerate(vals[:n]):
+        x = 180 + i * 52
+        s += f'<rect x="{x}" y="{1150 - h * 1.5:.0f}" width="34" height="{40}" fill="{"#39ff88" if i > 4 else "#ff3b5c"}" stroke="#111" stroke-width="3"/>'
+    if called:
+        s += ('<path d="M190 700 C250 1060 560 1060 640 700" fill="none" stroke="#ffe14d" stroke-width="8" stroke-dasharray="18 10"/>'
+              '<path d="M640 700 L720 760 L860 720" fill="none" stroke="#ffe14d" stroke-width="8" stroke-dasharray="18 10"/>'
+              '<text x="420" y="1000" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="40" fill="#ffe14d">cup</text>'
+              '<text x="780" y="820" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="40" fill="#ffe14d">handle</text>')
+    return s
