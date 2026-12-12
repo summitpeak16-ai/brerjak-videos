@@ -1985,3 +1985,182 @@ def cup_chart(k, called=False):
               '<text x="420" y="1000" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="40" fill="#ffe14d">cup</text>'
               '<text x="780" y="820" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="40" fill="#ffe14d">handle</text>')
     return s
+
+# ---------- ep11 'Side Hustle': delivery bag, kid bike, night street, apartment door wall, sneaker store, savings jar ----------
+def delivery_bag(x, y, sc=1.0, rot=0):
+    """giant cube delivery backpack (no real brand: HUNGRY HARE)"""
+    return (f'<g transform="translate({x:.0f},{y:.0f}) rotate({rot}) scale({sc})" stroke="#111" stroke-width="7">'
+            '<rect x="-120" y="-130" width="240" height="250" rx="16" fill="#ff8a3d"/><path d="M-120 -80 L120 -80" stroke-width="5"/>'
+            '<rect x="-80" y="-60" width="160" height="120" rx="14" fill="#f4f1ea" stroke-width="5"/>'
+            '<path d="M-20 20 L10 -30 L22 -22 Z" fill="#ff8a3d" stroke-width="4"/><path d="M12 -30 l10 -16 M16 -28 l18 -8" stroke="#2fae6a" stroke-width="5"/>'
+            '<text x="0" y="46" text-anchor="middle" font-family="Arial Black" font-size="20" fill="#111" stroke="none">HUNGRY HARE</text>'
+            '<text x="0" y="104" text-anchor="middle" font-family="Arial Black" font-size="18" fill="#111" stroke="none">fast-ish</text></g>')
+
+def kid_bike(x, y, t, sc=1.0):
+    """tiny pink kid's bike with streamers, basket and a bell. (x, y) = ground under the middle"""
+    a = t * 14
+    spk = "".join(f'<path d="M0 0 L{56 * math.cos(a + k * 1.05):.0f} {56 * math.sin(a + k * 1.05):.0f}" stroke-width="3"/>' for k in range(3))
+    s = f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})" stroke="#111" stroke-width="7">'
+    for wx in (-120, 120):
+        s += f'<g transform="translate({wx},-62)"><circle r="62" fill="none" stroke-width="12"/><circle r="62" fill="none" stroke="#ff8fb1" stroke-width="4"/>{spk}<circle r="8" fill="#bfc6d0"/></g>'
+    s += ('<path d="M-120 -62 L-20 -62 L60 -170 L-60 -170 Z" fill="none" stroke="#ff4fa0" stroke-width="16"/>'
+          '<path d="M-120 -62 L-20 -62 L60 -170 L-60 -170 Z" fill="none" stroke="#111" stroke-width="3"/>'
+          '<path d="M60 -170 L120 -62 M60 -170 L70 -230 L110 -240" fill="none" stroke="#ff4fa0" stroke-width="14"/>'
+          '<path d="M-60 -170 L-70 -200" stroke-width="10"/><ellipse cx="-74" cy="-206" rx="44" ry="14" fill="#7b8cff"/>'
+          '<rect x="104" y="-232" width="70" height="50" rx="8" fill="#e6c98a"/><path d="M110 -220 L168 -220 M110 -204 L168 -204" stroke-width="3"/>'
+          '<circle cx="96" cy="-244" r="10" fill="#f2c230" stroke-width="4"/>')
+    for k in range(3):
+        w = 14 * math.sin(t * 30 + k)
+        s += f'<path d="M112 -240 C140 {-236 + w:.0f} 170 {-226 - w:.0f} {200 + k * 8} {-220 + k * 10 + w:.0f}" fill="none" stroke="{("#ff4fa0", "#39ff88", "#21f3ff")[k]}" stroke-width="6"/>'
+    # training wheels
+    s += '<path d="M-120 -62 L-150 -20" stroke-width="6"/><circle cx="-150" cy="-20" r="20" fill="#f4f1ea" stroke-width="5"/>'
+    return s + '</g>'
+
+def night_street(t):
+    """the strip of shops at night: dark sky, lit windows, neon OPEN 24H, wet road"""
+    s = storefronts(t)
+    s += '<rect x="-100" y="-100" width="1300" height="2200" fill="#0b1030" opacity="0.5"/>'
+    for x, w in ((-80, 320), (250, 300), (560, 300), (870, 320)):
+        s += f'<rect x="{x + 40}" y="980" width="{w - 80}" height="230" fill="#ffd76a" opacity="0.35"/>'
+    s += ('<g transform="translate(400,1050) rotate(-3)"><rect x="-120" y="-40" width="240" height="80" rx="20" fill="none" stroke="#ff4fa0" stroke-width="8"/>'
+          '<text x="0" y="16" text-anchor="middle" font-family="Arial Black" font-size="40" fill="#ff8fc8">OPEN 24H</text></g>'
+          '<text x="710" y="1140" text-anchor="middle" font-family="Arial Black" font-size="26" fill="#39ff88">WINGS 2 FOR $1*</text>'
+          '<text x="710" y="1170" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="18" fill="#bfe3ff">*not chicken</text>')
+    for k in range(12):
+        s += f'<circle cx="{(k * 211) % 1100}" cy="{300 + (k * 37) % 100}" r="3" fill="#dfe6ff" opacity="0.7"/>'
+    s += '<ellipse cx="540" cy="1760" rx="420" ry="60" fill="#ffd76a" opacity="0.10"/>'
+    for x in range(-60, 1200, 260):
+        s += f'<rect x="{x}" y="1850" width="140" height="20" fill="#e8e8e8" opacity="0.8"/>'
+    s += streetlamp(1000, 1600, t, 1.0)
+    return s
+
+def apt_door_wall(t, number="4B", door_open=False, notices=False):
+    """a flat apartment hallway wall: wallpaper stripes, door with number plate + peephole, neighbor door, sconces, carpet"""
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#7f7a63"/>'
+    for x in range(-100, 1200, 60):
+        s += f'<rect x="{x}" y="480" width="26" height="1320" fill="#746f5a"/>'
+    s += '<path d="M-100 1080 L1200 1080" stroke="#5e5a48" stroke-width="12"/>'                               # chair rail
+    s += crack_free(560, 520) + crack_free(1010, 1150, 3) + crack_free(80, 1180, 8)
+    s += '<ellipse cx="760" cy="700" rx="90" ry="60" fill="#6a6448" opacity="0.6"/>'                          # water stain
+    s += fluorescent(540, 470, t, flick=True)
+    # main door
+    if door_open:
+        s += ('<g stroke="#111" stroke-width="8"><rect x="110" y="880" width="360" height="920" fill="#2a2420"/>'
+              '<path d="M110 880 L40 840 L40 1840 L110 1800 Z" fill="#6b4a33"/></g>'
+              '<rect x="130" y="900" width="320" height="880" fill="#ffd76a" opacity="0.18"/>'
+              '<rect x="200" y="960" width="80" height="110" fill="#3a5a8a" stroke="#111" stroke-width="5"/>')   # TV glow inside
+    else:
+        s += ('<g stroke="#111" stroke-width="8"><rect x="110" y="880" width="360" height="920" fill="#6b4a33"/>'
+              '<rect x="150" y="930" width="280" height="360" fill="#7d5a40" stroke-width="5"/><rect x="150" y="1340" width="280" height="400" fill="#7d5a40" stroke-width="5"/>'
+              '<circle cx="430" cy="1320" r="16" fill="#f2c230"/><circle cx="290" cy="960" r="10" fill="#111"/></g>')
+    s += (f'<g stroke="#111" stroke-width="5"><rect x="240" y="830" width="100" height="44" rx="6" fill="#c9a24a"/></g>'
+          f'<text x="290" y="864" text-anchor="middle" font-family="Arial Black" font-size="30" fill="#111">{number}</text>')
+    s += '<rect x="80" y="1800" width="420" height="40" fill="#5a4a3a" stroke="#111" stroke-width="5"/>'
+    # neighbor door at the right edge
+    s += ('<g stroke="#111" stroke-width="8"><rect x="880" y="880" width="360" height="920" fill="#5e4a3a"/></g>'
+          '<g stroke="#111" stroke-width="4" transform="translate(960,1000) rotate(4)"><rect x="-70" y="-50" width="140" height="100" fill="#f4f1ea"/>'
+          '<text x="0" y="-12" text-anchor="middle" font-family="Arial Black" font-size="20" fill="#c0392b" stroke="none">NO</text>'
+          '<text x="0" y="16" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#111" stroke="none">SOLICITING</text>'
+          '<text x="0" y="38" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="13" fill="#111" stroke="none">(or eye contact)</text></g>')
+    for k, (x, y) in enumerate([(620, 760), (1020, 760)]):                                                      # sconces
+        s += f'<ellipse cx="{x}" cy="{y + 40}" rx="90" ry="110" fill="#ffd76a" opacity="0.13"/><path d="M{x - 30} {y} L{x + 30} {y} L{x + 20} {y + 50} L{x - 20} {y + 50} Z" fill="#e8d9a8" stroke="#111" stroke-width="5"/>'
+    s += poster_free(660, 960, "#bfe3ff", ["QUIET HOURS:", "ALWAYS. - mgmt"], -3)
+    s += ('<g transform="translate(690,1240) rotate(5)" stroke="#111" stroke-width="4"><rect x="-110" y="-50" width="220" height="100" fill="#ffe14d"/>'
+          '<text x="0" y="-10" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="22" fill="#111" stroke="none">WHO KEEPS</text>'
+          '<text x="0" y="22" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="22" fill="#c0392b" stroke="none">STEALING MY MAIL</text></g>')
+    s += '<text x="700" y="1520" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="34" fill="#2b2b35" opacity="0.8" transform="rotate(-6 700 1520)">rent is theft</text>'
+    if notices:
+        for k, (x, y, r) in enumerate([(220, 1150, -8), (360, 1180, 6), (290, 1420, -3)]):
+            s += bill_paper(x, y, r, ["OVERDUE", "FINAL NOTICE", "EVICTION?"][k]).replace("scale(1)", "")
+    # carpet
+    s += '<path d="M-100 1800 L1200 1800 L1200 2100 L-100 2100 Z" fill="#7a3a3a" stroke="#111" stroke-width="6"/>'
+    for k in range(9):
+        s += f'<path d="M{-100 + k * 160} 1820 l60 30 l60 -30 l60 30" fill="none" stroke="#6a2e2e" stroke-width="5"/>'
+    s += '<ellipse cx="760" cy="1900" rx="90" ry="22" fill="#5a2a22" opacity="0.8"/>'
+    return s
+
+def hallway_fg(t):
+    s = trash_bag(1010, 1960, 1.0) + trash_bag(60, 1980, 0.9)
+    s += ('<g transform="translate(560,1950)" stroke="#111" stroke-width="5"><rect x="-110" y="-30" width="220" height="60" fill="#8a6a3a"/></g>'
+          '<text x="560" y="1960" text-anchor="middle" font-family="Arial Black" font-size="22" fill="#3a2a1a">GO AWAY</text>')
+    s += roach(820, 1990, t)
+    return s
+
+def sneaker(x, y, sc=1.0, rot=0, crusty=False, col="#f4f1ea", acc="#ff3b5c", t=0.0):
+    body = "#8a7a5a" if crusty else col
+    a2 = "#5a5040" if crusty else acc
+    s = (f'<g transform="translate({x:.0f},{y:.0f}) rotate({rot}) scale({sc})" stroke="#111" stroke-width="6">'
+         f'<path d="M-110 0 L-110 -40 C-110 -70 -80 -80 -60 -80 L-20 -100 L30 -70 C70 -60 110 -40 120 -10 L120 0 Z" fill="{body}"/>'
+         '<path d="M-116 0 L126 0 L126 18 L-116 18 Z" fill="#f4f1ea"/>'
+         f'<path d="M-60 -40 C-20 -60 30 -40 70 -30" fill="none" stroke="{a2}" stroke-width="12"/>'
+         '<path d="M-30 -86 L-10 -70 M-14 -92 L6 -76 M2 -96 L22 -80" stroke-width="4"/>')
+    if crusty:
+        s += '<path d="M60 -60 L80 -40 L50 -30 Z" fill="#2a2420"/><circle cx="-60" cy="-30" r="8" fill="#5a5040"/>'
+        for k in range(3):
+            w = 8 * math.sin(t * 8 + k)
+            s += f'<path d="M{-60 + k * 50} -110 C{-80 + k * 50 + w:.0f} -150 {-40 + k * 50 - w:.0f} -170 {-60 + k * 50} -210" fill="none" stroke="#9ab83a" stroke-width="6"/>'
+    return s + '</g>'
+
+def shoebox(x, y, sc=1.0, rot=0, label="AIR HARES"):
+    return (f'<g transform="translate({x:.0f},{y:.0f}) rotate({rot}) scale({sc})" stroke="#111" stroke-width="6">'
+            '<rect x="-130" y="-80" width="260" height="110" fill="#f2c230"/><rect x="-140" y="-100" width="280" height="36" fill="#e0b020"/>'
+            f'<text x="0" y="-10" text-anchor="middle" font-family="Arial Black" font-size="28" fill="#111" stroke="none">{label}</text>'
+            '<text x="0" y="18" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="16" fill="#111" stroke="none">LIMITED (to everyone)</text></g>')
+
+def jar(x, y, k, l1="TRADING FUND", l2="DO NOT TOUCH", sc=1.0):
+    """glass savings jar, base at (x, y), filled to k (0..1) with green bills and coins"""
+    h = 300
+    fill = max(0.0, min(1.0, k)) * (h - 40)
+    s = f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})" stroke="#111" stroke-width="7">'
+    s += f'<rect x="-110" y="{-fill:.0f}" width="220" height="{fill:.0f}" fill="#5fae5a" stroke="none"/>'
+    for j in range(int(fill / 34)):
+        s += f'<rect x="{-90 + (j % 3) * 20}" y="{-30 - j * 34}" width="150" height="26" rx="4" fill="#8fd18a" stroke-width="3" transform="rotate({(j * 23) % 30 - 15} {-15 + (j % 3) * 20} {-17 - j * 34})"/>'
+    s += (f'<path d="M-120 -{h} L-120 -16 C-120 10 120 10 120 -16 L120 -{h}" fill="#cfe8f2" fill-opacity="0.35"/>'
+          f'<rect x="-130" y="-{h + 40}" width="260" height="44" rx="10" fill="#c9a24a"/>'
+          f'<rect x="-100" y="-{h - 50}" width="200" height="90" fill="#f4f1ea" stroke-width="5"/>'
+          f'<text x="0" y="-{h - 86}" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="22" fill="#111" stroke="none">{l1}</text>'
+          f'<text x="0" y="-{h - 120}" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="20" fill="#c0392b" stroke="none">{l2}</text>'
+          f'<path d="M-96 -{h - 20} L-96 -40" stroke="#ffffff" stroke-width="8" opacity="0.5"/>')
+    return s + '</g>'
+
+def sneaker_store(t, line=True):
+    """concrete sneaker shop at 5 AM: glowing window with one sneaker on a pedestal, a long line of grey NPCs with tents"""
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#2a2f4a"/>'
+    s += '<rect x="-100" y="420" width="1300" height="560" fill="#c96a5a" opacity="0.25"/>'                     # dawn
+    s += '<rect x="-100" y="520" width="1300" height="900" fill="#6e7078" stroke="#111" stroke-width="8"/>'
+    for y in range(560, 1420, 120):
+        s += f'<path d="M-100 {y} L1200 {y}" stroke="#5e6068" stroke-width="5"/>'
+    s += ('<g stroke="#111" stroke-width="8"><rect x="200" y="560" width="680" height="110" fill="#1d1d24"/></g>'
+          '<text x="540" y="638" text-anchor="middle" font-family="Arial Black" font-size="62" fill="#21f3ff">KICK VAULT</text>')
+    s += ('<g stroke="#111" stroke-width="8"><rect x="260" y="720" width="560" height="440" fill="#1b2238"/></g>'
+          '<ellipse cx="540" cy="940" rx="240" ry="190" fill="#ffe9a0" opacity="0.25"/>'
+          '<g stroke="#111" stroke-width="6"><path d="M440 1080 L640 1080 L660 1150 L420 1150 Z" fill="#f4f1ea"/></g>')
+    s += sneaker(540, 1050, 1.2, -8, t=t)
+    s += '<text x="540" y="790" text-anchor="middle" font-family="Arial Black" font-size="30" fill="#ffe14d">DROP: 6:00 AM</text>'
+    s += poster_free(130, 820, "#ffe14d", ["LIMIT 1", "per human"], -5)
+    s += poster_free(960, 860, "#ff8fb1", ["NO REFUNDS", "no feelings"], 4)
+    s += '<text x="960" y="1110" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="30" fill="#39ff88" transform="rotate(-8 960 1110)">resellers welcome :)</text>'
+    s += crack_free(90, 1000) + crack_free(1040, 600, 4)
+    s += '<path d="M-100 1420 L1200 1420 L1200 2100 L-100 2100 Z" fill="#5a5c62" stroke="#111" stroke-width="8"/>'
+    for x in range(-100, 1200, 180):
+        s += f'<path d="M{x} 1420 L{x - 120} 2100" stroke="#4a4c52" stroke-width="5"/>'
+    # velvet rope
+    s += ('<g stroke="#111" stroke-width="6"><rect x="-20" y="1460" width="16" height="120" fill="#c9a24a"/><rect x="380" y="1460" width="16" height="120" fill="#c9a24a"/></g>'
+          '<path d="M-4 1480 C120 1560 260 1560 388 1480" fill="none" stroke="#c0392b" stroke-width="14"/>')
+    if line:
+        s += ('<g stroke="#111" stroke-width="6"><path d="M560 1620 L700 1420 L840 1620 Z" fill="#3a7046"/><path d="M700 1420 L700 1620" stroke-width="4"/></g>')  # tent
+        for k, (x, c) in enumerate([(110, "#7c838d"), (250, "#8d7c7c"), (400, "#7c8d80"), (900, "#7c7f8d")]):
+            s += npc_stand(x, 1700 + (k % 2) * 30, 0.78, coat=c, mood="meh" if k % 2 else "smug")
+        s += shoebox(400, 1720, 0.5) + '<text x="250" y="1300" text-anchor="middle" font-family="Arial Black" font-size="22" fill="#bfe3ff">day 3 in line</text>'
+    return s
+
+def grandma(x, y, sc=1.0, t=0.0, arm=True):
+    s = npc_stand(0, 0, 1.0, coat="#e8a0c0", mood="smug", hair="#e8e8e8")
+    s += ('<g stroke="#111" stroke-width="5"><circle cx="0" cy="-392" r="30" fill="#e8e8e8"/>'
+          '<circle cx="-14" cy="-326" r="16" fill="none" stroke-width="4"/><circle cx="16" cy="-326" r="16" fill="none" stroke-width="4"/>'
+          '<path d="M-40 -230 C-20 -200 20 -200 40 -230" fill="none" stroke="#f4f1ea" stroke-width="8"/></g>')
+    if arm:
+        s += ('<path d="M40 -220 L140 -230" stroke="#111" stroke-width="24"/><path d="M40 -220 L140 -230" stroke="#e8a0c0" stroke-width="14"/>'
+              '<g transform="translate(170,-236) rotate(-10)" stroke="#111" stroke-width="4"><rect x="-44" y="-22" width="88" height="44" fill="#8fd18a"/>'
+              '<text x="0" y="10" text-anchor="middle" font-family="Arial Black" font-size="24" fill="#1a5a1a" stroke="none">$20</text></g>')
+    return f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})">' + s + '</g>'

@@ -50,3 +50,4 @@ Follow SERIES.md for the next episode (slow rags-to-riches progression).
 - ep08 — 2026-12-09 — POV: you pawn everything for a $997 trading course 💀 #shorts (posted https://youtube.com/shorts/1QNRSk_qQrU)
 - ep09 — 2026-12-10 — POV: your first green day lasts until bedtime 📈💀 #shorts (posted https://youtube.com/shorts/GjBFdBPSNTw)
 - ep10 — 2026-12-11 — POV: you study charts all night and you're 33 cents short 📉💀 #shorts (posted https://youtube.com/shorts/mCD-hg4kPxQ)
+- ep11 — 2026-12-12 — POV: your $180 sneaker flip gets charged back 👟💀 #shorts (READY, not yet posted)
