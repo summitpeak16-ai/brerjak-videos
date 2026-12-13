@@ -51,3 +51,4 @@ Follow SERIES.md for the next episode (slow rags-to-riches progression).
 - ep09 — 2026-12-10 — POV: your first green day lasts until bedtime 📈💀 #shorts (posted https://youtube.com/shorts/GjBFdBPSNTw)
 - ep10 — 2026-12-11 — POV: you study charts all night and you're 33 cents short 📉💀 #shorts (posted https://youtube.com/shorts/mCD-hg4kPxQ)
 - ep11 — 2026-12-12 — POV: your $180 sneaker flip gets charged back 👟💀 #shorts (posted https://youtube.com/shorts/YZbSFjHq5vE)
+- ep12 — 2026-12-13 — POV: 7 days of discipline ruined in 11 minutes 🍕💀 #shorts (READY, not yet posted)

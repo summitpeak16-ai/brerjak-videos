@@ -2164,3 +2164,267 @@ def grandma(x, y, sc=1.0, t=0.0, arm=True):
               '<g transform="translate(170,-236) rotate(-10)" stroke="#111" stroke-width="4"><rect x="-44" y="-22" width="88" height="44" fill="#8fd18a"/>'
               '<text x="0" y="10" text-anchor="middle" font-family="Arial Black" font-size="24" fill="#1a5a1a" stroke="none">$20</text></g>')
     return f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})">' + s + '</g>'
+
+# ================= ep12 'Discipline Arc' =================
+def dumbbell(x, y, sc=1.0, rot=0, col="#3a3d44"):
+    return (f'<g transform="translate({x:.0f},{y:.0f}) rotate({rot}) scale({sc})" stroke="#111" stroke-width="5">'
+            f'<rect x="-46" y="-8" width="92" height="16" fill="#9aa0a8"/><rect x="-70" y="-26" width="30" height="52" rx="6" fill="{col}"/>'
+            f'<rect x="40" y="-26" width="30" height="52" rx="6" fill="{col}"/></g>')
+
+def gym_bro(x, y, sc=1.0, t=0.0, mood="smug", tank="#c0c4cc", curl=False):
+    """grey wojak-style NPC with a huge triangle torso and a tiny head"""
+    mouth = {"meh": "M-10 -470 L10 -470", "smug": "M-12 -472 C-4 -464 8 -464 14 -476", "laugh": "M-14 -476 C-8 -458 10 -458 16 -476 Z"}[mood]
+    a = 30 * math.sin(t * 6) if curl else 0
+    s = (f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})" stroke="#111" stroke-width="6">'
+         '<path d="M-60 0 L-50 -170 L50 -170 L60 0 Z" fill="#4a4e58"/>'                                   # shorts/legs
+         '<path d="M-150 -400 L150 -400 L60 -170 L-60 -170 Z" fill="#d9d9d9"/>'                           # V torso
+         f'<path d="M-100 -400 L100 -400 L50 -190 L-50 -190 Z" fill="{tank}"/>'
+         '<path d="M-40 -330 C-20 -320 20 -320 40 -330 M-30 -280 L30 -280" fill="none" stroke-width="4"/>'
+         '<ellipse cx="-180" cy="-330" rx="50" ry="80" fill="#d9d9d9"/>'
+         f'<g transform="rotate({-a:.0f} 180 -380)"><ellipse cx="180" cy="-330" rx="50" ry="80" fill="#d9d9d9"/>'
+         + (f'<g transform="translate(190,-250)">' + dumbbell(0, 0, 1.0, 90) + '</g>' if curl else '') + '</g>'
+         '<circle cx="0" cy="-470" r="40" fill="#d9d9d9"/>'
+         '<path d="M-40 -484 C-40 -526 40 -526 40 -484 C20 -500 -20 -500 -40 -484 Z" fill="#3a3a3a"/>'
+         '<path d="M-16 -478 L-4 -478 M4 -478 L16 -478" stroke-width="5"/>'
+         f'<path d="{mouth}" fill="#7a1530" stroke-width="4"/></g>')
+    return s
+
+def gym(t):
+    """grimy 24h basement gym at 5 AM: concrete, mirror strip, motivational posters, rack, grey bros, chalk dust"""
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#585b62"/>'
+    for i, y in enumerate(range(460, 1400, 60)):                                                   # cinder blocks
+        for x in range(-100 + (i % 2) * 70, 1200, 140):
+            s += f'<rect x="{x}" y="{y}" width="136" height="56" fill="#62656c" stroke="#4c4f56" stroke-width="3"/>'
+    s += '<rect x="-100" y="760" width="1300" height="14" fill="#c0392b"/>'
+    s += fluorescent(260, 470, t) + fluorescent(820, 480, t, flick=True)
+    # mirror strip
+    s += '<g stroke="#111" stroke-width="8"><rect x="300" y="820" width="760" height="440" fill="#8fa6b4"/></g>'
+    s += '<path d="M360 840 L460 1240 M520 840 L560 1000 M900 840 L1000 1240" stroke="#c9dbe6" stroke-width="10" opacity="0.6"/>'
+    s += crack_free(960, 880, 3)
+    s += '<text x="680" y="1230" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="26" fill="#2a3a46" transform="rotate(-3 680 1230)">pls wipe the mirror after kissing it</text>'
+    # posters
+    s += poster_free(150, 580, "#ffe14d", ["NO PAIN", "NO GAIN"], -4)
+    s += poster_free(560, 600, "#ff8fb1", ["5 AM CLUB", "members: 2"], 3)
+    s += poster_free(930, 580, "#bfe3ff", ["DO YOU", "EVEN LIFT?"], -2)
+    s += '<text x="140" y="740" font-family="Arial Black" font-size="22" fill="#2a2a2a" transform="rotate(-3 140 740)">LEG DAY: CANCELLED</text>'
+    # dumbbell rack (left)
+    s += '<g stroke="#111" stroke-width="7"><rect x="20" y="1030" width="260" height="30" fill="#2b2b35"/><rect x="20" y="1160" width="260" height="30" fill="#2b2b35"/>'
+    s += '<path d="M40 1060 L40 1400 M260 1060 L260 1400" stroke-width="14"/></g>'
+    for k in range(3):
+        s += dumbbell(80 + k * 80, 1010, 0.7) + dumbbell(80 + k * 80, 1140, 0.85, col="#5a3a3a")
+    # clock
+    s += '<g stroke="#111" stroke-width="6"><circle cx="1000" cy="760" r="0" fill="none"/></g>'
+    # rubber floor
+    s += '<path d="M-100 1400 L1200 1400 L1200 2100 L-100 2100 Z" fill="#2e3036" stroke="#111" stroke-width="8"/>'
+    for x in range(-100, 1300, 200):
+        s += f'<path d="M{x} 1400 L{x - 160} 2100" stroke="#24262b" stroke-width="5"/>'
+    for y in (1560, 1780):
+        s += f'<path d="M-100 {y} L1200 {y}" stroke="#24262b" stroke-width="5"/>'
+    # treadmill w/ grey npc in the back right
+    s += ('<g stroke="#111" stroke-width="7"><path d="M780 1430 L1080 1430 L1100 1480 L760 1480 Z" fill="#3a3d44"/>'
+          '<path d="M1040 1430 L1040 1240 L1000 1220" fill="none" stroke-width="10"/><rect x="960" y="1200" width="90" height="40" fill="#21f3ff"/></g>')
+    s += npc_stand(900, 1440, 0.62, coat="#8a8f99", mood="meh")
+    # chalk dust
+    for k in range(6):
+        ph = (t * 0.4 + k / 6) % 1
+        s += f'<circle cx="{(k * 197 + 80) % 1080}" cy="{1300 - 200 * ph:.0f}" r="{18 + 16 * ph:.0f}" fill="#f4f1ea" opacity="{0.25 * (1 - ph):.2f}"/>'
+    return s
+
+def gym_fg(t):
+    s = dumbbell(120, 1880, 1.3, -12) + dumbbell(980, 1900, 1.2, 18, col="#5a3a3a")
+    s += ('<g stroke="#111" stroke-width="6"><path d="M840 1800 L900 1800 L910 1900 L830 1900 Z" fill="#bfe3ff" opacity="0.9"/>'
+          '<rect x="850" y="1770" width="40" height="30" fill="#2f6bff"/></g>')
+    s += '<path d="M200 1910 C260 1860 360 1880 420 1920 L420 1960 L200 1960 Z" fill="#e8e8e8" stroke="#111" stroke-width="6"/>'   # towel
+    s += '<text x="300" y="1950" text-anchor="middle" font-family="Arial Black" font-size="20" fill="#c0392b">SWEAT</text>'
+    return s
+
+def barbell(x, y, sc=1.0, rot=0, plates="#ff8fb1", label="2.5 lb"):
+    return (f'<g transform="translate({x:.0f},{y:.0f}) rotate({rot:.1f}) scale({sc})" stroke="#111" stroke-width="5">'
+            '<rect x="-300" y="-8" width="600" height="16" fill="#9aa0a8"/>'
+            f'<rect x="-290" y="-34" width="22" height="68" rx="4" fill="{plates}"/><rect x="268" y="-34" width="22" height="68" rx="4" fill="{plates}"/>'
+            f'<text x="-279" y="62" text-anchor="middle" font-family="Arial Black" font-size="18" fill="#ffffff" stroke="none">{label}</text></g>')
+
+def bathroom(t, mirror_sparkle=False, steam=False):
+    """mouldy tiny bathroom: green-grey tiles, duck shower curtain, mirror cabinet, toilet, flickering bulb"""
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#8a9488"/>'
+    for y in range(460, 1420, 66):
+        s += f'<path d="M-100 {y} L1200 {y}" stroke="#76806f" stroke-width="3"/>'
+    for x in range(-100, 1200, 66):
+        s += f'<path d="M{x} 460 L{x} 1420" stroke="#76806f" stroke-width="3"/>'
+    for k in range(9):                                                                              # mould
+        s += f'<ellipse cx="{(k * 173 + 40) % 1100}" cy="{480 + (k * 89) % 120}" rx="{26 + k % 3 * 14}" ry="{12 + k % 2 * 6}" fill="#4f5a3a" opacity="0.55"/>'
+    s += crack_free(120, 900, 2) + crack_free(1020, 700, 6)
+    s += bulb(540, 470, t, flicker=True)
+    # mirror cabinet (right)
+    s += '<g stroke="#111" stroke-width="8"><rect x="700" y="640" width="320" height="420" rx="10" fill="#d9d9d9"/><rect x="722" y="662" width="276" height="376" fill="#a9c3cf"/></g>'
+    s += '<path d="M740 700 L820 1000 M860 690 L900 840" stroke="#e6f3f8" stroke-width="10" opacity="0.7"/>'
+    s += '<text x="860" y="1100" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="24" fill="#2a2a2a" transform="rotate(-4 860 1100)">u got this king</text>'
+    if mirror_sparkle:
+        for k in range(5):
+            a = t * 4 + k
+            xx, yy = 760 + (k * 61) % 220, 700 + (k * 97) % 300
+            r = 14 + 8 * math.sin(a)
+            s += f'<path d="M{xx} {yy - r:.0f} L{xx + 5} {yy - 5} L{xx + r:.0f} {yy} L{xx + 5} {yy + 5} L{xx} {yy + r:.0f} L{xx - 5} {yy + 5} L{xx - r:.0f} {yy} L{xx - 5} {yy - 5} Z" fill="#fff6a0" stroke="#111" stroke-width="3"/>'
+    # sink
+    s += ('<g stroke="#111" stroke-width="7"><path d="M720 1180 L1000 1180 L970 1260 L750 1260 Z" fill="#f4f1ea"/><rect x="840" y="1260" width="40" height="160" fill="#d9d9d9"/>'
+          '<path d="M860 1180 L860 1140 L900 1140" fill="none" stroke-width="10"/></g>')
+    s += '<g stroke="#111" stroke-width="5"><rect x="760" y="1120" width="34" height="60" rx="6" fill="#ff8fb1"/><path d="M930 1130 L990 1170" stroke-width="10"/></g>'
+    # shower curtain rail + duck curtain (left), shower head
+    s += '<path d="M-100 560 L560 560" stroke="#111" stroke-width="12"/><path d="M-100 560 L560 560" stroke="#c9ced6" stroke-width="6"/>'
+    s += ('<path d="M420 570 C440 800 400 1100 450 1440 L560 1440 C520 1100 560 800 540 570 Z" fill="#bfe3ff" stroke="#111" stroke-width="7"/>')
+    for k in range(4):
+        yy = 680 + k * 200
+        s += f'<g transform="translate(490,{yy})" stroke="#111" stroke-width="3"><ellipse rx="22" ry="14" fill="#ffe14d"/><circle cx="16" cy="-14" r="10" fill="#ffe14d"/><path d="M24 -14 L36 -10 L24 -8 Z" fill="#ff9f1a"/></g>'
+    s += '<g stroke="#111" stroke-width="8"><path d="M200 470 L200 600 L260 640" fill="none" stroke-width="12"/><path d="M230 620 L310 660 L290 690 L210 650 Z" fill="#c9ced6"/></g>'
+    # tub/shower floor + bathroom floor
+    s += '<path d="M-100 1420 L1200 1420 L1200 2100 L-100 2100 Z" fill="#6f7a78" stroke="#111" stroke-width="8"/>'
+    for i, y in enumerate(range(1420, 2100, 90)):
+        for x in range(-100 + (i % 2) * 45, 1200, 90):
+            s += f'<rect x="{x}" y="{y}" width="88" height="88" fill="{"#7b8684" if (x // 90 + i) % 2 else "#68726f"}"/>'
+    s += '<g stroke="#111" stroke-width="7"><rect x="-80" y="1380" width="560" height="70" rx="20" fill="#e8e8e8"/></g>'
+    if steam:
+        for k in range(5):
+            ph = (t * 0.6 + k / 5) % 1
+            s += f'<circle cx="{120 + k * 70}" cy="{900 - 200 * ph:.0f}" r="{40 + 40 * ph:.0f}" fill="#ffffff" opacity="{0.35 * (1 - ph):.2f}"/>'
+    return s
+
+def toilet(x, y, sc=1.0):
+    return (f'<g transform="translate({x},{y}) scale({sc})" stroke="#111" stroke-width="7"><rect x="-70" y="-260" width="140" height="120" rx="12" fill="#f4f1ea"/>'
+            '<path d="M-90 -140 L90 -140 C90 -60 50 -20 30 0 L-30 0 C-50 -20 -90 -60 -90 -140 Z" fill="#f4f1ea"/>'
+            '<ellipse cx="0" cy="-140" rx="90" ry="24" fill="#e8e8e8"/><rect x="40" y="-240" width="24" height="10" fill="#c9ced6"/></g>')
+
+def bathroom_fg(t):
+    s = toilet(980, 1980, 1.1)
+    s += ('<g stroke="#111" stroke-width="5"><rect x="60" y="1860" width="120" height="90" rx="10" fill="#f4f1ea"/>'
+          '<ellipse cx="120" cy="1860" rx="60" ry="16" fill="#e8e8e8"/></g>'
+          '<text x="120" y="1920" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#111">SCALE</text>')
+    s += '<path d="M780 1900 C820 1870 870 1880 900 1920 L900 1960 L780 1960 Z" fill="#ff8fb1" stroke="#111" stroke-width="6"/>'   # bathmat
+    s += roach(640, 1940, t)
+    return s
+
+def cold_water(x, y, t, n=16):
+    """icy shower spray from (x,y) downward with ice crystals"""
+    s = ""
+    for k in range(n):
+        ph = (t * 3 + k / n) % 1
+        xx = x + (k - n / 2) * 14 + 60 * ph * ((k % 3) - 1)
+        yy = y + 700 * ph
+        s += f'<path d="M{xx:.0f} {yy:.0f} l-4 26" stroke="#bfe3ff" stroke-width="7" stroke-linecap="round"/>'
+    for k in range(6):
+        ph = (t * 1.5 + k / 6) % 1
+        xx, yy = x - 120 + k * 50, y + 100 + 500 * ph
+        s += (f'<g transform="translate({xx:.0f},{yy:.0f}) rotate({t * 90 + k * 30:.0f})" stroke="#e8f6ff" stroke-width="4">'
+              '<path d="M-14 0 L14 0 M0 -14 L0 14 M-10 -10 L10 10 M-10 10 L10 -10"/></g>')
+    return s
+
+def icicles(x, y, sc=1.0):
+    return f'<g transform="translate({x},{y}) scale({sc})" stroke="#111" stroke-width="4">' + "".join(
+        f'<path d="M{-60 + k * 30} 0 L{-48 + k * 30} {40 + (k * 17) % 30} L{-36 + k * 30} 0 Z" fill="#dff4ff"/>' for k in range(5)) + '</g>'
+
+def donut(x, y, sc=1.0, icing="#ff8fb1", bite=False):
+    s = (f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})" stroke="#111" stroke-width="4"><ellipse rx="46" ry="30" fill="#d9a05a"/>'
+         f'<ellipse rx="40" ry="24" fill="{icing}"/><ellipse rx="12" ry="7" fill="#7a5a3a"/>')
+    s += "".join(f'<path d="M{(k * 23) % 60 - 30} {(k * 13) % 30 - 15} l8 3" stroke="{("#ffe14d", "#21f3ff", "#39ff88")[k % 3]}" stroke-width="4"/>' for k in range(7))
+    if bite:
+        s += '<circle cx="40" cy="-14" r="16" fill="#a89a86" stroke="none"/>'
+    return s + '</g>'
+
+def croissant(x, y, sc=1.0):
+    return (f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})" stroke="#111" stroke-width="4">'
+            '<path d="M-60 10 C-50 -30 50 -30 60 10 C40 0 20 -6 0 -6 C-20 -6 -40 0 -60 10 Z" fill="#e0a64a"/>'
+            '<path d="M-30 -14 L-24 4 M0 -20 L0 0 M30 -14 L24 4" stroke-width="3"/></g>')
+
+def pastry_case_fg(t, free_sign=True):
+    """glass pastry case across the bottom of the frame"""
+    s = '<g stroke="#111" stroke-width="8"><rect x="-40" y="1540" width="1160" height="420" fill="#6b4a33"/>'
+    s += '<path d="M-40 1540 L-40 1300 L1120 1300 L1120 1540" fill="#dff4ff" fill-opacity="0.35"/></g>'
+    s += '<path d="M-40 1420 L1120 1420" stroke="#111" stroke-width="6"/>'
+    for k in range(7):
+        s += donut(80 + k * 150, 1395, 0.8, ("#ff8fb1", "#7a4a2a", "#f4f1ea", "#ffe14d")[k % 4])
+        s += croissant(120 + k * 150, 1515, 0.8) if k % 2 else f'<g transform="translate({120 + k * 150},1510)" stroke="#111" stroke-width="4"><path d="M-36 0 L-28 -40 L28 -40 L36 0 Z" fill="#8a5a3a"/><ellipse cx="0" cy="-44" rx="40" ry="22" fill="#a86a3a"/></g>'
+    s += '<path d="M40 1330 L200 1420 M700 1320 L780 1380" stroke="#ffffff" stroke-width="10" opacity="0.5"/>'
+    if free_sign:
+        s += ('<g transform="translate(860,1270) rotate(6)" stroke="#111" stroke-width="5"><rect x="-150" y="-44" width="300" height="88" fill="#ffe14d"/>'
+              '<text x="0" y="-6" text-anchor="middle" font-family="Arial Black" font-size="26" fill="#c0392b" stroke="none">FREE FOR STAFF</text>'
+              '<text x="0" y="28" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="22" fill="#111" stroke="none">(day-old, still slaps)</text></g>')
+    s += '<text x="300" y="1760" text-anchor="middle" font-family="Arial Black" font-size="34" fill="#f4e0c0">BAKED FRESH*</text>'
+    s += '<text x="300" y="1800" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="22" fill="#d9c0a0">*last tuesday</text>'
+    return s
+
+def celery(x, y, sc=1.0, rot=0, bitten=0):
+    h = 160 - bitten * 40
+    return (f'<g transform="translate({x:.0f},{y:.0f}) rotate({rot}) scale({sc})" stroke="#111" stroke-width="5">'
+            f'<path d="M-12 0 L-10 {-h} L10 {-h} L12 0 Z" fill="#9fd65a"/><path d="M-4 -10 L-3 {-h + 10} M4 -10 L3 {-h + 10}" stroke="#6aa63a" stroke-width="3"/>'
+            + ('' if bitten else f'<path d="M0 {-h} C-30 {-h - 40} -40 {-h - 20} -30 {-h - 50} M0 {-h} C30 {-h - 40} 40 {-h - 20} 30 {-h - 50}" fill="none" stroke="#5aa63a" stroke-width="8"/>')
+            + '</g>')
+
+def pizza_box(x, y, sc=1.0, rot=0, open_=False):
+    s = f'<g transform="translate({x:.0f},{y:.0f}) rotate({rot}) scale({sc})" stroke="#111" stroke-width="5">'
+    if open_:
+        s += ('<path d="M-110 -10 L110 -10 L130 40 L-130 40 Z" fill="#c9a27a"/><path d="M-100 -6 L100 -6 L116 34 L-116 34 Z" fill="#e8b84a"/>'
+              '<circle cx="-40" cy="12" r="10" fill="#c0392b"/><circle cx="30" cy="6" r="10" fill="#c0392b"/><circle cx="70" cy="24" r="9" fill="#c0392b"/>'
+              '<path d="M-110 -10 L-90 -110 L130 -110 L110 -10 Z" fill="#d9b48a"/>')
+    else:
+        s += ('<path d="M-120 -20 L120 -20 L120 20 L-120 20 Z" fill="#c9a27a"/><path d="M-120 -20 L-80 -50 L160 -50 L120 -20 Z" fill="#d9b48a"/>'
+              '<path d="M120 -20 L160 -50 L160 -10 L120 20 Z" fill="#b08a62"/>'
+              '<text x="0" y="10" text-anchor="middle" font-family="Arial Black" font-size="20" fill="#c0392b" stroke="none">PIZZA</text>')
+    return s + '</g>'
+
+def habit_calendar(n_x, t=0.0, fail_day=None):
+    """big paper wall calendar 'DISCIPLINE' with day boxes, X's appear one by one"""
+    s = ('<g transform="translate(540,1030) rotate(-2)" stroke="#111" stroke-width="8"><rect x="-380" y="-360" width="760" height="720" fill="#f4f1ea"/>'
+         '<rect x="-380" y="-360" width="760" height="120" fill="#c0392b"/></g>')
+    s += '<text x="540" y="745" text-anchor="middle" font-family="Arial Black" font-size="64" fill="#ffffff" transform="rotate(-2 540 1030)">DISCIPLINE</text>'
+    g = '<g transform="rotate(-2 540 1030)">'
+    for k in range(14):
+        cx, cy = 230 + (k % 7) * 104, 870 + (k // 7) * 200
+        g += f'<rect x="{cx - 46}" y="{cy - 60}" width="92" height="170" fill="none" stroke="#111" stroke-width="4"/>'
+        g += f'<text x="{cx - 36}" y="{cy - 30}" font-family="Arial Black" font-size="24" fill="#111">{k + 1}</text>'
+        if k < n_x:
+            col = "#c0392b"
+            g += f'<path d="M{cx - 34} {cy - 10} L{cx + 34} {cy + 90} M{cx + 34} {cy - 10} L{cx - 34} {cy + 90}" stroke="{col}" stroke-width="12" stroke-linecap="round"/>'
+        if fail_day is not None and k == fail_day:
+            g += f'<text x="{cx}" y="{cy + 60}" text-anchor="middle" font-family="Arial Black" font-size="56" fill="#c0392b">?</text>'
+    g += '</g>'
+    return s + g
+
+def park_dawn(t):
+    """city park at dawn: pink sky, rising sun, skyline, trees, pond with ducks, bench, joggers, joke signs"""
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#e9a08a"/>'
+    s += '<rect x="-100" y="-100" width="1300" height="700" fill="#b07aa0"/><rect x="-100" y="500" width="1300" height="300" fill="#f0b08a"/>'
+    s += '<circle cx="760" cy="900" r="150" fill="#ffd76a" opacity="0.9"/><circle cx="760" cy="900" r="230" fill="#ffd76a" opacity="0.2"/>'
+    for k, (bx, bh) in enumerate(((0, 300), (120, 420), (240, 260), (360, 480), (520, 340), (640, 380), (820, 300), (940, 460), (1060, 280))):
+        s += f'<rect x="{bx - 60}" y="{1000 - bh}" width="130" height="{bh}" fill="#6a5a7a" stroke="#111" stroke-width="5"/>'
+        for w in range(4):
+            s += f'<rect x="{bx - 40 + (w % 2) * 50}" y="{1030 - bh + 20 + (w // 2) * 60}" width="22" height="28" fill="#ffd76a" opacity="0.7"/>'
+    s += '<path d="M-100 1000 L1200 1000 L1200 2100 L-100 2100 Z" fill="#6f8a5a" stroke="#111" stroke-width="8"/>'
+    for k in range(30):
+        s += f'<path d="M{(k * 137) % 1200 - 60} {1060 + (k * 71) % 500} l6 -18 l6 18" fill="none" stroke="#5a7448" stroke-width="4"/>'
+    # trees
+    for x, sc in ((60, 1.1), (1010, 1.0), (330, 0.7)):
+        s += (f'<g transform="translate({x},1100) scale({sc})" stroke="#111" stroke-width="7"><rect x="-22" y="-260" width="44" height="270" fill="#6b4a33"/>'
+              '<circle cx="-60" cy="-300" r="90" fill="#4f7a46"/><circle cx="60" cy="-310" r="90" fill="#4f7a46"/><circle cx="0" cy="-390" r="100" fill="#5a8a4f"/></g>')
+    # pond
+    s += '<ellipse cx="760" cy="1180" rx="300" ry="80" fill="#7aa6c0" stroke="#111" stroke-width="7"/>'
+    for k in range(3):
+        dx = 640 + k * 90 + 20 * math.sin(t * 2 + k)
+        s += f'<g transform="translate({dx:.0f},1170)" stroke="#111" stroke-width="4"><ellipse rx="26" ry="14" fill="#f4f1ea"/><circle cx="20" cy="-14" r="11" fill="#f4f1ea"/><path d="M29 -14 L42 -10 L29 -8 Z" fill="#ff9f1a"/></g>'
+    # path
+    s += '<path d="M-100 1500 C300 1420 700 1440 1200 1380 L1200 1600 C700 1640 300 1640 -100 1720 Z" fill="#c9b591" stroke="#111" stroke-width="7"/>'
+    s += poster_free(200, 1260, "#ffe14d", ["PARK RULES:", "no crying"], -5)
+    s += '<text x="200" y="1360" text-anchor="middle" font-family="Comic Sans MS, cursive" font-weight="bold" font-size="22" fill="#2a2a2a">(after 6 AM)</text>'
+    # bench
+    s += ('<g stroke="#111" stroke-width="7"><rect x="430" y="1300" width="220" height="24" fill="#8a6a4a"/><rect x="430" y="1250" width="220" height="24" fill="#8a6a4a"/>'
+          '<path d="M450 1324 L450 1380 M630 1324 L630 1380" stroke-width="10"/></g>')
+    s += npc_stand(540, 1350, 0.45, coat="#8a8f99", mood="meh")
+    s += streetlamp(980, 1420, t, 0.7)
+    for k in range(3):
+        s += bird(150 + k * 300 + 40 * math.sin(t * 2 + k), 640 + 30 * k, t + k, 0.8)
+    return s
+
+def park_fg(t):
+    s = ""
+    for x, y, r in ((-20, 1960, 160), (1100, 1940, 170), (260, 2010, 110)):
+        s += f'<circle cx="{x}" cy="{y}" r="{r}" fill="#3f6a3a" stroke="#111" stroke-width="7"/><circle cx="{x + 40}" cy="{y - 60}" r="{r * 0.6:.0f}" fill="#4f7a46" stroke="#111" stroke-width="6"/>'
+    s += trash_can(860, 1960, t)
+    return s
