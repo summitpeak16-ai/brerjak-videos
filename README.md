@@ -1,5 +1,7 @@
 # Brerjak — daily parody Shorts
 
+> **2026-12-14: the channel switched format.** New daily content = Mr Yenom-style money Shorts — see **MONEY.md**. Brerjak (below) is retired.
+
 Brerjak is a meme rabbit day-trader (Wojak-style). Every episode is a **31–40 s vertical Short (1080x1920, 24 fps)**,
 a parody of the day/crypto-trader dream: **9-5 grind + trading on the side → the "gold" moment → rich-life payoff
 (money, penthouse, girls)**, with adult (innuendo-level, YouTube-safe) humor and a twist at the end.
@@ -53,3 +55,4 @@ Follow SERIES.md for the next episode (slow rags-to-riches progression).
 - ep11 — 2026-12-12 — POV: your $180 sneaker flip gets charged back 👟💀 #shorts (posted https://youtube.com/shorts/YZbSFjHq5vE)
 - ep12 — 2026-12-13 — POV: 7 days of discipline ruined in 11 minutes 🍕💀 #shorts (posted https://youtube.com/shorts/u7fyjUmA1fQ)
 - ep13 — 2026-12-14 — POV: you block the scammer and lose $68 by one cent 📉💀 #shorts (READY, not yet posted)
+- ep13 — (never posted; channel switched to MONEY.md format) — The $1,000 Account (SHELVED)

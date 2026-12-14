@@ -1,0 +1,40 @@
+# Money Shorts — the channel format from 2026-12-14 (replaces Brerjak)
+
+The channel now posts **"fun side of money" Shorts inspired by @MisterYenom** (Mr Yenom: 71K subs, 3.5M–17M views on
+"$1 to $1 sextillion", "infinite money glitch?", "If you make 1 million dollar", "What if everyone got $1 billion?").
+Brerjak episodes are retired (ep13 was built but never posted; do not post it).
+
+## The format (copy the FORMAT, never copy a Mr Yenom video's exact idea/script)
+- ONE money idea per Short, told as an escalating ladder: each line = one step, the number gets bigger every 2–4 s
+  ("after one minute… after one hour…", "$10,000 is… $1 million is…", "day 1… day 30…").
+- 25–45 s, 7–11 scenes. Line 1 states the premise (the hook). The last line delivers the shock number, then
+  **restarts the first sentence and cuts off mid-sentence** so the Short loops.
+- Look (pipeline/money/money_lib.py): mint background #cfe3df, white sticker stick figure on the left holding one flat
+  emoji-like item that pops in, big green outlined amount (counts up), white timer/label pill, white outlined caption,
+  the title in white only during the first ~2.5 s. Big finales use the cash-pallet stacks (item=None).
+- Voice: **Kokoro TTS** (free, local; voice am_michael, speed 1.12) — NO ElevenLabs, NO music, no sound effects.
+  Each scene lasts as long as its line + 0.45 s.
+- Facts: arithmetic must be exact (show your math in the script docstring). Real-world prices/stats must be looked up
+  with WebSearch that day and kept generic (no brand names, logos, celebrities' faces). Not financial advice.
+- Title: hook of ≤ 60 chars + 💀💵 + "#finance #money #success" (style: "If you earned $1 every second 💀💵 #finance #money #success").
+
+## Make one
+1. `sh setup.sh`; `pip install --break-system-packages kokoro-onnx soundfile` (money_lib downloads the model on first build).
+2. Copy `pipeline/money/m01_dollar_per_second.py` to `pipeline/money/mNN_<slug>.py`, write TITLE and SC
+   (label, amount or show=, item, place=(x,y,scale), caption ≤ 32 chars, line = narration). Add new items to money_lib.py.
+3. `python3 mNN_<slug>.py stills` → look at every still; then `python3 mNN_<slug>.py` → /home/claude/short/money/mNN-<slug>.mp4.
+4. Commit `money/mNN-<slug>.mp4` + the script, add a log line below, push, upload via Zapier (see the scheduled task).
+
+## Idea backlog (take the first unused; add new ones at the end)
+- m02 How tall is a stack of $100 bills: $100 0.11 mm → $10k 1.1 cm → $1M 1.1 m → $10M 11 m → $1B 1.1 km → $1T 1,100 km (past the space station, ~400 km) → $1 quadrillion 1.1M km = the moon and back 1.4× (384,400 km each way).
+- m03 A penny doubled every day: day 1 $0.01 … day 10 $5.12 … day 20 $5,242.88 … day 30 $5,368,709.12 (vs $1M today).
+- m04 How heavy is money: a bill weighs ~1 g → $1M in $1 bills = 1 tonne (a car), in $100 bills = 10 kg; $1B in $100s = 10 tonnes…
+- m05 Spending $1,000 a day: $1M lasts 2.7 years, $100M 274 years, $1B 2,740 years (since ~700 BC).
+- m06 Save $1 more every day (day 1 $1, day 2 $2…): 1 week $28, 1 month $465, 1 year $66,795.
+- m07 What if you were paid $1 for every step you take (look up average steps/day).
+- m08 How long to count to a million / billion / trillion at 1 number per second (11.6 days / 31.7 years / 31,700 years).
+- m09 $100 a month from age 20 vs 30 at 8% a year (compound interest ladder; "not financial advice").
+- m10 What $1 million looks like in $1, $20, $100 bills (stack, suitcase, backpack sizes; volume math).
+
+## Log
+- m01 — 2026-12-14 — If you earned $1 every second 💀💵 #finance #money #success (posted https://youtube.com/shorts/6nXuwPDXKr8)
