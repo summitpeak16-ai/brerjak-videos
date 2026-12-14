@@ -52,3 +52,4 @@ Follow SERIES.md for the next episode (slow rags-to-riches progression).
 - ep10 — 2026-12-11 — POV: you study charts all night and you're 33 cents short 📉💀 #shorts (posted https://youtube.com/shorts/mCD-hg4kPxQ)
 - ep11 — 2026-12-12 — POV: your $180 sneaker flip gets charged back 👟💀 #shorts (posted https://youtube.com/shorts/YZbSFjHq5vE)
 - ep12 — 2026-12-13 — POV: 7 days of discipline ruined in 11 minutes 🍕💀 #shorts (posted https://youtube.com/shorts/u7fyjUmA1fQ)
+- ep13 — 2026-12-14 — POV: you block the scammer and lose $68 by one cent 📉💀 #shorts (READY, not yet posted)

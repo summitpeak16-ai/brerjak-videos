@@ -2428,3 +2428,63 @@ def park_fg(t):
         s += f'<circle cx="{x}" cy="{y}" r="{r}" fill="#3f6a3a" stroke="#111" stroke-width="7"/><circle cx="{x + 40}" cy="{y - 60}" r="{r * 0.6:.0f}" fill="#4f7a46" stroke="#111" stroke-width="6"/>'
     s += trash_can(860, 1960, t)
     return s
+
+# ---------- ep13 'The $1,000 Account': bank lobby, teller, coin counter, DM bubbles ----------
+def bank(t):
+    """drab bank lobby: beige marble wall, teller windows behind glass, rope line, joke signs, clock, plant, grey NPC queue"""
+    s = '<rect x="-100" y="-100" width="1300" height="2200" fill="#b9b29f"/>'
+    for x in range(-100, 1200, 180):
+        s += f'<path d="M{x} 420 L{x} 1180" stroke="#a8a08c" stroke-width="5"/>'
+    s += crack_free(150, 600) + crack_free(900, 640, 3)
+    s += fluorescent(300, 470, t) + fluorescent(780, 470, t, flick=True)
+    s += ('<g stroke="#111" stroke-width="8"><rect x="-60" y="560" width="1200" height="80" fill="#6b5a48"/></g>'
+          '<text x="540" y="618" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="48" fill="#e8d9a8">FIRST NATIONAL BANK OF MEH</text>')
+    s += wall_clock(930, 780, t, 9) + poster_free(170, 800, "#f4f1ea", ("NO LOLLIPOPS", "FOR ADULTS"), -3)
+    s += poster_free(560, 790, "#ffe14d", ("COIN COUNTER", "FEE: 8%"), 2)
+    s += '<rect x="-100" y="1000" width="1300" height="260" fill="#7a6a58" stroke="#111" stroke-width="8"/>'      # counter
+    for x in (60, 420, 780):
+        s += (f'<g stroke="#111" stroke-width="7"><rect x="{x}" y="880" width="280" height="120" fill="#cfe8f2" fill-opacity="0.45"/>'
+              f'<path d="M{x + 40} 900 L{x + 80} 990" stroke="#ffffff" stroke-width="6" opacity="0.6"/></g>')
+    s += ('<g transform="translate(920,940) rotate(4)" stroke="#111" stroke-width="5"><rect x="-90" y="-26" width="180" height="52" fill="#e0304a"/>'
+          '<text x="0" y="10" text-anchor="middle" font-family="Arial Black" font-size="24" fill="#fff" stroke="none">CLOSED</text></g>')
+    s += '<path d="M-100 1260 L1200 1260 L1200 2100 L-100 2100 Z" fill="#8a8478" stroke="#111" stroke-width="6"/>'
+    for x in range(-200, 1300, 200):
+        s += f'<path d="M{x} 1260 L{x - 120} 2100" stroke="#7a7468" stroke-width="5"/>'
+    for y in range(1400, 2100, 180):
+        s += f'<path d="M-100 {y} L1200 {y}" stroke="#7a7468" stroke-width="5"/>'
+    s += plant(1020, 1300, 1.0, dead=True)
+    return s
+
+def bank_fg(t):
+    s = ''
+    for x in (60, 1020):
+        s += (f'<g stroke="#111" stroke-width="6"><rect x="{x - 14}" y="1700" width="28" height="260" fill="#c9a24a"/>'
+              f'<ellipse cx="{x}" cy="1700" rx="30" ry="14" fill="#c9a24a"/><ellipse cx="{x}" cy="1960" rx="60" ry="18" fill="#a8842a"/></g>')
+    s += '<path d="M74 1720 C300 1800 760 1800 1006 1720" fill="none" stroke="#8a1a2a" stroke-width="18"/>'
+    s += '<path d="M74 1720 C300 1800 760 1800 1006 1720" fill="none" stroke="#c0392b" stroke-width="10"/>'
+    s += bill_paper(240, 1960, -8, "DEPOSIT SLIP") + bill_paper(820, 1990, 10, "OVERDRAFT")
+    return s
+
+def teller(x, y, sc=1.0, mood="meh", t=0.0):
+    s = npc_stand(x, y, sc, coat="#5a6a7a", mood=mood, hair="#2b2b35")
+    s += (f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})" stroke="#111" stroke-width="5">'
+          '<path d="M-26 -262 L0 -200 L26 -262" fill="#c0392b"/>'
+          '<rect x="-44" y="-340" width="36" height="20" rx="4" fill="none" stroke-width="4"/><rect x="8" y="-340" width="36" height="20" rx="4" fill="none" stroke-width="4"/>'
+          '<rect x="20" y="-200" width="56" height="30" rx="4" fill="#f4f1ea" stroke-width="3"/>'
+          '<text x="48" y="-180" text-anchor="middle" font-family="Arial Black" font-size="12" fill="#111" stroke="none">DEB</text></g>')
+    return s
+
+def coin_pile(x, y, n=20, sc=1.0):
+    s = f'<g transform="translate({x:.0f},{y:.0f}) scale({sc})" stroke="#111" stroke-width="4">'
+    for k in range(n):
+        cx = ((k * 53) % 260) - 130
+        cy = -((k * 7) % 5) * 14 - (k // 8) * 12
+        s += f'<ellipse cx="{cx}" cy="{cy}" rx="26" ry="11" fill="{"#c9a24a" if k % 3 else "#b07a4a"}"/>'
+    return s + '</g>'
+
+def dm_bubble(x, y, who, msg, rot=0, sc=1.0, col="#2a3150"):
+    return (f'<g transform="translate({x:.0f},{y:.0f}) rotate({rot}) scale({sc})" stroke="#111" stroke-width="5">'
+            f'<rect x="-250" y="-60" width="500" height="120" rx="26" fill="{col}"/>'
+            '<circle cx="-200" cy="0" r="34" fill="#d9d9d9"/><path d="M-214 -6 L-206 -6 M-194 -6 L-186 -6 M-210 12 L-190 12" stroke-width="4"/>'
+            f'<text x="-150" y="-16" font-family="Arial Black" font-size="22" fill="#ff8fb1" stroke="none">{who}</text>'
+            f'<text x="-150" y="28" font-family="Arial" font-weight="bold" font-size="28" fill="#ffffff" stroke="none">{msg}</text></g>')
