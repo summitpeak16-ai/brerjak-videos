@@ -41,4 +41,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 
 ## Log
 - m01 — 2026-12-14 — If you earned $1 every second 💀💵 #finance #money #success (posted https://youtube.com/shorts/6nXuwPDXKr8)
-- m02 — 2026-12-15 — How tall is $1 trillion in $100 bills? 💀💵 #finance #money #success (READY, not yet posted)
+- m02 — 2026-12-15 — How tall is $1 trillion in $100 bills? 💀💵 #finance #money #success (posted https://youtube.com/shorts/388ok_ABgVs)
