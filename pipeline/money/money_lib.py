@@ -49,6 +49,54 @@ def island():
     return ('<g stroke="#111" stroke-width="8"><ellipse cx="0" cy="60" rx="300" ry="60" fill="#4fb3e8"/><ellipse cx="0" cy="40" rx="200" ry="50" fill="#f2d98a"/>'
             '<path d="M-20 40 C-30 -60 -10 -160 30 -220" fill="none" stroke="#8a5a3a" stroke-width="22"/>'
             '<path d="M30 -220 C-60 -260 -140 -220 -160 -170 M30 -220 C100 -280 180 -250 200 -200 M30 -220 C40 -300 -20 -330 -60 -330 M30 -220 C120 -220 160 -160 150 -120" fill="none" stroke="#2f9a4a" stroke-width="26"/></g>')
+# ---- m02: stacks of $100 bills ----
+def _stack(x, w, h, band=True, step=16):
+    """a stack of bills standing on y=0, h px tall, centred on x"""
+    s = f'<rect x="{x-w/2}" y="{-h}" width="{w}" height="{h}" fill="#8fd08a" stroke="#111" stroke-width="7"/>'
+    s += "".join(f'<path d="M{x-w/2+4} {-y} L{x+w/2-4} {-y}" stroke="#4f9a55" stroke-width="3"/>' for y in range(step, int(h), step))
+    if band:
+        s += f'<rect x="{x-w*0.14}" y="{-h}" width="{w*0.28}" height="{h}" fill="#f2d98a" stroke="#111" stroke-width="5"/>'
+    return s
+def bundle():
+    return ('<g stroke="#111" stroke-width="7" stroke-linejoin="round"><path d="M-200 0 L-130 -110 L230 -110 L170 0 Z" fill="#a9e0a0"/>'
+            '<path d="M-200 0 L170 0 L170 54 L-200 54 Z" fill="#8fd08a"/><path d="M170 0 L230 -110 L230 -56 L170 54 Z" fill="#5faa62"/>'
+            '<path d="M-196 18 L168 18 M-196 36 L168 36" stroke="#4f9a55" stroke-width="3"/><ellipse cx="18" cy="-55" rx="62" ry="36" fill="#d6f3cf" stroke-width="5"/></g>'
+            '<text x="18" y="-38" text-anchor="middle" font-family="Arial Black" font-size="46" fill="#1f6b33">100</text>')
+def mug_stack():
+    return (_stack(-100, 190, 230) + '<g stroke="#111" stroke-width="8"><path d="M190 -160 C270 -170 270 -50 186 -60" fill="none" stroke-width="40"/><path d="M190 -160 C270 -170 270 -50 186 -60" fill="none" stroke="#ff7a4a" stroke-width="24"/>'
+            '<path d="M40 -205 L200 -205 L190 0 L50 0 Z" fill="#ff7a4a"/><ellipse cx="120" cy="-205" rx="80" ry="20" fill="#5a3524"/></g>')
+def kid_stack():
+    return (_stack(-90, 130, 480, step=12) + '<g stroke="#111" stroke-width="8" stroke-linejoin="round"><path d="M85 -150 L80 -10 L130 -10 L140 -110 L150 -10 L200 -10 L195 -150 Z" fill="#3f6fd8"/>'
+            '<path d="M80 -300 L200 -300 L240 -190 L206 -178 L198 -220 L198 -145 L82 -145 L82 -220 L74 -178 L40 -190 Z" fill="#ffcf3a"/>'
+            '<circle cx="140" cy="-385" r="86" fill="#f3c9a0"/><path d="M54 -390 C50 -500 230 -500 226 -390 C190 -440 110 -440 54 -390 Z" fill="#5a3524"/>'
+            '<circle cx="112" cy="-375" r="7" fill="#111"/><circle cx="168" cy="-375" r="7" fill="#111"/><path d="M112 -345 Q140 -318 168 -345" fill="none"/>'
+            '<rect x="66" y="-18" width="66" height="26" rx="12" fill="#e8463a"/><rect x="148" y="-18" width="66" height="26" rx="12" fill="#e8463a"/></g>')
+def _block(x, w, h, cols, rows, fill, win="#bfe3ff"):
+    s = f'<rect x="{x-w/2}" y="{-h}" width="{w}" height="{h}" fill="{fill}" stroke="#111" stroke-width="8"/>'
+    cw, rh = w / cols, h / rows
+    for r in range(rows):
+        for c in range(cols):
+            s += f'<rect x="{x-w/2+cw*(c+.22):.1f}" y="{-h+rh*(r+.22):.1f}" width="{cw*.56:.1f}" height="{rh*.56:.1f}" fill="{win}" stroke="#111" stroke-width="3"/>'
+    return s
+def floors3_stack():
+    return _stack(-130, 60, 480, False, 10) + _block(90, 300, 450, 3, 3, "#e9a06a")
+def tower_stack():
+    return _stack(-130, 46, 600, False, 9) + _block(80, 220, 570, 5, 30, "#7f93b8", "#ffe27a")
+def skyscraper_stack():
+    return (_stack(-110, 40, 740, False, 8) + '<path d="M70 -520 L70 -570" stroke="#111" stroke-width="10"/>' + _block(70, 60, 520, 2, 22, "#9db4d6")
+            + _block(70, 120, 380, 4, 16, "#86a0c8") + _block(70, 190, 210, 6, 9, "#6f8ab5"))
+def earth(r=110):
+    return (f'<g stroke="#111" stroke-width="8"><circle r="{r}" fill="#4fb3e8"/><g transform="scale({r/110})" stroke-width="5" fill="#4cb85a"><path d="M-70 -60 C-30 -95 10 -80 0 -45 C-10 -15 -40 -30 -50 0 C-80 0 -90 -30 -70 -60 Z"/>'
+            '<path d="M20 10 C60 -10 90 10 75 45 C60 80 20 80 15 50 Z"/><path d="M-50 35 C-30 25 -15 45 -25 70 C-45 75 -55 55 -50 35 Z"/></g></g>')
+def space_stack():
+    # stack 1,092 km vs station 400 km: 640 px vs 234 px above the ground
+    return ('<path d="M-260 60 Q60 -60 380 60 Z" fill="#4cb85a" stroke="#111" stroke-width="8"/>' + _stack(-20, 46, 640, False, 8)
+            + '<g transform="translate(200,-234)" stroke="#111" stroke-width="6"><path d="M-120 0 L120 0" stroke-width="12"/><rect x="-40" y="-24" width="80" height="48" rx="14" fill="#f4f4f4"/>'
+            + "".join(f'<rect x="{x}" y="{y}" width="44" height="62" fill="#3f6fd8"/>' for x in (-122, -74, 30 + 16, 94) for y in (-70, 8)) + '</g>')
+def moon_stack():
+    return ('<path d="M-60 -60 L235 -520 M-18 -34 L277 -494 M24 -8 L272 -394" stroke="#111" stroke-width="30"/><path d="M-60 -60 L235 -520 M-18 -34 L277 -494 M24 -8 L269 -389" stroke="#8fd08a" stroke-width="17"/>'
+            '<path d="M-60 -60 L235 -520 M-18 -34 L277 -494 M24 -8 L269 -389" stroke="#4f9a55" stroke-width="17" stroke-dasharray="3 9"/>'
+            + earth(130) + '<g transform="translate(290,-560)" stroke="#111" stroke-width="8"><circle r="80" fill="#e6e6e0"/><g fill="#bcbcb4" stroke-width="4"><circle cx="-26" cy="-22" r="18"/><circle cx="30" cy="8" r="13"/><circle cx="-14" cy="36" r="11"/></g></g>')
 def pallets(n):
     s = ''
     for k in range(n):
@@ -58,9 +106,9 @@ def pallets(n):
               f'<path d="M0 -560 L30 -590 L160 -590 L130 -560 Z" fill="#b6bfa0"/><path d="M130 0 L160 -30 L160 -590 L130 -560 Z" fill="#7e876c"/>'
               + "".join(f'<path d="M0 {-y2} L130 {-y2}" stroke="#87906f" stroke-width="2"/>' for y2 in range(20, 560, 20)) + '</g>')
     return s
-def coin_clock(label):
+def coin_clock(label, icon="⏱"):
     return (f'<g transform="translate(540,1380)"><rect x="-230" y="-60" width="460" height="100" rx="50" fill="#ffffff" stroke="#111" stroke-width="7"/>'
-            f'<text x="0" y="12" text-anchor="middle" font-family="Arial Black" font-size="46" fill="#111">⏱ {label}</text></g>')
+            f'<text x="0" y="12" text-anchor="middle" font-family="Arial Black" font-size="{46 if len(label) < 12 else 42}" fill="#111">{icon} {label}</text></g>')
 
 def money(v):
     return "${:,.0f}".format(v)
@@ -80,7 +128,7 @@ def frame(sc, i, k, q, title):
         pop = sc0 * (0.3 + 0.7 * min(1, k * 4)) * (1 + 0.06 * math.sin(min(1, k * 4) * math.pi))
         s += f'<g transform="translate({x},{y}) scale({pop:.3f})">{s_["item"]()}</g>'
     if s_.get("label"):
-        s += coin_clock(s_["label"])
+        s += coin_clock(s_["label"], s_.get("icon", "⏱"))
     shown = s_.get("show") or money(cnt)
     s += txt(shown, 540, 1260, min(130, int(1500 / max(4, len(shown)))), "#4cd83a", 12)
     if i == 0 and q < 2.6:

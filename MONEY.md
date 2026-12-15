@@ -35,6 +35,10 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m08 How long to count to a million / billion / trillion at 1 number per second (11.6 days / 31.7 years / 31,700 years).
 - m09 $100 a month from age 20 vs 30 at 8% a year (compound interest ladder; "not financial advice").
 - m10 What $1 million looks like in $1, $20, $100 bills (stack, suitcase, backpack sizes; volume math).
+- m11 Cut your money in half every day starting from $1 billion: how many days until you can't buy a coffee (log2 ladder; ~28 days).
+- m12 How big a room you need for your money: $1M, $1B, $1T in $100 bills (shoebox, shipping container, stadium; volume math).
+- m13 $1 laid end to end (15.6 cm a bill): $1K a running track stretch, $1M 156 km, $257M once around the Earth, ~$2.5B to the moon.
 
 ## Log
 - m01 — 2026-12-14 — If you earned $1 every second 💀💵 #finance #money #success (posted https://youtube.com/shorts/6nXuwPDXKr8)
+- m02 — 2026-12-15 — How tall is $1 trillion in $100 bills? 💀💵 #finance #money #success (READY, not yet posted)
