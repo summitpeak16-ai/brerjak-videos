@@ -38,7 +38,11 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m11 Cut your money in half every day starting from $1 billion: how many days until you can't buy a coffee (log2 ladder; ~28 days).
 - m12 How big a room you need for your money: $1M, $1B, $1T in $100 bills (shoebox, shipping container, stadium; volume math).
 - m13 $1 laid end to end (15.6 cm a bill): $1K a running track stretch, $1M 156 km, $257M once around the Earth, ~$2.5B to the moon.
+- m14 $100 that grows 1% every day: day 30 $135, 1 year $3,778, 2 years $142,759, 3 years $5,393,917, 5 years $7,700,291,275 (math only, "not financial advice").
+- m15 $1 for every heartbeat (look up average resting rate; at 70 bpm: 1 minute $70, 1 hour $4,200, 1 day $100,800, 1 year $36.8M, 80 years ~$2.9B).
+- m16 $1 million in pennies: 100 million coins x 2.5 g = 250 tonnes (ladder: $1 = 250 g, $100 = 25 kg, $10K = 2.5 tonnes, $1M = 250 tonnes, $1B = 250,000 tonnes).
 
 ## Log
 - m01 — 2026-12-14 — If you earned $1 every second 💀💵 #finance #money #success (posted https://youtube.com/shorts/6nXuwPDXKr8)
 - m02 — 2026-12-15 — How tall is $1 trillion in $100 bills? 💀💵 #finance #money #success (posted https://youtube.com/shorts/388ok_ABgVs)
+- m03 — 2026-12-16 — Would you take $1 million or 1 penny? 💀💵 #finance #money #success (READY, not yet posted)

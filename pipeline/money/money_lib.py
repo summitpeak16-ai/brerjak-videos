@@ -97,6 +97,43 @@ def moon_stack():
     return ('<path d="M-60 -60 L235 -520 M-18 -34 L277 -494 M24 -8 L272 -394" stroke="#111" stroke-width="30"/><path d="M-60 -60 L235 -520 M-18 -34 L277 -494 M24 -8 L269 -389" stroke="#8fd08a" stroke-width="17"/>'
             '<path d="M-60 -60 L235 -520 M-18 -34 L277 -494 M24 -8 L269 -389" stroke="#4f9a55" stroke-width="17" stroke-dasharray="3 9"/>'
             + earth(130) + '<g transform="translate(290,-560)" stroke="#111" stroke-width="8"><circle r="80" fill="#e6e6e0"/><g fill="#bcbcb4" stroke-width="4"><circle cx="-26" cy="-22" r="18"/><circle cx="30" cy="8" r="13"/><circle cx="-14" cy="36" r="11"/></g></g>')
+# ---- m03: a penny doubled every day ----
+def penny():
+    return ('<g stroke="#111" stroke-width="8"><circle r="130" fill="#c9733a"/><circle r="102" fill="#e2955a" stroke-width="5"/>'
+            '<path d="M-72 -62 A95 95 0 0 1 -10 -92" fill="none" stroke="#ffd9b8" stroke-width="12" stroke-linecap="round"/></g>'
+            '<text x="0" y="42" text-anchor="middle" font-family="Arial Black" font-size="118" fill="#7a3d18">1¢</text>')
+def gumball():
+    balls = [(-60, -40, "#ff5fa0"), (-20, -50, "#4fc3ff"), (24, -44, "#ffcf3a"), (62, -36, "#5fd35a"), (-42, -80, "#ffcf3a"), (2, -90, "#e8463a"), (44, -82, "#b06be0"), (-20, -124, "#5fd35a"), (24, -126, "#ff5fa0")]
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><circle cx="0" cy="-90" r="112" fill="#e4f5ff"/>'
+            + "".join(f'<circle cx="{x}" cy="{y}" r="22" fill="{c}" stroke-width="5"/>' for x, y, c in balls)
+            + '<path d="M-60 -196 L60 -196 L44 -226 L-44 -226 Z" fill="#e8463a"/><path d="M-90 -14 L90 -14 L112 130 L-112 130 Z" fill="#e8463a"/>'
+            '<circle cx="0" cy="36" r="24" fill="#f4f4f4"/><path d="M-12 36 L12 36"/><rect x="-28" y="76" width="56" height="40" rx="8" fill="#2b2b35"/></g>')
+def coffee():
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><path d="M-82 -120 L82 -120 L58 140 L-58 140 Z" fill="#f7f2e8"/>'
+            '<path d="M-74 -40 L74 -40 L65 66 L-65 66 Z" fill="#a8683c"/><rect x="-96" y="-152" width="192" height="36" rx="10" fill="#4a2e1e"/><path d="M-76 -152 L-64 -184 L64 -184 L76 -152 Z" fill="#4a2e1e"/>'
+            '<path d="M-30 -210 C-50 -240 -10 -256 -30 -290 M30 -210 C10 -240 50 -256 30 -290" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g>')
+def sneakers():
+    one = ('<path d="M-170 30 L-160 -100 C-130 -80 -100 -80 -70 -106 L30 -24 C70 -4 160 -6 176 40 L176 62 L-170 62 Z" fill="{}"/>'
+           '<path d="M-176 50 L182 50 C186 84 176 92 160 92 L-160 92 C-176 92 -180 76 -176 50 Z" fill="#fff"/>'
+           '<path d="M-44 -62 L-14 -84 M-16 -40 L12 -62 M12 -16 L40 -40" stroke="#fff" stroke-width="11" stroke-linecap="round"/>')
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><g transform="translate(40,-120)">' + one.format("#2f6bff") + '</g><g transform="translate(-20,0)">' + one.format("#2f6bff") + '</g></g>')
+def beater():
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><path d="M-210 44 L-206 -24 L-120 -36 L-80 -110 L76 -110 L124 -36 L204 -24 L210 44 Z" fill="#9db38a"/>'
+            '<path d="M-68 -96 L-8 -96 L-8 -38 L-104 -38 Z M8 -96 L66 -96 L104 -38 L8 -38 Z" fill="#bfe3ff"/><path d="M36 -96 L52 -70 L40 -62 L60 -38" fill="none" stroke-width="4"/>'
+            '<path d="M-190 10 C-170 -14 -150 10 -140 -4 C-130 20 -170 36 -190 10 Z M150 6 C170 -14 196 4 186 22 C170 34 150 24 150 6 Z M-30 10 C-10 -6 20 4 14 22 C0 34 -26 28 -30 10 Z" fill="#b5652f" stroke-width="4"/>'
+            '<circle cx="-118" cy="48" r="40" fill="#2b2b35"/><circle cx="-118" cy="48" r="16" fill="#8d8d8d"/><circle cx="122" cy="48" r="40" fill="#2b2b35"/><circle cx="122" cy="48" r="16" fill="#8d8d8d"/>'
+            '<g fill="#d5d5d5" stroke-width="5"><circle cx="-246" cy="30" r="18"/><circle cx="-280" cy="4" r="25"/><circle cx="-322" cy="-34" r="32"/></g></g>')
+def moneybag():
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M-50 -130 C-190 -50 -220 160 -110 180 L110 180 C220 160 190 -50 50 -130 Z" fill="#d9a860"/>'
+            '<path d="M-50 -140 L-86 -214 C-50 -196 -30 -226 0 -206 C30 -226 50 -196 86 -214 L50 -140 Z" fill="#d9a860"/><rect x="-64" y="-150" width="128" height="30" rx="14" fill="#e8463a"/></g>'
+            '<text x="0" y="92" text-anchor="middle" font-family="Arial Black" font-size="150" fill="#2f8a3c" stroke="#111" stroke-width="8" paint-order="stroke">$</text>')
+def towers3():
+    def t(x, f):
+        return (f'<path d="M{x} -600 L{x} -680" stroke="#111" stroke-width="10"/>' + _block(x, 44, 600, 2, 22, f[0]) + _block(x, 92, 430, 3, 16, f[1]) + _block(x, 140, 230, 4, 9, f[2]))
+    return t(-190, ("#9db4d6", "#86a0c8", "#6f8ab5")) + t(0, ("#f2c9a0", "#e9a06a", "#d98850")) + t(190, ("#a9dcc0", "#80c8a0", "#5fb088"))
+def rich_earth():
+    c = "".join(f'<g transform="translate({230*math.cos(a):.0f},{230*math.sin(a):.0f}) scale(.42)">{penny()}</g>' for a in [k * math.pi / 5 for k in range(10)])
+    return earth(150) + c
 def pallets(n):
     s = ''
     for k in range(n):
@@ -129,7 +166,7 @@ def frame(sc, i, k, q, title):
         s += f'<g transform="translate({x},{y}) scale({pop:.3f})">{s_["item"]()}</g>'
     if s_.get("label"):
         s += coin_clock(s_["label"], s_.get("icon", "⏱"))
-    shown = s_.get("show") or money(cnt)
+    shown = s_.get("show") or ("${:,.2f}".format(cnt) if s_.get("cents") else money(cnt))
     s += txt(shown, 540, 1260, min(130, int(1500 / max(4, len(shown)))), "#4cd83a", 12)
     if i == 0 and q < 2.6:
         s += txt(title, 540, 250, min(66, int(1800 / len(title))), "#ffffff", 12)
