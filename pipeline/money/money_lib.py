@@ -134,6 +134,69 @@ def towers3():
 def rich_earth():
     c = "".join(f'<g transform="translate({230*math.cos(a):.0f},{230*math.sin(a):.0f}) scale(.42)">{penny()}</g>' for a in [k * math.pi / 5 for k in range(10)])
     return earth(150) + c
+# ---- m04: how heavy is money (all in $100 bills) ----
+def soap():
+    b = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#e4f5ff" stroke-width="6"/><path d="M{x-r*.5:.0f} {y-r*.2:.0f} A{r*.6:.0f} {r*.6:.0f} 0 0 1 {x} {y-r*.6:.0f}" fill="none" stroke="#fff" stroke-width="7"/>'
+                for x, y, r in ((-120, -150, 34), (-40, -200, 48), (70, -165, 30), (140, -215, 24), (190, -130, 36)))
+    return ('<g stroke="#111" stroke-width="8" stroke-linecap="round">' + b + '<rect x="-200" y="-60" width="400" height="170" rx="75" fill="#e56aa0"/><rect x="-200" y="-95" width="400" height="165" rx="75" fill="#ff9cc6"/>'
+            '<rect x="-150" y="-66" width="300" height="106" rx="48" fill="#ffb9d7" stroke="#e56aa0" stroke-width="6"/></g>'
+            '<text x="0" y="12" text-anchor="middle" font-family="Arial Black" font-size="68" fill="#d04a86">SOAP</text>')
+def pineapple():
+    leaf = "".join(f'<path d="M-26 -110 Q{x*.4-30:.0f} {y*.6-60:.0f} {x} {y} Q{x*.4+50:.0f} {y*.6-40:.0f} 26 -110 Z" fill="{c}"/>' for x, y, c in
+                   ((-130, -230, "#2f9a4a"), (130, -230, "#2f9a4a"), (-75, -290, "#4cb85a"), (75, -290, "#4cb85a"), (0, -330, "#5fd35a")))
+    grid = "".join(f'<path d="M{x} -130 L{x+230} 190 M{x} -130 L{x-230} 190"/>' for x in range(-260, 300, 58))
+    return ('<defs><clipPath id="pa"><ellipse cx="0" cy="30" rx="112" ry="150"/></clipPath></defs><g stroke="#111" stroke-width="8" stroke-linejoin="round">' + leaf
+            + '<ellipse cx="0" cy="30" rx="112" ry="150" fill="#ffc22e"/><g clip-path="url(#pa)" stroke="#c9811a" stroke-width="7" fill="none">' + grid + '</g><ellipse cx="0" cy="30" rx="112" ry="150" fill="none"/></g>')
+def watermelon():
+    st = "".join(f'<path d="M-215 0 Q0 {y} 215 0" fill="none" stroke="#1f6b33" stroke-width="20" stroke-dasharray="46 8"/>' for y in (-230, -120, 0, 120, 230))
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round"><ellipse rx="220" ry="150" fill="#5fc25a"/>' + st + '<ellipse rx="220" ry="150" fill="none"/>'
+            '<path d="M214 -20 C250 -30 250 -70 280 -74" fill="none" stroke-width="22"/><path d="M214 -20 C250 -30 250 -70 280 -74" fill="none" stroke="#8fbf4a" stroke-width="9"/>'
+            '<path d="M-130 -70 Q-90 -108 -30 -118" fill="none" stroke="#d6f3cf" stroke-width="14" stroke-linecap="round"/></g>')
+def panda():
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round"><ellipse cx="0" cy="60" rx="170" ry="170" fill="#fff"/>'
+            '<path d="M-150 -30 C-60 20 60 20 150 -30 C185 40 170 90 130 96 C90 90 96 40 60 30 L-60 30 C-96 40 -90 90 -130 96 C-170 90 -185 40 -150 -30 Z" fill="#2b2b35"/>'
+            '<ellipse cx="-110" cy="200" rx="74" ry="50" fill="#2b2b35"/><ellipse cx="110" cy="200" rx="74" ry="50" fill="#2b2b35"/><ellipse cx="-118" cy="202" rx="32" ry="22" fill="#8a8a98" stroke-width="4"/><ellipse cx="118" cy="202" rx="32" ry="22" fill="#8a8a98" stroke-width="4"/>'
+            '<circle cx="-112" cy="-240" r="46" fill="#2b2b35"/><circle cx="112" cy="-240" r="46" fill="#2b2b35"/><ellipse cx="0" cy="-130" rx="160" ry="132" fill="#fff"/>'
+            '<ellipse cx="-64" cy="-140" rx="36" ry="46" fill="#2b2b35" transform="rotate(24 -64 -140)"/><ellipse cx="64" cy="-140" rx="36" ry="46" fill="#2b2b35" transform="rotate(-24 64 -140)"/>'
+            '<circle cx="-58" cy="-144" r="12" fill="#fff" stroke="none"/><circle cx="58" cy="-144" r="12" fill="#fff" stroke="none"/><ellipse cx="0" cy="-88" rx="22" ry="14" fill="#2b2b35"/><path d="M-36 -62 Q-16 -40 0 -66 Q16 -40 36 -62" fill="none" stroke-width="7" stroke-linecap="round"/>'
+            '<path d="M60 130 L190 -20" stroke-width="32"/><path d="M60 130 L190 -20" stroke="#6fc24a" stroke-width="18"/><path d="M190 -20 Q230 -70 262 -50 Q236 -10 190 -20 Z" fill="#4cb85a" stroke-width="6"/></g>')
+def smallcar():
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M-190 50 L-196 -50 C-190 -140 -130 -170 -60 -170 L40 -170 C90 -170 110 -90 130 -64 L190 -44 C204 -30 204 20 200 50 Z" fill="#3fb6d8"/>'
+            '<path d="M-166 -64 C-160 -126 -120 -146 -66 -146 L-46 -146 L-46 -64 Z M-22 -146 L36 -146 C66 -140 80 -90 96 -64 L-22 -64 Z" fill="#dff4ff"/><path d="M-34 -50 L-34 46 M-14 -26 L16 -26" stroke-width="6"/>'
+            '<circle cx="178" cy="-14" r="15" fill="#ffe27a" stroke-width="6"/><circle cx="-112" cy="52" r="46" fill="#2b2b35"/><circle cx="-112" cy="52" r="19" fill="#ccc"/><circle cx="118" cy="52" r="46" fill="#2b2b35"/><circle cx="118" cy="52" r="19" fill="#ccc"/></g>')
+def _elephant(c="#a9b4c4", d="#8793a6"):
+    return (f'<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M-206 -60 Q-250 0 -232 70" fill="none" stroke-width="12"/><rect x="-120" y="60" width="62" height="140" rx="16" fill="{d}"/><rect x="40" y="60" width="62" height="140" rx="16" fill="{d}"/>'
+            f'<path d="M-210 10 C-210 -130 -90 -160 10 -150 L120 -120 L120 90 L-190 100 C-206 80 -210 50 -210 10 Z" fill="{c}"/><rect x="-188" y="60" width="66" height="144" rx="16" fill="{c}"/><rect x="-30" y="60" width="66" height="144" rx="16" fill="{c}"/>'
+            f'<path d="M66 -150 C130 -200 230 -160 236 -70 C240 0 236 70 262 130 C272 160 232 172 218 144 C190 90 196 50 180 24 C130 40 70 10 66 -60 Z" fill="{c}"/>'
+            f'<path d="M184 22 C210 44 250 46 276 18 C262 8 230 6 206 -8 Z" fill="#fff" stroke-width="6"/><path d="M100 -140 C40 -190 -30 -150 -24 -70 C-20 -10 30 40 60 20 C96 0 120 -60 100 -140 Z" fill="{d}"/><circle cx="164" cy="-76" r="10" fill="#111"/></g>')
+def elephants2():
+    return f'<g transform="translate(40,-250) scale(.92)">{_elephant("#c3b8a8", "#a39786")}</g><g transform="translate(-20,60)">{_elephant()}</g>'
+def irontower():
+    f, l = "#b98350", "#6d4526"
+    def x(yb, yt, wb, wt, n):
+        s = ""
+        for side in (-1, 1):
+            for k in range(n):
+                a, b = k / n, (k + 1) / n
+                y1, y2 = yb + (yt - yb) * a, yb + (yt - yb) * b
+                o1, o2 = wb[0] + (wt[0] - wb[0]) * a, wb[0] + (wt[0] - wb[0]) * b
+                i1, i2 = wb[1] + (wt[1] - wb[1]) * a, wb[1] + (wt[1] - wb[1]) * b
+                s += f'<path d="M{side*o1:.0f} {y1:.0f} L{side*i2:.0f} {y2:.0f} M{side*i1:.0f} {y1:.0f} L{side*o2:.0f} {y2:.0f}" stroke="{l}" stroke-width="5"/>'
+        return s
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><path d="M0 -690 L0 -760" stroke-width="10"/>'
+            f'<path d="M-190 0 L-110 -190 L-60 -340 L-14 -650 L14 -650 L60 -340 L110 -190 L190 0 L110 0 C96 -110 -96 -110 -110 0 Z" fill="{f}"/>'
+            + x(0, -180, (186, 114), (114, 46), 3) + x(-200, -330, (104, 30), (64, 6), 3) + x(-350, -640, (56, 0), (13, 0), 8)
+            + f'<path d="M-26 -240 L26 -240 L16 -320 L-16 -320 Z" fill="{BG}" stroke-width="5"/><rect x="-130" y="-206" width="260" height="30" fill="{f}"/><rect x="-78" y="-354" width="156" height="26" fill="{f}"/><rect x="-28" y="-690" width="56" height="44" rx="8" fill="{f}"/></g>')
+def debt_scale():
+    """balance: a pallet of cash (heavy, low) against a skyscraper (light, high)"""
+    sky = '<path d="M0 -300 L0 -350" stroke="#111" stroke-width="8"/>' + _block(0, 34, 300, 1, 12, "#c9bfae") + _block(0, 78, 235, 3, 11, "#b8ad9a") + _block(0, 130, 105, 5, 5, "#a89c88")
+    cash = "".join(_stack(x, 64, 190, True, 12) for x in (-68, 0, 68)) + "".join(_stack(x, 64, 130, True, 12).replace('<rect ', '<rect transform="translate(0,-190)" ').replace('<path ', '<path transform="translate(0,-190)" ') for x in (-34, 34))
+    def pan(x, y0, y, inner):
+        return (f'<path d="M{x} {y0} L{x-120} {y} M{x} {y0} L{x+120} {y}" stroke="#111" stroke-width="6"/><g transform="translate({x},{y})">{inner}'
+                '<path d="M-130 0 L130 0 Q110 46 0 46 Q-110 46 -130 0 Z" fill="#f2c230" stroke="#111" stroke-width="8"/></g>')
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><rect x="-14" y="-560" width="28" height="560" fill="#d9a52a"/><path d="M-100 0 L100 0 L70 -44 L-70 -44 Z" fill="#d9a52a"/></g>'
+            + pan(-165, -480, -60, cash) + pan(165, -620, -200, sky)
+            + '<path d="M-175 -476 L175 -624" stroke="#111" stroke-width="34" stroke-linecap="round"/><path d="M-175 -476 L175 -624" stroke="#f2c230" stroke-width="18" stroke-linecap="round"/><circle cx="0" cy="-550" r="24" fill="#e8463a" stroke="#111" stroke-width="8"/>')
 def pallets(n):
     s = ''
     for k in range(n):

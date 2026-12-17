@@ -41,8 +41,12 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m14 $100 that grows 1% every day: day 30 $135, 1 year $3,778, 2 years $142,759, 3 years $5,393,917, 5 years $7,700,291,275 (math only, "not financial advice").
 - m15 $1 for every heartbeat (look up average resting rate; at 70 bpm: 1 minute $70, 1 hour $4,200, 1 day $100,800, 1 year $36.8M, 80 years ~$2.9B).
 - m16 $1 million in pennies: 100 million coins x 2.5 g = 250 tonnes (ladder: $1 = 250 g, $100 = 25 kg, $10K = 2.5 tonnes, $1M = 250 tonnes, $1B = 250,000 tonnes).
+- m17 Carpet the world in $1 bills (a bill is 15.6 x 6.63 cm = 0.01034 m2): $100 ~1 m2, $1M 10,343 m2 (~1.4 soccer pitches), $1B 10.3 km2 (~3 Central Parks), then a city, a state (look up areas).
+- m18 $1 million that loses 10% every day: day 7 $478,297, day 30 $42,391, day 66 $955, day 100 $26.56, day 132 under $1 ($0.91).
+- m19 Share a fortune with everyone on Earth (look up world population, ~8.2B): $1M = a hundredth of a cent each, $1B = 12 cents, $100B = $12, $1T = $122, $100T = $12,195.
 
 ## Log
 - m01 — 2026-12-14 — If you earned $1 every second 💀💵 #finance #money #success (posted https://youtube.com/shorts/6nXuwPDXKr8)
 - m02 — 2026-12-15 — How tall is $1 trillion in $100 bills? 💀💵 #finance #money #success (posted https://youtube.com/shorts/388ok_ABgVs)
 - m03 — 2026-12-16 — Would you take $1 million or 1 penny? 💀💵 #finance #money #success (posted https://youtube.com/shorts/TiUceiU3--k)
+- m04 — 2026-12-17 — How heavy is $1 billion in cash? 💀💵 #finance #money #success (READY, not yet posted)
