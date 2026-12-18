@@ -45,8 +45,13 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m18 $1 million that loses 10% every day: day 7 $478,297, day 30 $42,391, day 66 $955, day 100 $26.56, day 132 under $1 ($0.91).
 - m19 Share a fortune with everyone on Earth (look up world population, ~8.2B): $1M = a hundredth of a cent each, $1B = 12 cents, $100B = $12, $1T = $122, $100T = $12,195.
 
+- m20 Tip $1 for every minute you've been alive: age 1 $525,960, age 18 $9.5M, age 40 $21M, age 80 $42M (exact minutes math).
+- m21 Stack a dollar coin every second and see how tall it gets (look up coin thickness ~2 mm): 1 min, 1 hour, 1 day, 1 year.
+- m22 Buy one $5 coffee every day vs invest it (no interest version first, then 7%/yr; 'not financial advice'): 1 yr $1,826, 10 yrs $18,263, 40 yrs $73,050.
+
 ## Log
 - m01 — 2026-12-14 — If you earned $1 every second 💀💵 #finance #money #success (posted https://youtube.com/shorts/6nXuwPDXKr8)
 - m02 — 2026-12-15 — How tall is $1 trillion in $100 bills? 💀💵 #finance #money #success (posted https://youtube.com/shorts/388ok_ABgVs)
 - m03 — 2026-12-16 — Would you take $1 million or 1 penny? 💀💵 #finance #money #success (posted https://youtube.com/shorts/TiUceiU3--k)
 - m04 — 2026-12-17 — How heavy is $1 billion in cash? 💀💵 #finance #money #success (posted https://youtube.com/shorts/1m_49pbCjV0)
+- m05 — 2026-12-18 — How long does $1 billion last at $1,000 a day? 💀💵 #finance #money #success (READY, not yet posted)

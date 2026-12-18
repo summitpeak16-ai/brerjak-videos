@@ -281,3 +281,32 @@ def stills(sc, title, outdir, w=300):
     for i in range(len(sc)):
         p = f"{outdir}/st{i:02d}.svg"; open(p, "w").write(frame(sc, i, 0.9, 3.0, title))
         subprocess.run(["rsvg-convert", "-w", str(w), p, "-o", p[:-4] + ".png"], check=True)
+# ---- m05: spending $1,000 a day ----
+def shopbag():
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><path d="M-60 -110 C-60 -200 60 -200 60 -110" fill="none" stroke-width="16"/>'
+            '<path d="M-60 -110 C-60 -200 60 -200 60 -110" fill="none" stroke="#ff8fbf" stroke-width="6"/>'
+            '<path d="M-130 -120 L130 -120 L150 150 L-150 150 Z" fill="#ff5fa0"/><path d="M-130 -120 L130 -120 L132 -90 L-132 -90 Z" fill="#e8408a"/></g>'
+            '<text x="0" y="70" text-anchor="middle" font-family="Arial Black" font-size="140" fill="#fff" stroke="#111" stroke-width="8" paint-order="stroke">$</text>')
+def calendar(n="10"):
+    rings = "".join(f'<rect x="{x}" y="-170" width="22" height="56" rx="10" fill="#d5d5d5"/>' for x in (-90, 68))
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><rect x="-150" y="-140" width="300" height="290" rx="22" fill="#fff"/>'
+            '<path d="M-150 -60 L-150 -118 Q-150 -140 -128 -140 L128 -140 Q150 -140 150 -118 L150 -60 Z" fill="#e8463a"/>' + rings + '</g>'
+            f'<text x="0" y="110" text-anchor="middle" font-family="Arial Black" font-size="{150 if len(n) < 3 else 110}" fill="#111">{n}</text>')
+def calendar100(): return calendar("100")
+def calendar10(): return calendar("10")
+def hourglass():
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><path d="M-90 -150 L90 -150 C90 -60 20 -20 20 0 C20 20 90 60 90 150 L-90 150 C-90 60 -20 20 -20 0 C-20 -20 -90 -60 -90 -150 Z" fill="#e4f5ff"/>'
+            '<path d="M-60 -90 L60 -90 C50 -50 10 -30 0 -10 C-10 -30 -50 -50 -60 -90 Z" fill="#f2c25a" stroke-width="5"/>'
+            '<path d="M0 0 L0 120" stroke="#f2c25a" stroke-width="8"/><path d="M-80 140 C-60 90 60 90 80 140 Z" fill="#f2c25a" stroke-width="5"/>'
+            '<rect x="-130" y="-190" width="260" height="40" rx="12" fill="#a8683c"/><rect x="-130" y="150" width="260" height="40" rx="12" fill="#a8683c"/></g>')
+def oldship():
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><path d="M-260 40 L260 40 L200 140 L-210 140 Z" fill="#a8683c"/>'
+            '<path d="M-250 60 L250 60" stroke-width="5"/>' + "".join(f'<circle cx="{x}" cy="95" r="12" fill="#2b2b35" stroke-width="5"/>' for x in (-130, -50, 30, 110)) +
+            '<path d="M-60 40 L-60 -300 M90 40 L90 -240" stroke-width="12"/>'
+            '<path d="M-60 -280 C-10 -240 -10 -130 -60 -90 L-180 -90 C-140 -130 -140 -240 -180 -280 Z" fill="#f7f2e8"/>'
+            '<path d="M90 -220 C130 -190 130 -100 90 -70 L-10 -70 C20 -100 20 -190 -10 -220 Z" fill="#f7f2e8"/>'
+            '<path d="M-60 -300 L10 -320 L-60 -340 Z" fill="#e8463a"/><path d="M-300 160 C-250 140 -200 180 -150 160 C-100 140 -50 180 0 160 C50 140 100 180 150 160 C200 140 250 180 300 160" fill="none" stroke="#4fb3e8" stroke-width="14"/></g>')
+def temple():
+    cols = "".join(f'<rect x="{x}" y="-170" width="40" height="230" fill="#f4efe2"/><path d="M{x+13} -160 L{x+13} 50 M{x+27} -160 L{x+27} 50" stroke-width="3"/>' for x in (-200, -110, -20, 70, 160))
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><path d="M-250 -170 L0 -290 L250 -170 Z" fill="#f4efe2"/><rect x="-250" y="-190" width="500" height="26" fill="#e3dbc6"/>'
+            + cols + '<rect x="-250" y="60" width="500" height="30" fill="#e3dbc6"/><rect x="-280" y="90" width="560" height="34" fill="#d3c9ae"/></g>')
