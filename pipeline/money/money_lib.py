@@ -310,3 +310,13 @@ def temple():
     cols = "".join(f'<rect x="{x}" y="-170" width="40" height="230" fill="#f4efe2"/><path d="M{x+13} -160 L{x+13} 50 M{x+27} -160 L{x+27} 50" stroke-width="3"/>' for x in (-200, -110, -20, 70, 160))
     return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><path d="M-250 -170 L0 -290 L250 -170 Z" fill="#f4efe2"/><rect x="-250" y="-190" width="500" height="26" fill="#e3dbc6"/>'
             + cols + '<rect x="-250" y="60" width="500" height="30" fill="#e3dbc6"/><rect x="-280" y="90" width="560" height="34" fill="#d3c9ae"/></g>')
+# ---- m06: save $1 more every day ----
+def piggy():
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><ellipse cx="0" cy="0" rx="170" ry="130" fill="#ff9fc6"/>'
+            '<path d="M-80 -110 L-60 -170 L-20 -124 Z" fill="#ff7fb0"/><ellipse cx="170" cy="10" rx="44" ry="54" fill="#ff7fb0"/>'
+            '<circle cx="160" cy="-4" r="8" fill="#111" stroke-width="0"/><circle cx="182" cy="24" r="8" fill="#111" stroke-width="0"/>'
+            '<circle cx="90" cy="-50" r="12" fill="#111" stroke-width="0"/><rect x="-60" y="-132" width="90" height="16" rx="8" fill="#7a3d5a"/>'
+            '<path d="M-110 110 L-110 160 L-70 160 L-70 116 M70 116 L70 160 L110 160 L110 110" fill="#ff7fb0"/>'
+            '<path d="M-170 -10 C-210 -30 -220 20 -190 20" fill="none"/></g>'
+            '<g transform="translate(-15,-200)" stroke="#111" stroke-width="7"><circle r="46" fill="#f2c230"/>'
+            '<text x="0" y="22" text-anchor="middle" font-family="Arial Black" font-size="64" fill="#7a5a10" stroke-width="0">$</text></g>')

@@ -55,3 +55,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m03 — 2026-12-16 — Would you take $1 million or 1 penny? 💀💵 #finance #money #success (posted https://youtube.com/shorts/TiUceiU3--k)
 - m04 — 2026-12-17 — How heavy is $1 billion in cash? 💀💵 #finance #money #success (posted https://youtube.com/shorts/1m_49pbCjV0)
 - m05 — 2026-12-18 — How long does $1 billion last at $1,000 a day? 💀💵 #finance #money #success (posted https://youtube.com/shorts/DFyF6VU63IE)
+- m06 — 2026-12-18 — Save $1 more every day for a year 💀💵 #finance #money #success (READY, not yet posted; extra Short asked for by the user)
