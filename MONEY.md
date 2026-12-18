@@ -54,4 +54,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m02 — 2026-12-15 — How tall is $1 trillion in $100 bills? 💀💵 #finance #money #success (posted https://youtube.com/shorts/388ok_ABgVs)
 - m03 — 2026-12-16 — Would you take $1 million or 1 penny? 💀💵 #finance #money #success (posted https://youtube.com/shorts/TiUceiU3--k)
 - m04 — 2026-12-17 — How heavy is $1 billion in cash? 💀💵 #finance #money #success (posted https://youtube.com/shorts/1m_49pbCjV0)
-- m05 — 2026-12-18 — How long does $1 billion last at $1,000 a day? 💀💵 #finance #money #success (READY, not yet posted)
+- m05 — 2026-12-18 — How long does $1 billion last at $1,000 a day? 💀💵 #finance #money #success (posted https://youtube.com/shorts/DFyF6VU63IE)
