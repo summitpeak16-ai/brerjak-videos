@@ -52,6 +52,9 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m23 Paid $1 for every word you speak (look up average words spoken per day, ~16,000): 1 minute, 1 day, 1 year, a lifetime.
 - m24 How many years of work to buy things at the median wage (look up median hourly pay): a phone, a car, a house, a private jet, an island.
 - m25 Fill a swimming pool with $1 coins vs $100 bills (look up Olympic pool volume 2,500 m3 and bill/coin volume).
+- m26 Tip $1 for every breath you take (look up average breaths per minute, ~12-16): 1 hour, 1 day, 1 year, a lifetime.
+- m27 How many $5 coffees $1 million, $1 billion, $1 trillion buys (one a day: years of coffee).
+- m28 Pay $1 for every second of a movie, a song, a flight, a year (time-to-money ladder with everyday things).
 
 ## Log
 - m01 — 2026-12-14 — If you earned $1 every second 💀💵 #finance #money #success (posted https://youtube.com/shorts/6nXuwPDXKr8)
@@ -61,3 +64,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m05 — 2026-12-18 — How long does $1 billion last at $1,000 a day? 💀💵 #finance #money #success (posted https://youtube.com/shorts/DFyF6VU63IE)
 - m06 — 2026-12-18 — What if you saved $1 more every day? 💀💵 #finance #money #success (posted https://youtube.com/shorts/JkiLmxokgvs; extra Short asked for by the user)
 - m07 — 2026-12-19 — If you got paid $1 for every step 💀💵 #finance #money #success (posted https://youtube.com/shorts/XLhoidLb5q8)
+- m08 — 2026-12-19 — How far do $1 bills reach end to end? 💀💵 #finance #money #success (READY, not yet posted; extra Short asked for by the user)

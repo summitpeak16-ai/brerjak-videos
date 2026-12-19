@@ -320,3 +320,20 @@ def piggy():
             '<path d="M-170 -10 C-210 -30 -220 20 -190 20" fill="none"/></g>'
             '<g transform="translate(-15,-200)" stroke="#111" stroke-width="7"><circle r="46" fill="#f2c230"/>'
             '<text x="0" y="22" text-anchor="middle" font-family="Arial Black" font-size="64" fill="#7a5a10" stroke-width="0">$</text></g>')
+# ---- m08: $1 bills laid end to end ----
+def bill():
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><rect x="-200" y="-86" width="400" height="172" rx="10" fill="#9fd28a"/>'
+            '<rect x="-176" y="-64" width="352" height="128" rx="6" fill="none" stroke="#4f9a55" stroke-width="6"/>'
+            '<ellipse cx="0" cy="0" rx="50" ry="58" fill="#cfe9c2" stroke-width="6"/></g>'
+            '<text x="0" y="26" text-anchor="middle" font-family="Arial Black" font-size="74" fill="#2f8a3c">$</text>'
+            '<text x="-140" y="-22" text-anchor="middle" font-family="Arial Black" font-size="44" fill="#2f8a3c">1</text>'
+            '<text x="140" y="52" text-anchor="middle" font-family="Arial Black" font-size="44" fill="#2f8a3c">1</text>')
+def bus():
+    win = "".join(f'<rect x="{x}" y="-92" width="58" height="50" rx="6" fill="#bfe3ff" stroke-width="6"/>' for x in range(-196, 120, 74))
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><path d="M-230 40 L-230 -110 Q-230 -124 -214 -124 L150 -124 Q180 -124 196 -90 L232 -20 L232 40 Z" fill="#ffc52e"/>'
+            + win + '<path d="M150 -92 L178 -92 L210 -30 L150 -30 Z" fill="#bfe3ff" stroke-width="6"/><path d="M-230 -14 L232 -14" stroke-width="10"/>'
+            '<circle cx="-140" cy="44" r="38" fill="#2b2b35"/><circle cx="-140" cy="44" r="15" fill="#8d8d8d"/><circle cx="150" cy="44" r="38" fill="#2b2b35"/><circle cx="150" cy="44" r="15" fill="#8d8d8d"/></g>')
+def pyramid():
+    rows = "".join(f'<path d="M{-220 + 220*k/6:.0f} {-40*k:.0f} L{220 - 220*k/6:.0f} {-40*k:.0f}" stroke="#b98a3e" stroke-width="5"/>' for k in range(1, 6))
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><path d="M-220 0 L0 -240 L220 0 Z" fill="#f0c66e"/>' + rows
+            + '<path d="M0 -240 L220 0 L80 0 Z" fill="#d9a84f"/><path d="M-220 0 L0 -240 L220 0 Z" fill="none"/></g>')
