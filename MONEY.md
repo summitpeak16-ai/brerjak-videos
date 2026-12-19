@@ -49,6 +49,10 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m21 Stack a dollar coin every second and see how tall it gets (look up coin thickness ~2 mm): 1 min, 1 hour, 1 day, 1 year.
 - m22 Buy one $5 coffee every day vs invest it (no interest version first, then 7%/yr; 'not financial advice'): 1 yr $1,826, 10 yrs $18,263, 40 yrs $73,050.
 
+- m23 Paid $1 for every word you speak (look up average words spoken per day, ~16,000): 1 minute, 1 day, 1 year, a lifetime.
+- m24 How many years of work to buy things at the median wage (look up median hourly pay): a phone, a car, a house, a private jet, an island.
+- m25 Fill a swimming pool with $1 coins vs $100 bills (look up Olympic pool volume 2,500 m3 and bill/coin volume).
+
 ## Log
 - m01 — 2026-12-14 — If you earned $1 every second 💀💵 #finance #money #success (posted https://youtube.com/shorts/6nXuwPDXKr8)
 - m02 — 2026-12-15 — How tall is $1 trillion in $100 bills? 💀💵 #finance #money #success (posted https://youtube.com/shorts/388ok_ABgVs)
@@ -56,3 +60,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m04 — 2026-12-17 — How heavy is $1 billion in cash? 💀💵 #finance #money #success (posted https://youtube.com/shorts/1m_49pbCjV0)
 - m05 — 2026-12-18 — How long does $1 billion last at $1,000 a day? 💀💵 #finance #money #success (posted https://youtube.com/shorts/DFyF6VU63IE)
 - m06 — 2026-12-18 — What if you saved $1 more every day? 💀💵 #finance #money #success (posted https://youtube.com/shorts/JkiLmxokgvs; extra Short asked for by the user)
+- m07 — 2026-12-19 — If you got paid $1 for every step 💀💵 #finance #money #success (READY, not yet posted)
