@@ -64,4 +64,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m05 — 2026-12-18 — How long does $1 billion last at $1,000 a day? 💀💵 #finance #money #success (posted https://youtube.com/shorts/DFyF6VU63IE)
 - m06 — 2026-12-18 — What if you saved $1 more every day? 💀💵 #finance #money #success (posted https://youtube.com/shorts/JkiLmxokgvs; extra Short asked for by the user)
 - m07 — 2026-12-19 — If you got paid $1 for every step 💀💵 #finance #money #success (posted https://youtube.com/shorts/XLhoidLb5q8)
-- m08 — 2026-12-19 — How far do $1 bills reach end to end? 💀💵 #finance #money #success (READY, not yet posted; extra Short asked for by the user)
+- m08 — 2026-12-19 — How far do $1 bills reach end to end? 💀💵 #finance #money #success (posted https://youtube.com/shorts/gAmsNgyE6O4; extra Short asked for by the user)
