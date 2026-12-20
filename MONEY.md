@@ -55,6 +55,9 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m26 Tip $1 for every breath you take (look up average breaths per minute, ~12-16): 1 hour, 1 day, 1 year, a lifetime.
 - m27 How many $5 coffees $1 million, $1 billion, $1 trillion buys (one a day: years of coffee).
 - m28 Pay $1 for every second of a movie, a song, a flight, a year (time-to-money ladder with everyday things).
+- m29 Stack $1 coins (1 coin = 1 bill's worth) vs bills: which reaches a skyscraper first (look up coin thickness 2 mm vs bill 0.11 mm).
+- m30 How much a vending machine full of $1 bills holds vs a backpack, a car trunk, a semi truck (volume math).
+- m31 Earn 1 cent, then 2x every hour instead of every day: hour 10 $5.12, hour 24 $83,886, hour 30 $5.4M, hour 40 $5.5B.
 
 ## Log
 - m01 — 2026-12-14 — If you earned $1 every second 💀💵 #finance #money #success (posted https://youtube.com/shorts/6nXuwPDXKr8)
@@ -65,3 +68,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m06 — 2026-12-18 — What if you saved $1 more every day? 💀💵 #finance #money #success (posted https://youtube.com/shorts/JkiLmxokgvs; extra Short asked for by the user)
 - m07 — 2026-12-19 — If you got paid $1 for every step 💀💵 #finance #money #success (posted https://youtube.com/shorts/XLhoidLb5q8)
 - m08 — 2026-12-19 — How far do $1 bills reach end to end? 💀💵 #finance #money #success (posted https://youtube.com/shorts/gAmsNgyE6O4; extra Short asked for by the user)
+- m09 — 2026-12-20 — Counting $1 every second 💀💵 #finance #money #success (READY, not yet posted)

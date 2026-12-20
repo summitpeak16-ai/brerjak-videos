@@ -337,3 +337,24 @@ def pyramid():
     rows = "".join(f'<path d="M{-220 + 220*k/6:.0f} {-40*k:.0f} L{220 - 220*k/6:.0f} {-40*k:.0f}" stroke="#b98a3e" stroke-width="5"/>' for k in range(1, 6))
     return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><path d="M-220 0 L0 -240 L220 0 Z" fill="#f0c66e"/>' + rows
             + '<path d="M0 -240 L220 0 L80 0 Z" fill="#d9a84f"/><path d="M-220 0 L0 -240 L220 0 Z" fill="none"/></g>')
+# ---- m09: counting to a billion ----
+def alarmclock():
+    tick = "".join(f'<path d="M{110*math.sin(a):.0f} {-110*math.cos(a):.0f} L{92*math.sin(a):.0f} {-92*math.cos(a):.0f}" stroke-width="8"/>' for a in [k * math.pi / 6 for k in range(12)])
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path d="M-100 110 L-130 160 M100 110 L130 160" stroke-width="16"/>'
+            '<circle cx="-100" cy="-120" r="52" fill="#f2c230"/><circle cx="100" cy="-120" r="52" fill="#f2c230"/><rect x="-14" y="-190" width="28" height="30" fill="#2b2b35"/>'
+            '<circle r="140" fill="#e8463a"/><circle r="118" fill="#fff"/>' + tick +
+            '<path d="M0 0 L0 -80" stroke-width="12"/><path d="M0 0 L58 22" stroke-width="10"/><circle r="12" fill="#111"/></g>')
+def nobed():
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><rect x="-230" y="-150" width="40" height="250" rx="10" fill="#a8683c"/><rect x="190" y="-60" width="40" height="160" rx="10" fill="#a8683c"/>'
+            '<rect x="-200" y="-10" width="410" height="80" rx="14" fill="#8a5a3a"/><rect x="-200" y="-50" width="410" height="50" rx="16" fill="#fff"/>'
+            '<rect x="-180" y="-100" width="110" height="56" rx="24" fill="#f4f4f4"/><path d="M-50 -48 C-40 -90 200 -90 210 -48 Z" fill="#4f8fe8"/></g>'
+            '<text x="80" y="-160" text-anchor="middle" font-family="Arial Black" font-size="80" fill="#4f8fe8" stroke="#111" stroke-width="7" paint-order="stroke">Zzz</text>'
+            '<path d="M-180 -230 L190 110 M190 -230 L-180 110" stroke="#111" stroke-width="44" stroke-linecap="round"/><path d="M-180 -230 L190 110 M190 -230 L-180 110" stroke="#e8463a" stroke-width="28" stroke-linecap="round"/>')
+def calendar116(): return calendar("116")
+def cake():
+    candles = "".join(f'<rect x="{x-10}" y="-200" width="20" height="70" fill="{c}"/><path d="M{x} -212 C{x-16} -232 {x} -252 {x} -262 C{x+10} -248 {x+16} -230 {x} -212 Z" fill="#ffb02e" stroke-width="5"/>'
+                      for x, c in ((-110, "#4fc3ff"), (-55, "#ff5fa0"), (0, "#5fd35a"), (55, "#ffcf3a"), (110, "#b06be0")))
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round">' + candles +
+            '<rect x="-200" y="-130" width="400" height="130" rx="18" fill="#ffc2dc"/><path d="M-200 -90 C-170 -50 -150 -50 -120 -90 C-90 -50 -70 -50 -40 -90 C-10 -50 10 -50 40 -90 C70 -50 90 -50 120 -90 C150 -50 170 -50 200 -90 L200 -112 Q200 -130 182 -130 L-182 -130 Q-200 -130 -200 -112 Z" fill="#fff"/>'
+            '<rect x="-240" y="0" width="480" height="150" rx="20" fill="#a8683c"/><path d="M-240 50 C-200 100 -170 100 -130 50 C-90 100 -60 100 -20 50 C20 100 50 100 90 50 C130 100 160 100 200 50 C220 70 230 70 240 60 L240 20 Q240 0 220 0 L-220 0 Q-240 0 -240 20 Z" fill="#fff"/>'
+            '<rect x="-270" y="150" width="540" height="26" rx="12" fill="#d5d5d5"/></g>')
