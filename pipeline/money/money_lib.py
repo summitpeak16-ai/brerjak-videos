@@ -358,3 +358,11 @@ def cake():
             '<rect x="-200" y="-130" width="400" height="130" rx="18" fill="#ffc2dc"/><path d="M-200 -90 C-170 -50 -150 -50 -120 -90 C-90 -50 -70 -50 -40 -90 C-10 -50 10 -50 40 -90 C70 -50 90 -50 120 -90 C150 -50 170 -50 200 -90 L200 -112 Q200 -130 182 -130 L-182 -130 Q-200 -130 -200 -112 Z" fill="#fff"/>'
             '<rect x="-240" y="0" width="480" height="150" rx="20" fill="#a8683c"/><path d="M-240 50 C-200 100 -170 100 -130 50 C-90 100 -60 100 -20 50 C20 100 50 100 90 50 C130 100 160 100 200 50 C220 70 230 70 240 60 L240 20 Q240 0 220 0 L-220 0 Q-240 0 -240 20 Z" fill="#fff"/>'
             '<rect x="-270" y="150" width="540" height="26" rx="12" fill="#d5d5d5"/></g>')
+# ---- m10: $100 a month from 20 vs 30 ----
+def moneytree():
+    leaves = "".join(f'<g transform="translate({x},{y}) rotate({r})"><rect x="-46" y="-24" width="92" height="48" rx="6" fill="#9fd28a" stroke="#111" stroke-width="6"/>'
+                     f'<text x="0" y="16" text-anchor="middle" font-family="Arial Black" font-size="38" fill="#2f8a3c">$</text></g>'
+                     for x, y, r in ((-150, -250, -20), (-60, -330, 10), (50, -340, -12), (150, -260, 18), (-110, -170, 8), (110, -180, -8), (0, -240, 4)))
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><path d="M-130 60 L130 60 L100 170 L-100 170 Z" fill="#c9733a"/><rect x="-150" y="30" width="300" height="40" rx="10" fill="#e2955a"/>'
+            '<path d="M-22 30 L-16 -120 C-60 -160 -110 -180 -140 -200 M-16 -120 L-10 -200 M16 -130 C60 -170 110 -190 140 -210 M22 30 L16 -130" fill="none" stroke="#8a5a3a" stroke-width="30" stroke-linecap="round"/>'
+            '<ellipse cx="0" cy="-250" rx="230" ry="150" fill="#4cb85a"/></g>' + leaves)
