@@ -68,4 +68,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m06 — 2026-12-18 — What if you saved $1 more every day? 💀💵 #finance #money #success (posted https://youtube.com/shorts/JkiLmxokgvs; extra Short asked for by the user)
 - m07 — 2026-12-19 — If you got paid $1 for every step 💀💵 #finance #money #success (posted https://youtube.com/shorts/XLhoidLb5q8)
 - m08 — 2026-12-19 — How far do $1 bills reach end to end? 💀💵 #finance #money #success (posted https://youtube.com/shorts/gAmsNgyE6O4; extra Short asked for by the user)
-- m09 — 2026-12-20 — Counting $1 every second 💀💵 #finance #money #success (READY, not yet posted)
+- m09 — 2026-12-20 — How long to count to $1 trillion? 💀💵 #finance #money #success (posted https://youtube.com/shorts/sVZ-dtk5mso)
