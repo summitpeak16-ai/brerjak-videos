@@ -59,6 +59,10 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m30 How much a vending machine full of $1 bills holds vs a backpack, a car trunk, a semi truck (volume math).
 - m31 Earn 1 cent, then 2x every hour instead of every day: hour 10 $5.12, hour 24 $83,886, hour 30 $5.4M, hour 40 $5.5B.
 
+- m32 Win $1 million but pay it in minimum-wage hours (look up federal minimum wage, $7.25): $100 13.8 h, $10K 1,379 h, $1M 137,931 h = 66 years full time.
+- m33 A $1 chain: you give 2 people $1, each gives 2 more $1, every hour: hour 10 $2,046 handed out, hour 20 $2.1M, hour 32 more people than live on Earth.
+- m34 $1 million in 1-second slices: spend it all in 1 year = $2,740 a day = $114 an hour = $1.90 a minute (then $1B: $31.71 every second).
+
 ## Log
 - m01 — 2026-12-14 — If you earned $1 every second 💀💵 #finance #money #success (posted https://youtube.com/shorts/6nXuwPDXKr8)
 - m02 — 2026-12-15 — How tall is $1 trillion in $100 bills? 💀💵 #finance #money #success (posted https://youtube.com/shorts/388ok_ABgVs)
@@ -70,3 +74,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m08 — 2026-12-19 — How far do $1 bills reach end to end? 💀💵 #finance #money #success (posted https://youtube.com/shorts/gAmsNgyE6O4; extra Short asked for by the user)
 - m09 — 2026-12-20 — How long to count to $1 trillion? 💀💵 #finance #money #success (posted https://youtube.com/shorts/sVZ-dtk5mso)
 - m10 — 2026-12-20 — $100 a month: start at 20 or 30? 💀💵 #finance #money #success (posted https://youtube.com/shorts/NnvDo7yFAKc; extra Short asked for by the user)
+- m11 — 2026-12-21 — What does $1 million look like in cash? 💀💵 #finance #money #success (READY, not yet posted)

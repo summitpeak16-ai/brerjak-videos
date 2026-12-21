@@ -101,7 +101,7 @@ def moon_stack():
 def penny():
     return ('<g stroke="#111" stroke-width="8"><circle r="130" fill="#c9733a"/><circle r="102" fill="#e2955a" stroke-width="5"/>'
             '<path d="M-72 -62 A95 95 0 0 1 -10 -92" fill="none" stroke="#ffd9b8" stroke-width="12" stroke-linecap="round"/></g>'
-            '<text x="0" y="42" text-anchor="middle" font-family="Arial Black" font-size="118" fill="#7a3d18">1¢</text>')
+            '<text x="0" y="42" text-anchor="middle" font-family="Arial Black" font-size="118" fill="#7a3d18" stroke="none">1¢</text>')
 def gumball():
     balls = [(-60, -40, "#ff5fa0"), (-20, -50, "#4fc3ff"), (24, -44, "#ffcf3a"), (62, -36, "#5fd35a"), (-42, -80, "#ffcf3a"), (2, -90, "#e8463a"), (44, -82, "#b06be0"), (-20, -124, "#5fd35a"), (24, -126, "#ff5fa0")]
     return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><circle cx="0" cy="-90" r="112" fill="#e4f5ff"/>'
@@ -229,6 +229,9 @@ def frame(sc, i, k, q, title):
         s += f'<g transform="translate({x},{y}) scale({pop:.3f})">{s_["item"]()}</g>'
     if s_.get("label"):
         s += coin_clock(s_["label"], s_.get("icon", "⏱"))
+    if s_.get("unit"):  # counts things (bills, coins) instead of dollars
+        s += txt(f"{cnt:,.0f} {s_['unit']}", 540, 1260, min(130, int(1500 / len(f"{s_['amount']:,.0f} {s_['unit']}"))), "#4cd83a", 12)
+        s_ = dict(s_, show=" ")
     shown = s_.get("show") or ("${:,.2f}".format(cnt) if s_.get("cents") else money(cnt))
     s += txt(shown, 540, 1260, min(130, int(1500 / max(4, len(shown)))), "#4cd83a", 12)
     if i == 0 and q < 2.6:
@@ -366,3 +369,76 @@ def moneytree():
     return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><path d="M-130 60 L130 60 L100 170 L-100 170 Z" fill="#c9733a"/><rect x="-150" y="30" width="300" height="40" rx="10" fill="#e2955a"/>'
             '<path d="M-22 30 L-16 -120 C-60 -160 -110 -180 -140 -200 M-16 -120 L-10 -200 M16 -130 C60 -170 110 -190 140 -210 M22 30 L16 -130" fill="none" stroke="#8a5a3a" stroke-width="30" stroke-linecap="round"/>'
             '<ellipse cx="0" cy="-250" rx="230" ry="150" fill="#4cb85a"/></g>' + leaves)
+# ---- m11: what $1 million looks like in every bill ----
+def _wad(x, y, r=0, sc=1.0):
+    """one banded bundle of bills"""
+    return (f'<g transform="translate({x},{y}) rotate({r}) scale({sc})" stroke="#111" stroke-width="5" stroke-linejoin="round"><rect x="-46" y="-22" width="92" height="44" rx="5" fill="#8fd08a"/>'
+            '<path d="M-42 -8 L42 -8 M-42 7 L42 7" stroke="#4f9a55" stroke-width="3"/><rect x="-14" y="-22" width="28" height="44" fill="#f2d98a" stroke-width="4"/></g>')
+def _wads(x0, x1, y_bot, rows, cols, sc):
+    """neat rows of bundles filling x0..x1 upward from y_bot"""
+    w = (x1 - x0) / cols
+    return "".join(_wad(x0 + w * (c + .5), y_bot - 44 * sc * (r + .5), 0, sc) for r in range(rows) for c in range(cols))
+def _heap(x0, x1, y, h, n=9, sc=1.0):
+    """a messy mound of bundles sticking out of a container"""
+    s = ""
+    for row in range(3):
+        m = n - row * 2
+        for k in range(m):
+            t = (k + .5) / m * 2 - 1
+            s += _wad(round((x0 + x1) / 2 + t * (x1 - x0) / 2 * (1 - row * .2)), round(y - h * row / 2.4 - h * .25 * (1 - t * t)), (k * 37 + row * 53) % 50 - 25, sc)
+    return s
+def _backpack(rows):
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M-60 -230 C-60 -300 60 -300 60 -230" fill="none" stroke-width="26"/><path d="M-60 -230 C-60 -300 60 -300 60 -230" fill="none" stroke="#2456c8" stroke-width="10"/>'
+            '<rect x="-215" y="-20" width="60" height="190" rx="24" fill="#2456c8"/><rect x="155" y="-20" width="60" height="190" rx="24" fill="#2456c8"/>'
+            '<path d="M-180 220 L-180 -100 C-180 -270 180 -270 180 -100 L180 220 Q180 240 160 240 L-160 240 Q-180 240 -180 220 Z" fill="#3f7cf0"/>'
+            '<path d="M-150 -96 C-150 -232 150 -232 150 -96 L150 210 L-150 210 Z" fill="#1d2c55"/></g>'
+            + _wads(-146, 146, 208, rows, 3, 1.0)
+            + '<path d="M-150 -96 C-150 -232 150 -232 150 -96 L150 210 L-150 210 Z" fill="none" stroke="#111" stroke-width="9"/><path d="M-165 -96 C-165 -248 165 -248 165 -96" fill="none" stroke="#ffcf3a" stroke-width="7" stroke-dasharray="10 6"/>')
+def backpack_half(): return _backpack(4)
+def backpack_full(): return _backpack(8)
+def cash_suitcase():
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M-230 0 L-200 -250 Q-196 -270 -176 -270 L176 -270 Q196 -270 200 -250 L230 0 Z" fill="#e8463a"/><path d="M-196 -20 L-172 -240 L172 -240 L196 -20 Z" fill="#8a2a22"/>'
+            '<path d="M-100 -240 L100 -20 M100 -240 L-100 -20" stroke="#d9a860" stroke-width="12"/></g>' + _wads(-222, 222, 20, 2, 5, .95)
+            + '<g stroke="#111" stroke-width="9" stroke-linejoin="round"><rect x="-240" y="0" width="480" height="150" rx="24" fill="#e8463a"/><path d="M-240 44 L240 44" stroke-width="6"/><path d="M-50 70 L-50 104 Q-50 116 -38 116 L38 116 Q50 116 50 104 L50 70" fill="none" stroke-width="18"/>'
+            '<rect x="-170" y="28" width="50" height="34" rx="6" fill="#f2c230" stroke-width="6"/><rect x="120" y="28" width="50" height="34" rx="6" fill="#f2c230" stroke-width="6"/></g>')
+def cash_trashcan():
+    rib = "".join(f'<path d="M{x} -100 L{x*.8:.0f} 210" stroke="#5f6b7a" stroke-width="12"/>' for x in (-110, -55, 0, 55, 110))
+    return (_heap(-150, 150, -130, 110, 7) + '<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M-172 -110 L172 -110 L136 230 L-136 230 Z" fill="#8995a6"/>' + rib
+            + '<rect x="-190" y="-140" width="380" height="44" rx="16" fill="#a9b4c4"/><path d="M-176 -40 C-226 -40 -226 30 -168 30 M176 -40 C226 -40 226 30 168 30" fill="none" stroke-width="16"/></g>')
+def cash_bathtub():
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M196 -60 L196 -230 Q196 -270 156 -270 Q120 -270 120 -230" fill="none" stroke-width="34"/><path d="M196 -60 L196 -230 Q196 -270 156 -270 Q120 -270 120 -230" fill="none" stroke="#cfd6de" stroke-width="18"/></g>'
+            + _heap(-220, 170, -70, 90, 8)
+            + '<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M-190 130 L-216 190 L-150 190 L-130 140 M190 130 L216 190 L150 190 L130 140" fill="#f2c230"/>'
+            '<path d="M-250 -50 L250 -50 C250 90 200 150 130 150 L-130 150 C-200 150 -250 90 -250 -50 Z" fill="#fff"/><rect x="-276" y="-80" width="552" height="42" rx="21" fill="#f4f4f4"/><path d="M-210 10 C-200 70 -170 104 -130 112" fill="none" stroke="#c9dbe6" stroke-width="14" stroke-linecap="round"/></g>')
+def cash_fridge():
+    sh = "".join(f'<path d="M-130 {y} L130 {y}" stroke="#111" stroke-width="8"/>' for y in (-30, 100))
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round"><rect x="-155" y="-310" width="310" height="570" rx="22" fill="#e6ebf0"/><rect x="-130" y="-286" width="260" height="104" fill="#bfe3ff"/><rect x="-130" y="-160" width="260" height="396" fill="#bfe3ff"/></g>'
+            + _wads(-126, 126, -184, 2, 3, .88) + _wads(-126, 126, -34, 3, 3, .88) + _wads(-126, 126, 96, 3, 3, .88) + _wads(-126, 126, 234, 3, 3, .88) + sh
+            + '<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M155 -310 L250 -350 L250 -200 L155 -176 Z" fill="#cfd6de"/><path d="M155 -160 L250 -184 L250 300 L155 260 Z" fill="#cfd6de"/><path d="M234 -290 L234 -230 M234 -130 L234 -10" stroke-width="12"/><rect x="-140" y="260" width="50" height="22" fill="#2b2b35"/><rect x="90" y="260" width="50" height="22" fill="#2b2b35"/></g>')
+def cash_hottub():
+    pl = "".join(f'<path d="M{x} {-14+56*(1-(x/270)**2)**.5:.0f} L{x} {126+34*(1-(x/270)**2)**.5:.0f}" stroke-width="6"/>' for x in range(-225, 270, 50))
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round"><ellipse cx="0" cy="-50" rx="280" ry="76" fill="#cfe9ff"/></g>' + _heap(-215, 215, -50, 110, 10)
+            + '<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M-270 -40 C-250 50 250 50 270 -40 L270 126 C250 184 -250 184 -270 126 Z" fill="#a8683c"/>' + pl
+            + '<path d="M-286 -50 C-270 50 270 50 286 -50 L286 -24 C270 78 -270 78 -286 -24 Z" fill="#f4f4f4"/></g>')
+def _semi(load="#c9733a", cab="#e8463a", mark=""):
+    w = "".join(f'<circle cx="{x}" cy="62" r="30" fill="#2b2b35"/><circle cx="{x}" cy="62" r="11" fill="#ccc"/>' for x in (-210, -142, 92, 214))
+    return (f'<g stroke="#111" stroke-width="9" stroke-linejoin="round"><rect x="-260" y="38" width="500" height="20" fill="#555"/><rect x="-270" y="-130" width="370" height="170" rx="8" fill="#f4f4f4"/>{mark}'
+            f'<path d="M116 40 L116 -100 L190 -100 L222 -30 L260 -18 L260 40 Z" fill="{cab}"/><path d="M146 -80 L180 -80 L202 -30 L146 -30 Z" fill="#bfe3ff" stroke-width="6"/>{w}</g>')
+def quarter():
+    return ('<g stroke="#111" stroke-width="8"><circle r="60" fill="#c3cad3"/><circle r="46" fill="#dfe4ea" stroke-width="4"/></g>'
+            '<text x="0" y="15" text-anchor="middle" font-family="Arial Black" font-size="38" fill="#5f6b7a" stroke="none">25¢</text>')
+def semi_quarters():
+    q = '<g transform="translate(-85,-45) scale(1.05)">' + quarter() + '</g>'
+    pile = "".join(f'<g transform="translate({x},{y}) scale(.62)">{quarter()}</g>' for x, y in ((-225, -160), (-150, -164), (-75, -158), (0, -164), (62, -158), (-190, -218), (-112, -222), (-36, -218), (28, -214), (-150, -276), (-74, -280), (-8, -272), (-112, -334), (-40, -332)))
+    crack = '<path d="M-300 96 L-240 96 L-222 116 L-190 98 L-150 118 L-120 96 L70 96 L92 118 L124 98 L300 96" fill="none" stroke="#111" stroke-width="9" stroke-linejoin="round"/>'
+    return pile + _semi(mark=q) + crack
+def convoy13():
+    """13 trucks: rows of 3, 3, 3, 3 and the 13th in front"""
+    pn = '<g transform="translate(-85,-45) scale(.5)">' + penny() + '</g>'
+    cs = ("#e8463a", "#2f6bff", "#f2c230", "#4cb85a", "#b06be0")
+    s = ""
+    for k in range(13):
+        r, c = divmod(k, 3)
+        x = (c - 1) * 200 + (0 if k < 12 else 200)
+        s += f'<g transform="translate({x},{-440 + r * 112}) scale(.335)">{_semi(cab=cs[k % 5], mark=pn)}</g>'
+    return s
