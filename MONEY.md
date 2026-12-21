@@ -74,4 +74,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m08 — 2026-12-19 — How far do $1 bills reach end to end? 💀💵 #finance #money #success (posted https://youtube.com/shorts/gAmsNgyE6O4; extra Short asked for by the user)
 - m09 — 2026-12-20 — How long to count to $1 trillion? 💀💵 #finance #money #success (posted https://youtube.com/shorts/sVZ-dtk5mso)
 - m10 — 2026-12-20 — $100 a month: start at 20 or 30? 💀💵 #finance #money #success (posted https://youtube.com/shorts/NnvDo7yFAKc; extra Short asked for by the user)
-- m11 — 2026-12-21 — What does $1 million look like in cash? 💀💵 #finance #money #success (READY, not yet posted)
+- m11 — 2026-12-21 — What does $1 million look like in cash? 💀💵 #finance #money #success (posted https://youtube.com/shorts/8vbjaaUV33Y)
