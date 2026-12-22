@@ -442,3 +442,12 @@ def convoy13():
         x = (c - 1) * 200 + (0 if k < 12 else 200)
         s += f'<g transform="translate({x},{-440 + r * 112}) scale(.335)">{_semi(cab=cs[k % 5], mark=pn)}</g>'
     return s
+# ---- m12: half your money disappears every night ----
+def empty_wallet():
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round"><rect x="-170" y="-110" width="340" height="230" rx="26" fill="#8a5a34"/>'
+            '<path d="M-170 -60 L170 -60" stroke-width="6"/><rect x="-150" y="-150" width="300" height="80" rx="14" fill="#a8703f"/>'
+            '<rect x="60" y="-10" width="130" height="70" rx="20" fill="#6e4426"/><circle cx="150" cy="25" r="12" fill="#e2c24a"/>'
+            '<path d="M-150 90 L150 90" stroke="#6e4426" stroke-width="6" stroke-dasharray="14 10"/></g>'
+            '<g stroke="#111" stroke-width="6" stroke-linejoin="round" transform="translate(-40,-230)"><ellipse rx="16" ry="30" fill="#b9b2a4"/>'
+            '<path d="M-10 -10 C-70 -60 -90 10 -12 12 Z M10 -10 C70 -60 90 10 12 12 Z" fill="#d8d1c2"/></g>'
+            '<g fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"><path d="M-120 -200 q12 -14 24 0 q12 14 24 0"/><path d="M40 -250 q12 -14 24 0 q12 14 24 0"/></g>')

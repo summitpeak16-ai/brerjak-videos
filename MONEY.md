@@ -63,6 +63,10 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m33 A $1 chain: you give 2 people $1, each gives 2 more $1, every hour: hour 10 $2,046 handed out, hour 20 $2.1M, hour 32 more people than live on Earth.
 - m34 $1 million in 1-second slices: spend it all in 1 year = $2,740 a day = $114 an hour = $1.90 a minute (then $1B: $31.71 every second).
 
+- m35 Earn $1 more every hour than the hour before (hour 1 $1, hour 2 $2…): 1 day $300, 1 week $14,196, 1 month (720 h) $259,560, 1 year (8,760 h) $38.4M.
+- m36 How many years a $1 million lottery-style lump sum lasts at different lifestyles ($30K, $60K, $120K, $1M a year).
+- m37 Pay rent with pennies: how many coins and how heavy is a year of rent (look up median US rent).
+
 ## Log
 - m01 — 2026-12-14 — If you earned $1 every second 💀💵 #finance #money #success (posted https://youtube.com/shorts/6nXuwPDXKr8)
 - m02 — 2026-12-15 — How tall is $1 trillion in $100 bills? 💀💵 #finance #money #success (posted https://youtube.com/shorts/388ok_ABgVs)
@@ -75,3 +79,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m09 — 2026-12-20 — How long to count to $1 trillion? 💀💵 #finance #money #success (posted https://youtube.com/shorts/sVZ-dtk5mso)
 - m10 — 2026-12-20 — $100 a month: start at 20 or 30? 💀💵 #finance #money #success (posted https://youtube.com/shorts/NnvDo7yFAKc; extra Short asked for by the user)
 - m11 — 2026-12-21 — What does $1 million look like in cash? 💀💵 #finance #money #success (posted https://youtube.com/shorts/8vbjaaUV33Y)
+- m12 — 2026-12-22 — Half your money vanishes every night 💀💵 #finance #money #success (READY, not yet posted)
