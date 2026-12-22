@@ -79,4 +79,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m09 — 2026-12-20 — How long to count to $1 trillion? 💀💵 #finance #money #success (posted https://youtube.com/shorts/sVZ-dtk5mso)
 - m10 — 2026-12-20 — $100 a month: start at 20 or 30? 💀💵 #finance #money #success (posted https://youtube.com/shorts/NnvDo7yFAKc; extra Short asked for by the user)
 - m11 — 2026-12-21 — What does $1 million look like in cash? 💀💵 #finance #money #success (posted https://youtube.com/shorts/8vbjaaUV33Y)
-- m12 — 2026-12-22 — Half your money vanishes every night 💀💵 #finance #money #success (READY, not yet posted)
+- m12 — 2026-12-22 — Half your money vanishes every night 💀💵 #finance #money #success (posted https://youtube.com/shorts/dusKbvb9ct8)
