@@ -66,6 +66,9 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m35 Earn $1 more every hour than the hour before (hour 1 $1, hour 2 $2…): 1 day $300, 1 week $14,196, 1 month (720 h) $259,560, 1 year (8,760 h) $38.4M.
 - m36 How many years a $1 million lottery-style lump sum lasts at different lifestyles ($30K, $60K, $120K, $1M a year).
 - m37 Pay rent with pennies: how many coins and how heavy is a year of rent (look up median US rent).
+- m38 Paid $1 for every blink (look up average blinks per minute, ~15-20): 1 hour, 1 day, 1 year, a lifetime.
+- m39 How long a stack of $1 bills takes to reach famous heights if you add one bill per second (0.11 mm each): a door, a house, a skyscraper, the clouds.
+- m40 What $100 bought in different decades vs today (look up CPI inflation; generic items only).
 
 ## Log
 - m01 — 2026-12-14 — If you earned $1 every second 💀💵 #finance #money #success (posted https://youtube.com/shorts/6nXuwPDXKr8)
@@ -80,3 +83,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m10 — 2026-12-20 — $100 a month: start at 20 or 30? 💀💵 #finance #money #success (posted https://youtube.com/shorts/NnvDo7yFAKc; extra Short asked for by the user)
 - m11 — 2026-12-21 — What does $1 million look like in cash? 💀💵 #finance #money #success (posted https://youtube.com/shorts/8vbjaaUV33Y)
 - m12 — 2026-12-22 — Half your money vanishes every night 💀💵 #finance #money #success (posted https://youtube.com/shorts/dusKbvb9ct8)
+- m13 — 2026-12-23 — How much space does $1 trillion take up? 💀💵 #finance #money #success (READY, not yet posted)

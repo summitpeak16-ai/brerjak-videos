@@ -451,3 +451,76 @@ def empty_wallet():
             '<g stroke="#111" stroke-width="6" stroke-linejoin="round" transform="translate(-40,-230)"><ellipse rx="16" ry="30" fill="#b9b2a4"/>'
             '<path d="M-10 -10 C-70 -60 -90 10 -12 12 Z M10 -10 C70 -60 90 10 12 12 Z" fill="#d8d1c2"/></g>'
             '<g fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"><path d="M-120 -200 q12 -14 24 0 q12 14 24 0"/><path d="M40 -250 q12 -14 24 0 q12 14 24 0"/></g>')
+# ---- m13: how much space your money takes up ----
+def pocket_cash():
+    """jeans pocket with a banded wad of $100s sticking out"""
+    return (_wad(-10, -150, -12, 2.0) + _wad(30, -120, 8, 2.0)
+            + '<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M-190 -120 L190 -120 L190 150 Q190 200 140 200 L-140 200 Q-190 200 -190 150 Z" fill="#3b6fc4"/>'
+            '<path d="M-150 -120 C-150 0 150 0 150 -120" fill="#2c579e"/><path d="M-160 -100 C-150 20 150 20 160 -100" fill="none" stroke="#f2b84a" stroke-width="6" stroke-dasharray="14 8"/>'
+            '<path d="M-176 170 L176 170" stroke="#f2b84a" stroke-width="6" stroke-dasharray="14 8"/><circle cx="150" cy="-80" r="14" fill="#d9a52a"/></g>')
+def cash_lunchbox():
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M-70 -150 L-70 -200 Q-70 -230 -40 -230 L40 -230 Q70 -230 70 -200 L70 -150" fill="none" stroke-width="26"/>'
+            '<path d="M-70 -150 L-70 -200 Q-70 -230 -40 -230 L40 -230 Q70 -230 70 -200 L70 -150" fill="none" stroke="#f2c230" stroke-width="10"/>'
+            '<rect x="-200" y="-150" width="400" height="80" rx="20" fill="#e8463a"/></g>' + _wads(-180, 180, 140, 4, 3, 1.1)
+            + '<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M-200 -70 L200 -70 L200 140 Q200 170 170 170 L-170 170 Q-200 170 -200 140 Z" fill="none"/>'
+            '<path d="M-200 -70 L-200 140 Q-200 170 -170 170 L170 170 Q200 170 200 140 L200 -70" fill="none" stroke="#e8463a" stroke-width="0"/>'
+            '<rect x="-30" y="-90" width="60" height="40" rx="8" fill="#f2c230"/></g>'
+            '<path d="M-205 -70 L-205 145 Q-205 175 -170 175 L170 175 Q205 175 205 145 L205 -70" fill="none" stroke="#e8463a" stroke-width="18"/>'
+            '<path d="M-214 -70 L-214 150 Q-214 184 -170 184 L170 184 Q214 184 214 150 L214 -70" fill="none" stroke="#111" stroke-width="5"/>')
+def cash_cooler():
+    return (_heap(-190, 190, -110, 100, 8)
+            + '<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M-240 -120 L240 -120 L220 200 Q218 220 198 220 L-198 220 Q-218 220 -220 200 Z" fill="#2f9be0"/>'
+            '<rect x="-260" y="-150" width="520" height="50" rx="14" fill="#f4f4f4"/><path d="M-200 -20 L200 -20" stroke="#1d6fa8" stroke-width="10"/>'
+            '<rect x="-120" y="40" width="240" height="90" rx="16" fill="#f4f4f4"/><path d="M-250 -60 C-300 -60 -300 20 -232 20 M250 -60 C300 -60 300 20 232 20" fill="none" stroke-width="16"/></g>'
+            '<text x="0" y="104" text-anchor="middle" font-family="Arial Black" font-size="56" fill="#2f9be0">$$$</text>')
+def cash_minifridge():
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round"><rect x="-190" y="-260" width="380" height="460" rx="24" fill="#e6ebf0"/>'
+            '<rect x="-160" y="-230" width="320" height="400" fill="#bfe3ff"/></g>'
+            + _wads(-156, 156, -100, 3, 3, 1.05) + _wads(-156, 156, 166, 3, 3, 1.05)
+            + '<path d="M-160 -100 L160 -100" stroke="#111" stroke-width="9"/>'
+            '<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M190 -260 L290 -300 L290 230 L190 200 Z" fill="#cfd6de"/><path d="M270 -200 L270 -60" stroke-width="12"/>'
+            '<rect x="-170" y="200" width="50" height="26" fill="#2b2b35"/><rect x="120" y="200" width="50" height="26" fill="#2b2b35"/></g>')
+def cash_pallet():
+    """one wooden pallet stacked waist-high with bundles (front + top + side faces)"""
+    rows = "".join(f'<path d="M-250 {y} L170 {y}" stroke="#4f9a55" stroke-width="4"/>' for y in range(-300, 0, 30))
+    cols = "".join(f'<path d="M{x} -330 L{x} 0" stroke="#4f9a55" stroke-width="4"/>' for x in range(-180, 170, 70))
+    return ('<g stroke="#111" stroke-width="8" stroke-linejoin="round">'
+            '<path d="M-270 0 L190 0 L190 60 L-270 60 Z" fill="#c9924f"/><path d="M190 0 L280 -70 L280 -10 L190 60 Z" fill="#a8743a"/>'
+            '<rect x="-250" y="20" width="60" height="40" fill="#7a5226" stroke-width="5"/><rect x="-60" y="20" width="60" height="40" fill="#7a5226" stroke-width="5"/><rect x="120" y="20" width="60" height="40" fill="#7a5226" stroke-width="5"/>'
+            '<path d="M-250 -330 L-160 -400 L260 -400 L170 -330 Z" fill="#b6e6ad"/><path d="M170 -330 L260 -400 L260 -70 L170 0 Z" fill="#5faa62"/>'
+            '<rect x="-250" y="-330" width="420" height="330" fill="#8fd08a"/></g>' + rows + cols
+            + '<rect x="-250" y="-330" width="420" height="330" fill="none" stroke="#111" stroke-width="8"/>'
+            '<rect x="-60" y="-330" width="40" height="330" fill="#f2d98a" stroke="#111" stroke-width="5"/>')
+def cash_truck():
+    """small box moving truck, back open, packed with cash"""
+    w = "".join(f'<circle cx="{x}" cy="150" r="46" fill="#2b2b35" stroke="#111" stroke-width="9"/><circle cx="{x}" cy="150" r="17" fill="#ccc" stroke="#111" stroke-width="5"/>' for x in (-200, 180))
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round"><rect x="-300" y="110" width="580" height="24" fill="#555"/>'
+            '<path d="M150 120 L150 -60 L240 -60 L290 30 L300 120 Z" fill="#f2c230"/><path d="M172 -40 L230 -40 L266 30 L172 30 Z" fill="#bfe3ff" stroke-width="6"/>'
+            '<rect x="-310" y="-250" width="460" height="370" rx="10" fill="#f4f4f4"/><rect x="-286" y="-226" width="412" height="322" fill="#3a3f4b"/></g>'
+            + _wads(-282, 122, 94, 7, 4, 1.0) + w
+            + '<rect x="-286" y="-226" width="412" height="322" fill="none" stroke="#111" stroke-width="8"/>')
+def cash_studio():
+    """cutaway of a small apartment room crammed floor to ceiling with cash"""
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M-300 -230 L0 -400 L300 -230 Z" fill="#e8463a"/>'
+            '<rect x="-270" y="-230" width="540" height="430" fill="#f2e2c4"/><rect x="-240" y="-200" width="480" height="380" fill="#3a3f4b"/></g>'
+            + _wads(-236, 236, 176, 8, 5, 1.0)
+            + '<g stroke="#111" stroke-width="9" stroke-linejoin="round"><rect x="-240" y="-200" width="480" height="380" fill="none"/>'
+            '<rect x="150" y="-170" width="70" height="80" fill="#bfe3ff" stroke-width="6"/><rect x="-300" y="190" width="600" height="26" fill="#8a5a34"/></g>')
+def cash_pool():
+    """swimming pool (lane ropes) heaped with cash instead of water"""
+    lanes = "".join(f'<path d="M{-300+k*24} {-40+k*0} L{-300+k*24} -40" />' for k in range(0))
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M-330 -60 L330 -60 L380 150 L-380 150 Z" fill="#7fd0f0"/>'
+            '<path d="M-310 -40 L310 -40 L352 130 L-352 130 Z" fill="#3a8fd0"/></g>'
+            + _heap(-330, 330, 110, 150, 11, 1.1)
+            + "".join(f'<path d="M{-352+70*k} 132 L{-310+62*k} -40" stroke="#f2c230" stroke-width="7" stroke-dasharray="16 10" opacity="0.9"/>' for k in range(1, 10, 2))
+            + '<g stroke="#111" stroke-width="8"><path d="M300 -60 L300 -210 Q300 -240 270 -240 M360 -60 L360 -210 Q360 -240 330 -240" fill="none" stroke-width="14"/>'
+            '<path d="M300 -170 L360 -170 M300 -120 L360 -120" stroke-width="10"/></g>' + lanes)
+def cash_field():
+    """a football field buried in a cash pile taller than the little person standing next to it"""
+    yard = "".join(f'<path d="M{-380+76*k} 150 L{-300+60*k} 20" stroke="#fff" stroke-width="6"/>' for k in range(11))
+    person = ('<g transform="translate(330,40) scale(0.42)" fill="none" stroke-linecap="round"><path d="M0 -330 L0 -150 M0 -300 L-70 -200 M0 -300 L70 -200 M0 -150 L-40 0 M0 -150 L40 0" stroke="#111" stroke-width="40"/>'
+              '<path d="M0 -330 L0 -150 M0 -300 L-70 -200 M0 -300 L70 -200 M0 -150 L-40 0 M0 -150 L40 0" stroke="#efefef" stroke-width="24"/><circle cx="0" cy="-390" r="62" fill="#efefef" stroke="#111" stroke-width="10"/></g>')
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M-300 20 L300 20 L400 150 L-400 150 Z" fill="#4cb85a"/></g>' + yard
+            + _heap(-330, 280, 60, 190, 12, 1.05) + _heap(-260, 200, -40, 160, 9, 1.0)
+            + '<path d="M370 -150 L370 -20 M390 -150 L390 -20" stroke="#f2c230" stroke-width="12"/><path d="M370 -150 L370 -20 M390 -150 L390 -20" stroke="#111" stroke-width="3" fill="none"/>'
+            + person + '<path d="M300 -150 L300 40" stroke="#e8463a" stroke-width="8" stroke-dasharray="14 8"/>')
