@@ -88,4 +88,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m11 — 2026-12-21 — What does $1 million look like in cash? 💀💵 #finance #money #success (posted https://youtube.com/shorts/8vbjaaUV33Y)
 - m12 — 2026-12-22 — Half your money vanishes every night 💀💵 #finance #money #success (posted https://youtube.com/shorts/dusKbvb9ct8)
 - m13 — 2026-12-23 — How much space does $1 trillion take up? 💀💵 #finance #money #success (posted https://youtube.com/shorts/kQm9WyPGeJs)
-- m14 — 2026-12-24 — $100 that grows 1% every day 💀💵 #finance #money #success (READY, not yet posted)
+- m14 — 2026-12-24 — $100 that grows 1% every day 💀💵 #finance #money #success (posted https://youtube.com/shorts/A2Wq1xaOJeM)
