@@ -70,6 +70,10 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m39 How long a stack of $1 bills takes to reach famous heights if you add one bill per second (0.11 mm each): a door, a house, a skyscraper, the clouds.
 - m40 What $100 bought in different decades vs today (look up CPI inflation; generic items only).
 
+- m41 Paid $1 for every second you sleep (look up average sleep ~7-8 h): 1 night $25,200 at 7 h, 1 year $9.2M, a lifetime of sleep.
+- m42 How many $1 bills fit in a bedroom, a house, a skyscraper floor (volume math, bill = 15.6 x 6.63 x 0.011 cm).
+- m43 Add a zero every day: $1, $10, $100… day 7 $1M, day 10 $1B, day 13 $1T (what each buys; exact powers of ten).
+
 ## Log
 - m01 — 2026-12-14 — If you earned $1 every second 💀💵 #finance #money #success (posted https://youtube.com/shorts/6nXuwPDXKr8)
 - m02 — 2026-12-15 — How tall is $1 trillion in $100 bills? 💀💵 #finance #money #success (posted https://youtube.com/shorts/388ok_ABgVs)
@@ -84,3 +88,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m11 — 2026-12-21 — What does $1 million look like in cash? 💀💵 #finance #money #success (posted https://youtube.com/shorts/8vbjaaUV33Y)
 - m12 — 2026-12-22 — Half your money vanishes every night 💀💵 #finance #money #success (posted https://youtube.com/shorts/dusKbvb9ct8)
 - m13 — 2026-12-23 — How much space does $1 trillion take up? 💀💵 #finance #money #success (posted https://youtube.com/shorts/kQm9WyPGeJs)
+- m14 — 2026-12-24 — $100 that grows 1% every day 💀💵 #finance #money #success (READY, not yet posted)
