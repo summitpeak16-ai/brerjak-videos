@@ -92,4 +92,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m12 — 2026-12-22 — Half your money vanishes every night 💀💵 #finance #money #success (posted https://youtube.com/shorts/dusKbvb9ct8)
 - m13 — 2026-12-23 — How much space does $1 trillion take up? 💀💵 #finance #money #success (posted https://youtube.com/shorts/kQm9WyPGeJs)
 - m14 — 2026-12-24 — $100 that grows 1% every day 💀💵 #finance #money #success (posted https://youtube.com/shorts/A2Wq1xaOJeM)
-- m15 — 2026-12-25 — If you got paid $1 for every heartbeat 💀💵 #finance #money #success (READY, not yet posted)
+- m15 — 2026-12-25 — If you got paid $1 for every heartbeat 💀💵 #finance #money #success (posted https://youtube.com/shorts/zx5UnVb9NiY)
