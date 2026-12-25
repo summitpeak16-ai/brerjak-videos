@@ -524,3 +524,11 @@ def cash_field():
             + _heap(-330, 280, 60, 190, 12, 1.05) + _heap(-260, 200, -40, 160, 9, 1.0)
             + '<path d="M370 -150 L370 -20 M390 -150 L390 -20" stroke="#f2c230" stroke-width="12"/><path d="M370 -150 L370 -20 M390 -150 L390 -20" stroke="#111" stroke-width="3" fill="none"/>'
             + person + '<path d="M300 -150 L300 40" stroke="#e8463a" stroke-width="8" stroke-dasharray="14 8"/>')
+# ---- m15: $1 for every heartbeat ----
+def heart():
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round">'
+            '<path d="M0 150 C-60 100 -190 20 -190 -70 C-190 -140 -130 -180 -80 -180 C-40 -180 -10 -155 0 -120 '
+            'C10 -155 40 -180 80 -180 C130 -180 190 -140 190 -70 C190 20 60 100 0 150 Z" fill="#ff3b5c"/>'
+            '<path d="M-130 -90 C-130 -125 -105 -145 -80 -145" fill="none" stroke="#ffb3c1" stroke-width="18" stroke-linecap="round"/>'
+            '<path d="M-230 -20 L-110 -20 L-80 -80 L-40 60 L0 -60 L30 10 L230 10" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>'
+            '</g>')

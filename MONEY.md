@@ -73,6 +73,9 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m41 Paid $1 for every second you sleep (look up average sleep ~7-8 h): 1 night $25,200 at 7 h, 1 year $9.2M, a lifetime of sleep.
 - m42 How many $1 bills fit in a bedroom, a house, a skyscraper floor (volume math, bill = 15.6 x 6.63 x 0.011 cm).
 - m43 Add a zero every day: $1, $10, $100… day 7 $1M, day 10 $1B, day 13 $1T (what each buys; exact powers of ten).
+- m44 Paid $1 for every second you scroll your phone (look up average daily screen time): 1 day, 1 month, 1 year, 10 years.
+- m45 How many years to spend $1 trillion at $1 million a day (2,740 years) vs $1 billion a day (2.7 years) — spending-speed ladder.
+- m46 A $1 bill folded in half every day: how thick after 10, 20, 30, 42 folds (0.11 mm doubling; 42 folds passes the moon).
 
 ## Log
 - m01 — 2026-12-14 — If you earned $1 every second 💀💵 #finance #money #success (posted https://youtube.com/shorts/6nXuwPDXKr8)
@@ -89,3 +92,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m12 — 2026-12-22 — Half your money vanishes every night 💀💵 #finance #money #success (posted https://youtube.com/shorts/dusKbvb9ct8)
 - m13 — 2026-12-23 — How much space does $1 trillion take up? 💀💵 #finance #money #success (posted https://youtube.com/shorts/kQm9WyPGeJs)
 - m14 — 2026-12-24 — $100 that grows 1% every day 💀💵 #finance #money #success (posted https://youtube.com/shorts/A2Wq1xaOJeM)
+- m15 — 2026-12-25 — If you got paid $1 for every heartbeat 💀💵 #finance #money #success (READY, not yet posted)
