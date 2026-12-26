@@ -76,6 +76,9 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m44 Paid $1 for every second you scroll your phone (look up average daily screen time): 1 day, 1 month, 1 year, 10 years.
 - m45 How many years to spend $1 trillion at $1 million a day (2,740 years) vs $1 billion a day (2.7 years) — spending-speed ladder.
 - m46 A $1 bill folded in half every day: how thick after 10, 20, 30, 42 folds (0.11 mm doubling; 42 folds passes the moon).
+- m47 $1 million in quarters vs nickels vs dimes: which pile is heaviest (look up US Mint coin weights; weight-per-dollar ladder).
+- m48 Paid $1 for every hair on your head (look up average ~100,000 hairs): then $1 per hair you lose a day (~50-100).
+- m49 How many years a $1 million salary vs the median salary takes to earn $1 billion (look up median US salary).
 
 ## Log
 - m01 — 2026-12-14 — If you earned $1 every second 💀💵 #finance #money #success (posted https://youtube.com/shorts/6nXuwPDXKr8)
@@ -93,3 +96,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m13 — 2026-12-23 — How much space does $1 trillion take up? 💀💵 #finance #money #success (posted https://youtube.com/shorts/kQm9WyPGeJs)
 - m14 — 2026-12-24 — $100 that grows 1% every day 💀💵 #finance #money #success (posted https://youtube.com/shorts/A2Wq1xaOJeM)
 - m15 — 2026-12-25 — If you got paid $1 for every heartbeat 💀💵 #finance #money #success (posted https://youtube.com/shorts/zx5UnVb9NiY)
+- m16 — 2026-12-26 — How heavy is $1 million in pennies? 💀💵 #finance #money #success (READY, not yet posted)

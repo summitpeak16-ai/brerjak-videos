@@ -532,3 +532,30 @@ def heart():
             '<path d="M-130 -90 C-130 -125 -105 -145 -80 -145" fill="none" stroke="#ffb3c1" stroke-width="18" stroke-linecap="round"/>'
             '<path d="M-230 -20 L-110 -20 L-80 -80 L-40 60 L0 -60 L30 10 L230 10" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>'
             '</g>')
+# ---- m16: $1 million in pennies ----
+def _pc(x, y, s=0.32):
+    return f'<g transform="translate({x},{y}) scale({s})">{penny()}</g>'
+def penny_pile():
+    """a little heap of pennies (100 of them = $1)"""
+    pts = [(-150, 90), (-75, 96), (0, 92), (75, 96), (150, 90), (-112, 36), (-38, 40), (38, 38), (112, 36), (-75, -18), (0, -16), (75, -18), (-36, -70), (36, -68), (0, -120)]
+    return "".join(_pc(x, y, 0.34) for x, y in pts)
+def penny_jar():
+    """a big glass jar stuffed with pennies"""
+    coins = "".join(_pc(-110 + 55 * c + (27 if r % 2 else 0), 170 - 50 * r, 0.24) for r in range(7) for c in range(4 if r % 2 else 5))
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M-150 -170 L150 -170 L170 -120 L170 200 Q170 230 140 230 L-140 230 Q-170 230 -170 200 L-170 -120 Z" fill="#e4f5ff"/></g>'
+            + coins +
+            '<g stroke="#111" stroke-width="9" stroke-linejoin="round"><path d="M-150 -170 L150 -170 L170 -120 L170 200 Q170 230 140 230 L-140 230 Q-170 230 -170 200 L-170 -120 Z" fill="none"/>'
+            '<rect x="-130" y="-230" width="260" height="62" rx="12" fill="#e8463a"/><path d="M-130 -204 L130 -204" stroke-width="5"/>'
+            '<path d="M-140 -100 L-140 150" stroke="#ffffff" stroke-width="16" stroke-linecap="round" opacity="0.8"/></g>')
+def pandas2():
+    return f'<g transform="translate(-130,0) scale(.62)">{panda()}</g><g transform="translate(150,30) scale(.62)">{panda()}</g>'
+def whale():
+    """a flat cartoon blue whale with a water spout"""
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round">'
+            '<path d="M-40 -200 C-60 -250 -20 -270 -40 -310 M0 -200 C0 -250 0 -270 0 -320 M40 -200 C60 -250 20 -270 40 -310" fill="none" stroke="#7fd0f0" stroke-width="14" stroke-linecap="round"/>'
+            '<path d="M-330 -20 C-330 -140 -200 -190 -40 -190 C120 -190 220 -120 260 -40 L330 -110 C350 -70 350 -10 320 20 C350 50 350 100 330 130 L250 60 C200 120 100 150 -60 150 C-230 150 -330 100 -330 -20 Z" fill="#3a7bd5"/>'
+            '<path d="M-320 30 C-260 110 -120 130 40 110 C140 100 200 70 240 40 C200 110 100 150 -60 150 C-230 150 -320 100 -320 30 Z" fill="#bfe0ff"/>'
+            + "".join(f'<path d="M{x} {y0} L{x+30} {y0+50}" stroke-width="5"/>' for x, y0 in ((-250, 70), (-190, 84), (-130, 92), (-70, 96), (-10, 96), (50, 90)))
+            + '<path d="M-60 60 C-40 120 30 130 40 90 C0 90 -30 80 -60 60 Z" fill="#2c5fa8"/>'
+            '<circle cx="-220" cy="-40" r="18" fill="#111"/><circle cx="-226" cy="-46" r="6" fill="#fff" stroke="none"/>'
+            '<path d="M-330 20 C-300 30 -270 30 -250 20" fill="none" stroke-width="7" stroke-linecap="round"/></g>')
