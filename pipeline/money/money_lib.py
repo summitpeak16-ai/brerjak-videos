@@ -559,3 +559,84 @@ def whale():
             + '<path d="M-60 60 C-40 120 30 130 40 90 C0 90 -30 80 -60 60 Z" fill="#2c5fa8"/>'
             '<circle cx="-220" cy="-40" r="18" fill="#111"/><circle cx="-226" cy="-46" r="6" fill="#fff" stroke="none"/>'
             '<path d="M-330 20 C-300 30 -270 30 -250 20" fill="none" stroke-width="7" stroke-linecap="round"/></g>')
+# ---- m17: carpet the world in $1 bills ----
+_CLIP = [0]
+def _tiles(x, y, w, h, bw=56, bh=24, clip=None):
+    """a floor of little flat $1 bills (brick pattern) filling x,y,w,h, clipped to `clip` path (or the rect)"""
+    _CLIP[0] += 1; cid = f"tc{_CLIP[0]}"
+    cp = clip or f'<rect x="{x}" y="{y}" width="{w}" height="{h}"/>'
+    s = f'<defs><clipPath id="{cid}">{cp}</clipPath></defs><g clip-path="url(#{cid})"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#7fbf6e"/>'
+    r = 0
+    for yy in range(int(y), int(y + h) + bh, bh):
+        off = (bw // 2) if r % 2 else 0
+        for xx in range(int(x) - off, int(x + w) + bw, bw):
+            s += (f'<rect x="{xx+1.5}" y="{yy+1.5}" width="{bw-3}" height="{bh-3}" rx="2" fill="#a9db92" stroke="#4f9a55" stroke-width="2.5"/>'
+                  f'<ellipse cx="{xx+bw/2}" cy="{yy+bh/2}" rx="{bh*0.28}" ry="{bh*0.3}" fill="#d4efc6"/>')
+        r += 1
+    return s + '</g>'
+def cash_rug():
+    """a 1-square-meter mat made of $1 bills, with a little shoe on it for scale"""
+    return ('<rect x="-230" y="-230" width="460" height="460" rx="8" fill="#111"/>' + _tiles(-222, -222, 444, 444, 74, 32)
+            + '<rect x="-222" y="-222" width="444" height="444" fill="none" stroke="#111" stroke-width="9"/>'
+            '<g stroke="#111" stroke-width="8" stroke-linejoin="round" transform="translate(40,60)"><path d="M-110 40 L-110 -20 Q-110 -50 -80 -50 L-20 -50 Q10 -10 80 0 Q120 6 120 40 Z" fill="#e8463a"/>'
+            '<path d="M-118 40 L128 40 L128 60 L-118 60 Z" fill="#f4f4f4"/><path d="M-60 -30 L-40 -10 M-40 -40 L-20 -18" stroke-width="6"/></g>')
+def cash_bedroom():
+    """a small bedroom whose floor is carpeted in bills: bed + lamp"""
+    return ('<g stroke="#111" stroke-width="9" stroke-linejoin="round"><rect x="-290" y="-300" width="580" height="250" fill="#f2e2c4"/>'
+            '<rect x="130" y="-250" width="110" height="110" fill="#bfe3ff" stroke-width="7"/><path d="M185 -250 L185 -140 M130 -195 L240 -195" stroke-width="5"/></g>'
+            + _tiles(-290, -50, 580, 260, 60, 26, '<path d="M-290 -50 L290 -50 L290 210 L-290 210 Z"/>')
+            + '<g stroke="#111" stroke-width="9" stroke-linejoin="round"><rect x="-290" y="-300" width="580" height="510" fill="none"/>'
+            '<rect x="-250" y="-170" width="40" height="230" rx="8" fill="#8a5a34"/><rect x="-250" y="-40" width="330" height="90" rx="14" fill="#4a6fb0"/>'
+            '<rect x="-210" y="-80" width="90" height="50" rx="16" fill="#f4f4f4"/><rect x="-120" y="-58" width="200" height="40" rx="10" fill="#6f8ed0"/>'
+            '<rect x="-240" y="50" width="20" height="40" fill="#8a5a34"/><rect x="60" y="50" width="20" height="40" fill="#8a5a34"/>'
+            '<rect x="150" y="-20" width="80" height="70" fill="#c9924f"/><path d="M190 -20 L190 -70" stroke-width="7"/><path d="M160 -70 L220 -70 L205 -120 L175 -120 Z" fill="#f2c230"/></g>')
+def cash_apartment():
+    """top-down floor plan of an apartment, every room carpeted in bills"""
+    walls = '<path d="M-300 -260 L300 -260 L300 240 L-300 240 Z M-300 -10 L-60 -10 M60 -260 L60 70 M60 70 L300 70 M-120 -10 L-120 240" fill="none" stroke="#111" stroke-width="18" stroke-linejoin="round"/>'
+    gaps = '<path d="M-60 -10 L0 -10 M60 -40 L60 20 M-120 120 L-120 180" stroke="#a9db92" stroke-width="22"/>'
+    return (_tiles(-300, -260, 600, 500, 58, 25) + walls + gaps
+            + '<g stroke="#111" stroke-width="7" stroke-linejoin="round"><rect x="-270" y="-230" width="180" height="120" rx="14" fill="#4a6fb0"/><rect x="-262" y="-222" width="60" height="40" rx="10" fill="#f4f4f4"/>'
+            '<rect x="100" y="-220" width="170" height="70" rx="16" fill="#e8463a"/><rect x="140" y="-130" width="90" height="60" rx="8" fill="#c9924f"/>'
+            '<rect x="90" y="110" width="80" height="100" rx="10" fill="#f4f4f4"/><circle cx="240" cy="160" r="40" fill="#bfe3ff"/></g>')
+def _court(x, y, sc=1.0):
+    return (f'<g transform="translate({x},{y}) scale({sc})">' + _tiles(-250, -135, 500, 270, 50, 22)
+            + '<g fill="none" stroke="#ffffff" stroke-width="8"><rect x="-235" y="-120" width="470" height="240"/><path d="M0 -120 L0 120"/><circle r="40"/>'
+            '<rect x="-235" y="-45" width="90" height="90"/><rect x="145" y="-45" width="90" height="90"/>'
+            '<path d="M-235 -105 A110 110 0 0 1 -235 105 M235 -105 A110 110 0 0 0 235 105"/></g>'
+            '<rect x="-250" y="-135" width="500" height="270" fill="none" stroke="#111" stroke-width="9"/>'
+            '<circle cx="-222" cy="0" r="12" fill="#e8742a" stroke="#111" stroke-width="5"/><circle cx="222" cy="0" r="12" fill="#e8742a" stroke="#111" stroke-width="5"/></g>')
+def cash_courts():
+    """two basketball courts, every inch covered in bills"""
+    return _court(-20, -160, 0.95) + _court(20, 140, 0.95)
+def cash_soccer():
+    """a soccer pitch whose 'grass' is all $1 bills"""
+    return (_tiles(-330, -210, 660, 420, 52, 22)
+            + '<g fill="none" stroke="#ffffff" stroke-width="9"><rect x="-310" y="-190" width="620" height="380"/><path d="M0 -190 L0 190"/><circle r="66"/>'
+            '<rect x="-310" y="-100" width="100" height="200"/><rect x="210" y="-100" width="100" height="200"/>'
+            '<rect x="-310" y="-46" width="40" height="92"/><rect x="270" y="-46" width="40" height="92"/></g>'
+            '<rect x="-330" y="-210" width="660" height="420" fill="none" stroke="#111" stroke-width="9"/>'
+            '<g stroke="#111" stroke-width="6"><rect x="-346" y="-34" width="16" height="68" fill="#f4f4f4"/><rect x="330" y="-34" width="16" height="68" fill="#f4f4f4"/></g>'
+            '<g transform="translate(90,70)" stroke="#111" stroke-width="6"><circle r="30" fill="#f4f4f4"/><path d="M0 -12 L11 -4 L7 10 L-7 10 L-11 -4 Z" fill="#111"/></g>')
+def _tree(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})" stroke="#111" stroke-width="7"><rect x="-10" y="0" width="20" height="44" fill="#8a5a34"/>'
+            '<circle cx="0" cy="-20" r="44" fill="#2f9a4a"/><circle cx="-16" cy="-34" r="12" fill="#5cc26e" stroke="none"/></g>')
+def _park(tag):
+    blob = '<path d="M-320 -170 L300 -230 L330 150 L-300 210 Z"/>'
+    trees = "".join(_tree(x, y, 0.8) for x, y in ((-220, -110), (-60, -150), (150, -160), (240, -40), (-250, 90), (-100, 20), (60, -10), (200, 110), (-20, 150)))
+    pond = '<ellipse cx="60" cy="90" rx="90" ry="40" fill="#4fb3e8" stroke="#111" stroke-width="7"/>'
+    return (_tiles(-330, -240, 670, 460, 52, 22, blob)
+            + '<path d="M-320 -170 L300 -230 L330 150 L-300 210 Z" fill="none" stroke="#111" stroke-width="10" stroke-linejoin="round"/>'
+            + '<path d="M-300 40 C-120 -40 120 60 320 -60" fill="none" stroke="#f2d98a" stroke-width="16"/>' + pond + trees
+            + f'<g transform="translate(250,-250)"><circle r="78" fill="#e8463a" stroke="#111" stroke-width="8"/>'
+              f'<text x="0" y="22" text-anchor="middle" font-family="Arial Black" font-size="{64 if len(tag) < 3 else 52}" fill="#fff">{tag}</text></g>')
+def cash_park3(): return _park("x3")
+def cash_park30(): return _park("x30")
+def cash_state():
+    """a small, generic coastal state shape carpeted in bills, with a 'x1.6' badge"""
+    shape = '<path d="M-90 -300 L60 -300 L70 -200 L140 -120 L200 -20 L260 60 L250 160 L280 260 L-120 260 L-110 120 L-150 0 L-130 -150 Z"/>'
+    return ('<rect x="-330" y="-320" width="660" height="600" rx="30" fill="#4fb3e8" stroke="#111" stroke-width="8"/>'
+            '<path d="M-330 -320 L-60 -320 L-130 -150 L-150 0 L-110 120 L-120 280 L-330 280 Z" fill="#e9dcb8" stroke="#111" stroke-width="6"/>'
+            + _tiles(-160, -310, 450, 580, 48, 21, shape)
+            + '<path d="M-90 -300 L60 -300 L70 -200 L140 -120 L200 -20 L260 60 L250 160 L280 260 L-120 260 L-110 120 L-150 0 L-130 -150 Z" fill="none" stroke="#111" stroke-width="10" stroke-linejoin="round"/>'
+            '<g transform="translate(-210,-200)"><circle r="82" fill="#e8463a" stroke="#111" stroke-width="8"/>'
+            '<text x="0" y="20" text-anchor="middle" font-family="Arial Black" font-size="54" fill="#fff">x1.6</text></g>')

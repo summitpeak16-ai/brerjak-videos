@@ -80,6 +80,10 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m48 Paid $1 for every hair on your head (look up average ~100,000 hairs): then $1 per hair you lose a day (~50-100).
 - m49 How many years a $1 million salary vs the median salary takes to earn $1 billion (look up median US salary).
 
+- m50 Paid $1 for every drop of rain on your roof in one storm (look up roof size/rainfall; volume to drops math).
+- m51 How long a $1 million vs $1 billion stack of $1 coins would take to roll across a country if laid edge to edge (coin diameter ~26.5 mm).
+- m52 Split a $1 bill into pieces the size of a pixel: how many pieces, and what if every piece were worth $1 (area math).
+
 ## Log
 - m01 — 2026-12-14 — If you earned $1 every second 💀💵 #finance #money #success (posted https://youtube.com/shorts/6nXuwPDXKr8)
 - m02 — 2026-12-15 — How tall is $1 trillion in $100 bills? 💀💵 #finance #money #success (posted https://youtube.com/shorts/388ok_ABgVs)
@@ -97,3 +101,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m14 — 2026-12-24 — $100 that grows 1% every day 💀💵 #finance #money #success (posted https://youtube.com/shorts/A2Wq1xaOJeM)
 - m15 — 2026-12-25 — If you got paid $1 for every heartbeat 💀💵 #finance #money #success (posted https://youtube.com/shorts/zx5UnVb9NiY)
 - m16 — 2026-12-26 — How heavy is $1 million in pennies? 💀💵 #finance #money #success (posted https://youtube.com/shorts/TdsvmQjMHv4)
+- m17 — 2026-12-27 — Carpet the world in $1 bills 💀💵 #finance #money #success (READY, not yet posted)
