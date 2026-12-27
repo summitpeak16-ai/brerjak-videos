@@ -101,4 +101,4 @@ Brerjak episodes are retired (ep13 was built but never posted; do not post it).
 - m14 — 2026-12-24 — $100 that grows 1% every day 💀💵 #finance #money #success (posted https://youtube.com/shorts/A2Wq1xaOJeM)
 - m15 — 2026-12-25 — If you got paid $1 for every heartbeat 💀💵 #finance #money #success (posted https://youtube.com/shorts/zx5UnVb9NiY)
 - m16 — 2026-12-26 — How heavy is $1 million in pennies? 💀💵 #finance #money #success (posted https://youtube.com/shorts/TdsvmQjMHv4)
-- m17 — 2026-12-27 — Carpet the world in $1 bills 💀💵 #finance #money #success (READY, not yet posted)
+- m17 — 2026-12-27 — What if you carpeted the world in $1 bills? 💀💵 #finance #money #success (posted https://youtube.com/shorts/lv7Lpyf3EfU)
