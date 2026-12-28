@@ -672,3 +672,172 @@ def stills_point(page, title, outdir, n=4):
     durs = [3.0] + [6.0] * (len(page) - 1); tipf = point_path(page, durs); HANDI = Image.open(HAND_PNG[0]).convert("RGBA")
     for i, t in enumerate([5.0, 14.0, 26.0][:n - 1], 1):
         fr = PAGEI.copy(); _paste_any(fr, HANDI, tipf(t)); fr.convert("RGB").resize((540, 960)).save(f"{outdir}/st{i}.png")
+
+# =====================================================================================================
+# POINT MODE v2 (cinematic): Blender-rendered desk + notebook (assets/bg_blender.png, rendered once by
+# blender/scene.py), ink lit by the same light (assets/lightmap.png), the user's real hand with a moving soft
+# shadow that grows when the hand lifts, tilt as it reaches across, a pen tap on landing, motion blur on fast
+# moves, a slight handheld camera drift, 24 fps.
+# =====================================================================================================
+ASSETS = os.path.join(HERE, "assets")
+HAND_BODY = os.path.join(ASSETS, "hand_body.png")
+HAND_BODY_TIP = (171.6, 565.8)
+
+def render_page_lit(page, out_png):
+    """ink on transparent -> multiplied by the Blender light map -> over the Blender background"""
+    s = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{HGT}">'
+    s += f'<text x="{PAGE_X1 - 40}" y="{PAGE_Y1 - 26}" text-anchor="end" font-family="Caveat" font-weight="bold" font-size="34" fill="{GREY}">{SIGN}</text>'
+    items = [it for sc in page for it in sc["items"]]
+    for it in items:
+        if it["k"] == "hl":
+            s += draw_item(it, 1.0)
+    for it in items:
+        if it["k"] != "hl":
+            s += draw_item2(it)
+    open(out_png[:-4] + "_ink.svg", "w").write(s + "</svg>")
+    subprocess.run(["rsvg-convert", out_png[:-4] + "_ink.svg", "-o", out_png[:-4] + "_ink.png"], check=True)
+    ink = np.asarray(Image.open(out_png[:-4] + "_ink.png").convert("RGBA")).astype(np.float32) / 255
+    bg = np.asarray(Image.open(os.path.join(ASSETS, "bg_blender.png")).convert("RGB")).astype(np.float32) / 255
+    lm = np.asarray(Image.open(os.path.join(ASSETS, "lightmap.png")).convert("RGB")).astype(np.float32) / 255
+    ref = np.percentile(lm[PAGE_Y0:PAGE_Y1, PAGE_X0:PAGE_X1], 97, axis=(0, 1))
+    light = np.clip(lm / ref, 0, 1.05)
+    a = ink[..., 3:4]
+    # ink behaves like a dye on paper: paper colour x ink colour
+    out = bg * (1 - a) + (bg * ink[..., :3] * 1.02) * a
+    out = out * 0 + out  # (bg already carries the light)
+    Image.fromarray(np.clip(out * 255, 0, 255).astype(np.uint8)).save(out_png)
+
+_HC = {}
+def hand_variant(angle):
+    """rotated hand (about the pen tip) + its blurred shadow mask, cached by whole degrees"""
+    k = int(round(angle))
+    if k not in _HC:
+        from PIL import ImageFilter
+        im = Image.open(HAND_BODY).convert("RGBA")
+        r = im.rotate(k, resample=Image.BICUBIC, center=HAND_BODY_TIP)
+        sh = r.split()[3].filter(ImageFilter.GaussianBlur(16))
+        _HC[k] = (r, sh)
+    return _HC[k]
+
+def _comp_hand(fr, tip, angle, lift):
+    """composite shadow then hand so that the pen tip lands on tip"""
+    r, sh = hand_variant(angle)
+    ox, oy = HAND_BODY_TIP
+    # shadow: further away and fainter when the hand is lifted
+    dx, dy = 16 + 34 * lift, 22 + 46 * lift
+    op = 0.40 - 0.14 * lift
+    shadow = Image.new("RGBA", r.size, (20, 12, 6, 0)); shadow.putalpha(sh.point(lambda v: int(v * op)))
+    _paste_any_xy(fr, shadow, tip[0] - ox + dx, tip[1] - oy + dy)
+    _paste_any_xy(fr, r, tip[0] - ox, tip[1] - oy)
+
+def _paste_any_xy(fr, im, x, y):
+    x, y = int(round(x)), int(round(y))
+    cx, cy = max(0, -x), max(0, -y)
+    if cx >= im.size[0] or cy >= im.size[1] or x + cx >= fr.size[0] or y + cy >= fr.size[1]:
+        return
+    fr.alpha_composite(im.crop((cx, cy, min(im.size[0], fr.size[0] - x), min(im.size[1], fr.size[1] - y))), (x + cx, y + cy))
+
+def camera(fr, t):
+    """slight handheld drift: slow zoom breathing + tiny pan/roll"""
+    s = 1.03 + 0.006 * math.sin(t * 0.37)
+    ang = math.radians(0.18 * math.sin(t * 0.21 + 0.5))
+    dx, dy = 7 * math.sin(t * 0.23), 6 * math.sin(t * 0.31 + 1.0)
+    cx, cy = W / 2, HGT / 2
+    ca, sa = math.cos(ang) / s, math.sin(ang) / s
+    # inverse map output -> input
+    a, b = ca, sa; d, e = -sa, ca
+    c = cx - a * (cx + dx) - b * (cy + dy); f = cy - d * (cx + dx) - e * (cy + dy)
+    return fr.transform(fr.size, Image.AFFINE, (a, b, c, d, e, f), resample=Image.BILINEAR)
+
+def _frame_v2(args):
+    t, fps, work, durs_total, hook_until = args
+    G = _FRAME_G
+    fr = G["page"].copy()
+    tip = G["tipf"](t)
+    if tip is None:
+        fr.alpha_composite(G["pen"])
+    else:
+        dt = 1 / fps
+        p0, p1 = G["tipf"](max(0, t - dt)) or tip, G["tipf"](t + dt) or tip
+        speed = math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / (2 * dt)
+        lift = min(1.0, speed / 900.0)
+        angle = -3 + (tip[0] - 540) / 540 * 5 + 2.5 * lift
+        if speed > 500:  # motion blur: average 3 sub-frame positions
+            acc = None
+            for q in (-0.33, 0.0, 0.33):
+                tq = G["tipf"](t + q * dt) or tip
+                f2 = G["page"].copy(); _comp_hand(f2, tq, angle, lift)
+                arr = np.asarray(f2.convert("RGB"), np.float32)
+                acc = arr if acc is None else acc + arr
+            fr = Image.fromarray((acc / 3).astype(np.uint8)).convert("RGBA")
+        else:
+            _comp_hand(fr, tip, angle, lift)
+    if t < hook_until:
+        fr.alpha_composite(G["hook"])
+    out = camera(fr.convert("RGB"), t)
+    i = int(round(t * fps))
+    out.save(f"{work}/f{i:05d}.png", compress_level=1)
+    return i
+
+_FRAME_G = {}
+def point_path_tap(page, durs):
+    base = point_path(page, durs)
+    # landing times: when a glide finishes, give a small quick tap (pen dips ~6 px)
+    lands = []
+    t = durs[0]
+    for sc, d in zip(page[1:], durs[1:]):
+        items = [it for it in sc["items"] if it["k"] not in ("hl", "u", "pin")]
+        tot = sum(max(60, it["w"]) for it in items) or 1
+        tt = t
+        for i, it in enumerate(items):
+            lands.append(tt + (0.6 if not lands else 0.35)); tt += d * max(60, it["w"]) / tot
+        t += d
+    def f(t):
+        p = base(t)
+        if p is None:
+            return None
+        for L in lands:
+            if 0 <= t - L < 0.22:
+                return p[0], p[1] + 6 * math.sin(math.pi * (t - L) / 0.22)
+        return p
+    return f
+
+def build_point2(page, title, out_mp4, work, gap=0.45, fps=24):
+    import soundfile as sf
+    from multiprocessing import Pool
+    install_fonts()
+    shutil.rmtree(work, ignore_errors=True); os.makedirs(work)
+    auds, engine = voice_lines([sc["line"] for sc in page])
+    durs, segs = [], []
+    for i, a in enumerate(auds):
+        d = round((len(a) / 24000 + (gap if i < len(auds) - 1 else 1.0)) * fps) / fps
+        seg = np.zeros(int(round(d * 24000)), np.float32); seg[:len(a)] = a[:len(seg)]
+        durs.append(d); segs.append(seg)
+    a = np.concatenate(segs); a = a / (np.abs(a).max() + 1e-9) * 0.9
+    sf.write(f"{work}/vo.wav", a, 24000)
+    render_page_lit(page, f"{work}/page.png")
+    render_overlay(hook_box(title), f"{work}/hook.png")
+    render_overlay(lying_pen(), f"{work}/pen.png")
+    _FRAME_G.update(page=Image.open(f"{work}/page.png").convert("RGBA"), hook=Image.open(f"{work}/hook.png").convert("RGBA"),
+                    pen=Image.open(f"{work}/pen.png").convert("RGBA"), tipf=point_path_tap(page, durs))
+    for k in range(-9, 10):
+        hand_variant(k)  # warm the cache before forking
+    total = sum(durs); n = int(round(total * fps))
+    with Pool(max(1, os.cpu_count() or 1)) as pool:
+        for _ in pool.imap_unordered(_frame_v2, [(i / fps, fps, work, total, durs[0]) for i in range(n)], chunksize=8):
+            pass
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(fps), "-i", f"{work}/f%05d.png", "-i", f"{work}/vo.wav",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                    "-ar", "48000", "-shortest", out_mp4], check=True)
+    print("seconds", round(total, 2), "voice:", engine, "->", out_mp4)
+    return total, engine
+
+def stills_point2(page, title, outdir, times=(1.0, 6.0, 15.0, 28.0)):
+    install_fonts(); os.makedirs(outdir, exist_ok=True)
+    render_page_lit(page, f"{outdir}/page.png"); render_overlay(hook_box(title), f"{outdir}/hook.png"); render_overlay(lying_pen(), f"{outdir}/pen.png")
+    durs = [3.0] + [6.0] * (len(page) - 1)
+    _FRAME_G.update(page=Image.open(f"{outdir}/page.png").convert("RGBA"), hook=Image.open(f"{outdir}/hook.png").convert("RGBA"),
+                    pen=Image.open(f"{outdir}/pen.png").convert("RGBA"), tipf=point_path_tap(page, durs))
+    for i, t in enumerate(times):
+        _frame_v2((t, 24, outdir, sum(durs), durs[0]))
+        os.replace(f"{outdir}/f{int(round(t * 24)):05d}.png", f"{outdir}/v{i}.png")

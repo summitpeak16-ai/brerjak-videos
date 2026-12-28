@@ -52,7 +52,7 @@ PAGE = [
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["stills"]:
-        stills_point(PAGE, TITLE, "/home/claude/short/notebook/stills_n01")
+        stills_point2(PAGE, TITLE, "/home/claude/short/notebook/stills_n01")
     else:
         os.makedirs("/home/claude/short/notebook", exist_ok=True)
-        build_point(PAGE, TITLE, "/home/claude/short/notebook/n01-roth-ira.mp4", "/home/claude/short/notebook/work_n01")
+        build_point2(PAGE, TITLE, "/home/claude/short/notebook/n01-roth-ira.mp4", "/home/claude/short/notebook/work_n01")

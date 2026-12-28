@@ -58,6 +58,14 @@ a dad helping his son with homework: just a notebook, a hand and a pen.
 29. Renting vs Buying: The Real Math
 30. How Much House Can You Actually Afford?
 
+## Rendering (v2, cinematic) — use build_point2 / stills_point2
+- Background = assets/bg_blender.png + assets/lightmap.png, rendered ONCE with Blender (pip `bpy`, Cycles, CPU):
+  `cd pipeline/notebook/blender && python3 make_textures.py /tmp/tex && python3 scene.py /tmp/tex /tmp/tex 40`, then copy
+  both PNGs to assets/. Nightly runs don't need Blender. Re-render only to change the desk/light.
+- Hand = assets/hand_body.png built by assets/make_hand.py from assets/hand_cutout.png (the user's real hand).
+- Motion: moving soft shadow (grows/fades when the hand lifts), tilt by position, pen tap on landing, motion blur on fast
+  moves, handheld camera drift, 24 fps, frames rendered in parallel. ~3-4 min for frames + voice time.
+
 ## Status / handoff (2026-12-27)
 - Sample n01 (Roth IRA) built in point mode: pipeline/notebook/n01_roth_ira.py -> /home/claude/short/notebook/n01-roth-ira.mp4 (~80 s).
   So far voiced with Kokoro only, because the session that built it started before GEMINI_API_KEY was added.
