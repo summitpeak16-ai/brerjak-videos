@@ -250,7 +250,16 @@ def hand(tx, ty, k=1.55):
 
 HAND_PNG = [None]
 HAND_OX, HAND_OY, HAND_W, HAND_H = 60, 260, 1000, 2150
+HAND_ASSET = os.path.join(HERE, "assets", "hand.png")   # the user's own hand (photo cut-out) holding a red pen
+HAND_ASSET_TIP = (171.6, 565.8)                          # pen tip position inside that image (px)
 def prerender_hand(path):
+    global HAND_OX, HAND_OY, HAND_W, HAND_H
+    if os.path.exists(HAND_ASSET):
+        HAND_OX, HAND_OY = HAND_ASSET_TIP
+        HAND_W, HAND_H = Image.open(HAND_ASSET).size
+        shutil.copy(HAND_ASSET, path)  # the SVG renderer only loads images from the frame's own folder
+        HAND_PNG[0] = path
+        return
     open(path[:-4] + ".svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{HAND_W}" height="{HAND_H}">{hand(HAND_OX, HAND_OY)}</svg>')
     subprocess.run(["rsvg-convert", path[:-4] + ".svg", "-o", path], check=True)
     HAND_PNG[0] = path
