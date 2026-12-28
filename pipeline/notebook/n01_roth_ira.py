@@ -1,40 +1,51 @@
 """Notebook Short #01 — 'Roth IRA (Explained In Simple Steps)'. python3 n01_roth_ira.py [stills]
 FACTS (checked 2026-12-27):
-  2027 IRA contribution limit $7,500 (unchanged), catch-up for 50+ $1,100 -> $8,600 (IRS IR-2026-136, Nov 12 2026).
-  Roth IRA: contributions are made with after-tax money; contributions (not earnings) can be withdrawn any time
-  tax- and penalty-free; earnings come out tax-free in a qualified distribution (age 59 1/2 AND the account open
-  5+ years). You need earned income; high earners face income limits. Educational, not personal financial advice."""
+  IRA = Individual Retirement Account: a retirement account you invest inside, with tax perks.
+  Traditional IRA: deduct now (if eligible), pay tax on withdrawals. Roth IRA: no deduction now (after-tax money),
+  qualified withdrawals (age 59 1/2 AND account open 5+ years) are 100% tax-free, growth included.
+  Contributions (not earnings) can come out any time tax- and penalty-free. Need earned income; income limits apply.
+  2027 IRA contribution limit $7,500; catch-up for 50+ $1,100 -> $8,600 (IRS IR-2026-136, Nov 12 2026).
+MATH (hypothetical 7%/yr, compounded monthly, not guaranteed): $500/month x 360 months = $180,000 contributed;
+  future value = 500 * ((1 + 0.07/12)^360 - 1) / (0.07/12) = $609,985 -> ~$610K; growth = $429,985 -> ~$430K, tax-free in a Roth.
+  $500 x 12 = $6,000/yr, under the $7,500 limit. Educational, not personal financial advice."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nb_lib import *
 
-assert 7500 + 1100 == 8600
+r = 0.07 / 12
+FV = 500 * ((1 + r) ** 360 - 1) / r
+assert round(FV) == 609985 and round(FV - 180000) == 429985 and 500 * 12 <= 7500 and 7500 + 1100 == 8600
 
 TITLE = "Roth IRA\n(Explained In Simple Steps)"
-t1 = T("Roth IRA", 0, 262, 92, RED, "Caveat"); t1["x"] = 545 - t1["w"] / 2
-t2 = T("(Explained In Simple Steps)", 0, 322, 50, RED, "Caveat"); t2["x"] = 545 - t2["w"] / 2
+t1 = T("Roth IRA", 0, 258, 92, RED, "Caveat"); t1["x"] = 545 - t1["w"] / 2
+t2 = T("(Explained In Simple Steps)", 0, 316, 50, RED, "Caveat"); t2["x"] = 545 - t2["w"] / 2
+HS, BS = 46, 33  # heading / bullet sizes
 PAGE = [
-    dict(line="Here's the Roth IRA, explained in simple steps. It's one of the most powerful accounts you can open.",
-         items=[t1, t2, U(t2["x"], t2["x"] + t2["w"], 340), T("→ Individual Retirement Account", 470, 392, 32, BLUE)]),
-    dict(line="Step one. Open an account. Most online brokerages let you do it in about ten minutes. "
-              "You just need earned income from a job, and very high earners have income limits.",
-         items=[H(1, "Open An Account", 470), C("Any online brokerage, ~10 mins", 530),
-                C("You need earned income (a job)", 582), C("High earners: income limits apply", 634, GREY)]),
-    dict(line="Step two. Add money you've already paid tax on. For 2027, you can put in up to seven thousand five hundred dollars, "
-              "or eighty six hundred if you're fifty or older.",
-         items=[H(2, "Add After-Tax $$", 730), C("2027 limit:  $7,500", 792, hl="$7,500"),
-                C("Age 50+:  $8,600", 844, hl="$8,600")]),
-    dict(line="Step three. And this is where a lot of people mess up. You have to actually invest it. "
-              "Cash just sitting in the account doesn't grow. A simple low cost index fund is how most people start.",
-         items=[H(3, "Invest The $$", 1140), C("Cash just sitting = no growth", 1200, RED),
-                C("Low-cost index fund → simple start", 1252), HEART(880, 1100, 0.8)]),
-    dict(line="Step four. Taking it out. The money you put in can come out any time. And after age fifty nine and a half, "
-              "once the account is five years old, all the growth comes out tax free.",
-         items=[H(4, "Withdraw The $$", 1345), C("What you put in: any time", 1405),
-                C("Growth: TAX-FREE after 59½", 1457, GREEN, hl="TAX-FREE", hlc="green"), C("(account open 5+ years)", 1505, GREY, 32, 244)]),
-    dict(line="You pay the tax once, and never again on the growth. That's why it's so powerful. "
-              "Save this for later, and send it to someone starting their first job.",
-         items=[T("Pay tax once → never again on growth", 150, 1580, 38, BLACK, bold=True), U(150, 860, 1596, RED)]),
+    dict(line="Here's the Roth IRA, explained simply, because it might be the best money account most people never open.",
+         items=[t1, t2, U(t2["x"], t2["x"] + t2["w"], 334)]),
+    dict(line="So first, what is it? I R A stands for Individual Retirement Account. "
+              "It's an account you invest inside of, for your retirement, and the government gives it special tax perks.",
+         items=[H(1, "What Is It?", 425, size=HS), C("Individual Retirement Account", 478, size=BS),
+                C("You INVEST inside it → for retirement", 522, size=BS), C("Comes with tax perks", 566, GREEN, BS, hl="tax perks", hlc="green")]),
+    dict(line="Now here's the Roth part. You put in money you've already paid tax on. That's it. "
+              "Every dollar it grows into after that, you take out completely tax free in retirement.",
+         items=[H(2, "Roth = Pay Tax NOW, Not Later", 650, size=HS), C("Put in money you already paid tax on", 703, size=BS),
+                C("It grows... and you never pay tax again", 747, size=BS), C("Withdraw 100% TAX-FREE at 59½", 791, GREEN, BS, hl="TAX-FREE", hlc="green")]),
+    dict(line="Why does that matter? Say you invest five hundred dollars a month for thirty years. "
+              "You put in a hundred eighty thousand. At seven percent a year, that could grow to about six hundred ten thousand. "
+              "That's four hundred thirty thousand dollars of growth, and in a Roth, you pay zero tax on it.",
+         items=[H(3, "Why It's So Powerful", 1120, size=HS), C("$500/month for 30 years (7%/yr*)", 1173, size=BS),
+                C("You put in $180K → grows to ~$610K", 1217, size=BS, hl="~$610K"),
+                C("~$430K of growth = $0 tax", 1261, GREEN, BS, hl="$0 tax", hlc="green"), HEART(880, 1085, 0.8)]),
+    dict(line="The rules. For 2027 you can add up to seven thousand five hundred a year, or eighty six hundred if you're over fifty. "
+              "You need income from a job. And the money you put in can come back out any time.",
+         items=[H(4, "The Rules", 1330, size=HS), C("2027 limit: $7,500/yr ($8,600 if 50+)", 1383, size=BS, hl="$7,500/yr"),
+                C("Need job income · put-in $ out anytime", 1427, size=BS)]),
+    dict(line="How to start. Open one at any online brokerage, pick a low cost index fund, and set it to invest automatically every month. "
+              "Send this to someone who needs to start.",
+         items=[H(5, "How To Start", 1497, size=HS), C("Open at a brokerage → index fund", 1550, size=BS),
+                C("Automate it monthly", 1594, size=BS, hl="Automate", hlc="orange"),
+                T("*hypothetical, not guaranteed. Educational, not advice.", 150, 1636, 22, GREY)]),
 ]
 
 if __name__ == "__main__":

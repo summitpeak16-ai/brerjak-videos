@@ -180,49 +180,82 @@ def pen_tip(it, p):
     wob = math.sin(p * 60) * it.get("size", 30) * 0.12
     return it["x"] + 30 + it["w"] * p, base + wob
 
-def hand(tx, ty):
-    """a right hand holding a red pen; the pen tip is at (tx, ty). Flat, warm 'real-ish' shading."""
-    a = math.radians(57)  # pen body points down-right from the tip
-    L = 360
-    ex, ey = tx + L * math.cos(a), ty + L * math.sin(a)
-    ux, uy = math.cos(a), math.sin(a)          # along the pen
-    nx, ny = -uy, ux                           # normal
-    def P(t, n):  # point t px along the pen and n px to its side
-        return tx + ux * t + nx * n, ty + uy * t + ny * n
-    def pts(lst):
-        return " ".join(f"{x:.1f},{y:.1f}" for x, y in (P(t, n) for t, n in lst))
-    skin, shade, line = "#efc4a2", "#d79f7c", "#9c6448"
-    s = ''
-    # sleeve going off the bottom-right edge
-    s += f'<polygon points="{pts([(245, -118), (245, 132), (1400, 170), (1400, -170)])}" fill="#2b3a55" stroke="#1a2436" stroke-width="4"/>'
-    s += f'<polygon points="{pts([(245, -118), (245, 132), (282, 134), (282, -120)])}" fill="#3a4c6e"/>'
-    # back of the hand / palm
-    s += f'<path d="M{P(110, -40)[0]:.1f} {P(110, -40)[1]:.1f} Q{P(150, -150)[0]:.1f} {P(150, -150)[1]:.1f} {P(260, -120)[0]:.1f} {P(260, -120)[1]:.1f} L{P(262, 135)[0]:.1f} {P(262, 135)[1]:.1f} Q{P(150, 150)[0]:.1f} {P(150, 150)[1]:.1f} {P(120, 60)[0]:.1f} {P(120, 60)[1]:.1f} Z" fill="{skin}" stroke="{line}" stroke-width="3"/>'
-    # knuckle creases
-    for t0 in (170, 200, 228):
-        s += f'<path d="M{P(t0, -95)[0]:.1f} {P(t0, -95)[1]:.1f} Q{P(t0 - 10, -110)[0]:.1f} {P(t0 - 10, -110)[1]:.1f} {P(t0 - 22, -100)[0]:.1f} {P(t0 - 22, -100)[1]:.1f}" fill="none" stroke="{shade}" stroke-width="3"/>'
-    # the pen (body, grip, clip, tip)
-    s += f'<polygon points="{pts([(0, 0), (34, -9), (34, 9)])}" fill="#c9c9c9" stroke="#555" stroke-width="2"/>'
-    s += f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="2.5" fill="#222"/>'
-    s += f'<polygon points="{pts([(34, -11), (L, -13), (L, 13), (34, 11)])}" fill="#d62424" stroke="#7a0f0f" stroke-width="2.5"/>'
-    s += f'<polygon points="{pts([(34, -11), (L, -13), (L, -5), (34, -4)])}" fill="#f05a5a" opacity="0.7"/>'
-    s += f'<polygon points="{pts([(34, -11), (95, -12), (95, 12), (34, 11)])}" fill="#2b2b2b" opacity="0.85"/>'
-    s += f'<polygon points="{pts([(L - 120, 12), (L - 10, 12), (L - 10, 20), (L - 110, 20)])}" fill="#f4f4f4" stroke="#888" stroke-width="2"/>'
-    # index finger lying along the top of the pen
-    s += f'<path d="M{P(70, -10)[0]:.1f} {P(70, -10)[1]:.1f} Q{P(62, -40)[0]:.1f} {P(62, -40)[1]:.1f} {P(95, -42)[0]:.1f} {P(95, -42)[1]:.1f} L{P(200, -70)[0]:.1f} {P(200, -70)[1]:.1f} L{P(200, -14)[0]:.1f} {P(200, -14)[1]:.1f} Z" fill="{skin}" stroke="{line}" stroke-width="3"/>'
-    s += f'<path d="M{P(72, -14)[0]:.1f} {P(72, -14)[1]:.1f} Q{P(68, -32)[0]:.1f} {P(68, -32)[1]:.1f} {P(86, -34)[0]:.1f} {P(86, -34)[1]:.1f}" fill="#f7dccb" stroke="{shade}" stroke-width="2"/>'
-    s += f'<path d="M{P(140, -55)[0]:.1f} {P(140, -55)[1]:.1f} L{P(140, -22)[0]:.1f} {P(140, -22)[1]:.1f}" stroke="{shade}" stroke-width="3"/>'
-    # thumb on the other side of the pen
-    s += f'<path d="M{P(85, 14)[0]:.1f} {P(85, 14)[1]:.1f} Q{P(80, 48)[0]:.1f} {P(80, 48)[1]:.1f} {P(120, 58)[0]:.1f} {P(120, 58)[1]:.1f} L{P(210, 80)[0]:.1f} {P(210, 80)[1]:.1f} L{P(200, 16)[0]:.1f} {P(200, 16)[1]:.1f} Z" fill="{skin}" stroke="{line}" stroke-width="3"/>'
-    s += f'<path d="M{P(90, 18)[0]:.1f} {P(90, 18)[1]:.1f} Q{P(88, 38)[0]:.1f} {P(88, 38)[1]:.1f} {P(108, 42)[0]:.1f} {P(108, 42)[1]:.1f}" fill="#f7dccb" stroke="{shade}" stroke-width="2"/>'
-    # middle finger tucked under
-    s += f'<path d="M{P(110, 20)[0]:.1f} {P(110, 20)[1]:.1f} Q{P(100, 0)[0]:.1f} {P(100, 0)[1]:.1f} {P(120, -6)[0]:.1f} {P(120, -6)[1]:.1f}" fill="none" stroke="{line}" stroke-width="3"/>'
-    # soft shadow under the hand
-    shadow = f'<g opacity="0.25" transform="translate(18,26)"><polygon points="{pts([(60, -50), (260, -130), (1400, -170), (1400, 170), (260, 150), (80, 60)])}" fill="#000"/></g>'
-    k = 1.4  # overall hand size, scaled about the pen tip
-    return f'<g transform="translate({tx:.1f},{ty:.1f}) scale({k}) translate({-tx:.1f},{-ty:.1f})">{shadow}{s}</g>'
+def _smooth(pts, closed=True):
+    """Catmull-Rom spline through pts -> SVG path data (organic, hand-drawn curves)"""
+    P = list(pts); n = len(P)
+    if closed:
+        P = [P[-1]] + P + [P[0], P[1]]
+    else:
+        P = [P[0]] + P + [P[-1]]
+    d = f"M{P[1][0]:.1f} {P[1][1]:.1f}"
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+        d += f" C{c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {p2[0]:.1f} {p2[1]:.1f}"
+    return d + (" Z" if closed else "")
 
-def hook_box(text, y=1000):
+# hand modelled on a classic pen-and-ink sketch of a right hand writing: pen tip at (0,0), pen rising to the
+# upper right, index finger over the pen, thumb in front of it, the other fingers curled under, wrist and
+# forearm leaving the frame at the lower right. White fill, black ink outline, cross-hatched shadows.
+_HB = [(150, -98), (205, -112), (258, -95), (302, -55), (338, 5), (365, 80), (405, 180), (450, 330), (560, 1150), (330, 1180), (250, 420), (225, 230), (185, 150), (140, 112), (98, 80)]
+_CURL1 = [(78, 40), (122, 34), (162, 58), (168, 95), (132, 110), (92, 96)]
+_CURL2 = [(108, 88), (152, 92), (180, 122), (156, 146), (116, 132)]
+_MID = [(26, 10), (70, 0), (112, 20), (118, 52), (82, 58), (40, 38)]
+_THUMB = [(46, 6), (82, -6), (142, 10), (196, 42), (216, 84), (172, 96), (120, 64), (70, 38), (44, 24)]
+_THNAIL = [(50, 8), (76, 2), (84, 18), (58, 24)]
+_INDEX = [(28, -18), (60, -42), (106, -72), (162, -102), (190, -80), (142, -44), (96, -18), (54, 2), (30, -2)]
+_INAIL = [(32, -16), (52, -30), (60, -16), (40, -6)]
+_cnt = [0]
+def _hatch(shape, x0, y0, x1, y1, step=9, ang=1.0, color="#1b1b1b", w=1.6, op=0.75):
+    _cnt[0] += 1; c = f"hc{_cnt[0]}"
+    lines = "".join(f'<path d="M{x:.0f} {y1} L{x + (y1 - y0) * ang:.0f} {y0}"/>' for x in range(int(x0 - (y1 - y0) * ang), int(x1), step))
+    # fade the hatching in from the lit side (top-left) so it has no hard edge
+    return (f'<defs><clipPath id="{c}"><path d="{_smooth(shape)}"/></clipPath>'
+            f'<linearGradient id="{c}g" x1="{x0}" y1="{y0}" x2="{x0 + (x1 - x0) * 0.7}" y2="{y0 + (y1 - y0) * 0.7}" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>'
+            f'<mask id="{c}m" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000"><rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" fill="url(#{c}g)"/></mask></defs>'
+            f'<g clip-path="url(#{c})"><g mask="url(#{c}m)" stroke="{color}" stroke-width="{w}" opacity="{op}">{lines}</g></g>')
+
+def hand(tx, ty, k=1.55):
+    ink, skin = "#1b1b1b", "#fbf3ea"
+    a = math.radians(-21)
+    ux, uy = math.cos(a), math.sin(a); nx, ny = -uy, ux
+    L = 400
+    def P(t, n): return ux * t + nx * n, uy * t + ny * n
+    def poly(lst): return " ".join(f"{x:.1f},{y:.1f}" for x, y in (P(t, n) for t, n in lst))
+    pen = (f'<polygon points="{poly([(0, 0), (30, -8), (30, 8)])}" fill="#e6e1d8" stroke="{ink}" stroke-width="3"/>'
+           f'<polygon points="{poly([(30, -11), (L, -12), (L, 12), (30, 11)])}" fill="#d62424" stroke="{ink}" stroke-width="3.5"/>'
+           f'<polygon points="{poly([(30, -11), (L, -12), (L, -5), (30, -5)])}" fill="#f36b6b"/>'
+           f'<polygon points="{poly([(30, -11), (100, -12), (100, 12), (30, 11)])}" fill="#2a2a2a" stroke="{ink}" stroke-width="3"/>'
+           f'<polygon points="{poly([(L - 130, -12), (L - 14, -12), (L - 14, -21), (L - 120, -21)])}" fill="#f6f6f6" stroke="{ink}" stroke-width="2.5"/>'
+           f'<circle cx="0" cy="0" r="2.6" fill="{ink}"/>')
+    def shape(p, fill=skin, sw=3.6): return f'<path d="{_smooth(p)}" fill="{fill}" stroke="{ink}" stroke-width="{sw}" stroke-linejoin="round"/>'
+    s = f'<path d="{_smooth([(x + 16, y + 22) for x, y in _HB])}" fill="#000" opacity="0.22"/>'
+    s += shape(_HB)
+    s += _hatch(_HB, 230, 30, 600, 1200, 9, 0.9)                 # shadow side of hand + forearm
+    s += _hatch(_HB, 300, 140, 600, 1200, 9, -0.9, op=0.5)       # cross-hatch deeper shadow
+    s += f'<path d="{_smooth([(170, -60), (215, -70), (262, -52)], False)}" fill="none" stroke="{ink}" stroke-width="2.2"/>'  # knuckle line
+    s += f'<path d="{_smooth([(250, 230), (300, 205), (360, 200)], False)}" fill="none" stroke="{ink}" stroke-width="2"/>'     # wrist crease
+    s += shape(_CURL2) + _hatch(_CURL2, 100, 100, 190, 150, 7, 0.8)
+    s += shape(_CURL1) + _hatch(_CURL1, 120, 60, 175, 115, 7, 0.8)
+    s += shape(_MID) + _hatch(_MID, 70, 25, 125, 60, 7, 0.8)
+    s += pen
+    s += shape(_THUMB) + _hatch(_THUMB, 120, 50, 220, 100, 7, 0.8)
+    s += shape(_THNAIL, "#fffaf5", 2.2)
+    s += shape(_INDEX) + _hatch(_INDEX, 110, -60, 195, -20, 7, 0.8, op=0.55)
+    s += shape(_INAIL, "#fffaf5", 2.2)
+    s += f'<path d="{_smooth([(98, -58), (104, -44), (100, -30)], False)}" fill="none" stroke="{ink}" stroke-width="2"/>'  # finger joint
+    return f'<g transform="translate({tx:.1f},{ty:.1f}) scale({k})">{s}</g>'
+
+HAND_PNG = [None]
+HAND_OX, HAND_OY, HAND_W, HAND_H = 60, 260, 1000, 2150
+def prerender_hand(path):
+    open(path[:-4] + ".svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{HAND_W}" height="{HAND_H}">{hand(HAND_OX, HAND_OY)}</svg>')
+    subprocess.run(["rsvg-convert", path[:-4] + ".svg", "-o", path], check=True)
+    HAND_PNG[0] = path
+
+def hook_box(text, y=990):
     lines = text.split("\n")
     fs = 50
     wmax = max(len(l) for l in lines) * fs * 0.53
@@ -269,7 +302,10 @@ def frame_svg(sched, t, title, bgpath, show_hand=True):
     if show_hand:
         if tip is None:
             tip = (620, 760)
-        s += hand(*tip)
+        if HAND_PNG[0]:  # pre-rendered hand image (fast)
+            s += f'<image href="file://{HAND_PNG[0]}" x="{tip[0] - HAND_OX:.1f}" y="{tip[1] - HAND_OY:.1f}" width="{HAND_W}" height="{HAND_H}"/>'
+        else:
+            s += hand(*tip)
     s += hook_box(title)
     return s + "</svg>"
 
@@ -358,11 +394,15 @@ def build(page, title, out_mp4, work, gap=0.5, fps=24):
     a = np.concatenate(segs); a = a / (np.abs(a).max() + 1e-9) * 0.9
     sf.write(f"{work}/vo.wav", a, 24000)
     bg = f"{work}/bg.png"; make_background(bg)
+    prerender_hand(f"{work}/hand.png")
     sched = schedule(page, durs)
     total = sum(durs); n = int(round(total * fps))
+    # draw 12 times a second (hand-drawn feel), duplicate frames to 24 fps
+    for u in range((n + 1) // 2):
+        open(f"{work}/u{u:05d}.svg", "w").write(frame_svg(sched, u * 2 / fps, title, bg))
+    subprocess.run(f"cd {work} && ls u*.svg | xargs -P 8 -I{{}} sh -c 'rsvg-convert -w {W} \"$1\" -o \"${{1%.svg}}.png\" && rm \"$1\"' _ {{}}", shell=True, check=True)
     for f in range(n):
-        open(f"{work}/f{f:05d}.svg", "w").write(frame_svg(sched, f / fps, title, bg))
-    subprocess.run(f"cd {work} && ls f*.svg | xargs -P 8 -I{{}} sh -c 'rsvg-convert -w {W} \"$1\" -o \"${{1%.svg}}.png\" && rm \"$1\"' _ {{}}", shell=True, check=True)
+        os.link(f"{work}/u{f // 2:05d}.png", f"{work}/f{f:05d}.png")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(fps), "-i", f"{work}/f%05d.png", "-i", f"{work}/vo.wav",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                     "-ar", "48000", "-shortest", out_mp4], check=True)
@@ -372,7 +412,7 @@ def build(page, title, out_mp4, work, gap=0.5, fps=24):
 def stills(page, title, outdir, times=None):
     """renders the finished page (and a mid-write frame) for review, without voice: assumes 4 s per scene"""
     install_fonts(); os.makedirs(outdir, exist_ok=True)
-    bg = f"{outdir}/bg.png"; make_background(bg)
+    bg = f"{outdir}/bg.png"; make_background(bg); prerender_hand(f"{outdir}/hand.png")
     durs = [4.0] * len(page); sched = schedule(page, durs)
     times = times or [1.5, sum(durs) * 0.45, sum(durs) - 0.01]
     for i, t in enumerate(times):
