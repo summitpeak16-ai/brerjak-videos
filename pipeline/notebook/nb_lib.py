@@ -1,0 +1,380 @@
+"""Notebook-tutorial Shorts ("dad helping with homework" style) — shared library.
+Look: top-down dark wood desk, spiral notebook with light-blue grid paper, handwriting that writes itself on
+in sync with the narration, a hand holding a red pen that follows the line being written, a black rounded hook
+box with white bold text in the middle, the channel signature bottom-right.
+Voice: Gemini 3.8 Flash TTS when GEMINI_API_KEY works (warm 'dad explaining' style), otherwise Kokoro (am_michael).
+No music, no sound effects.
+
+A script defines TITLE (hook box text), PAGE (list of scenes). Each scene = dict(line=narration, items=[...]);
+items are written on one after another during that scene. Item kinds:
+  T(text, x, y, size=40, color=BLUE, font="Kalam")      handwritten text (left-aligned at x, baseline y)
+  H(num, text, y)                                        step heading: circled number + text
+  C(text, y, color=BLUE)                                 red checkbox bullet + text (indented)
+  U(x0, x1, y, color=RED)                                hand-drawn underline (wavy)
+  HL(x, y, w, h, color)                                  highlighter box (drawn behind text that follows)
+  HEART(x, y), ARROW(x0, y0, x1, y1)
+"""
+import os, math, json, base64, io, wave, subprocess, shutil, random
+import numpy as np
+from PIL import Image, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONTS = os.path.join(HERE, "fonts")
+W, HGT = 1080, 1920
+BLUE, BLACK, RED, GREEN, GREY = "#1d3c97", "#23232b", "#d42a2a", "#1d8a4a", "#6b6b74"
+HLC = {"yellow": "#fff06a", "green": "#9bf09a", "blue": "#9fdcff", "pink": "#ffb3d9", "orange": "#ffc27a"}
+PAGE_X0, PAGE_Y0, PAGE_X1, PAGE_Y1 = 78, 150, 1012, 1660
+SIGN = "@DonBrerFinance"
+
+def install_fonts():
+    d = os.path.expanduser("~/.fonts"); os.makedirs(d, exist_ok=True)
+    new = False
+    for f in os.listdir(FONTS):
+        if not os.path.exists(os.path.join(d, f)):
+            shutil.copy(os.path.join(FONTS, f), d); new = True
+    if new:
+        subprocess.run(["fc-cache", "-f"], check=False)
+
+_FC = {}
+def tw(text, size, font="Kalam", bold=False):
+    """text width in px (measured with the real font file)"""
+    fn = {"Kalam": "Kalam-Bold.ttf" if bold else "Kalam-Regular.ttf", "Caveat": "Caveat[wght].ttf"}[font]
+    k = (fn, size)
+    if k not in _FC:
+        _FC[k] = ImageFont.truetype(os.path.join(FONTS, fn), size)
+    return _FC[k].getlength(text)
+
+# ---------- item constructors ----------
+def T(text, x, y, size=40, color=BLUE, font="Kalam", bold=False):
+    return dict(k="t", text=text, x=x, y=y, size=size, color=color, font=font, bold=bold, w=tw(text, size, font, bold))
+def H(num, text, y, color=BLUE, size=50):
+    return dict(k="h", num=str(num), text=text, x=150, y=y, size=size, color=color, w=70 + tw(text, size, "Kalam", True))
+def C(text, y, color=BLUE, size=36, x=200, hl=None, hlc="yellow"):
+    """checkbox bullet; hl = a substring of text to mark with a highlighter (colour hlc)"""
+    d = dict(k="c", text=text, x=x, y=y, size=size, color=color, w=44 + tw(text, size))
+    if hl:
+        i = text.index(hl)
+        d["hl"] = (x + 44 + tw(text[:i], size) - 6, tw(hl, size) + 12, HLC.get(hlc, hlc))
+    return d
+def U(x0, x1, y, color=RED):
+    return dict(k="u", x=x0, y=y, x1=x1, color=color, w=x1 - x0)
+def HL(x, y, w, h, color="yellow"):
+    return dict(k="hl", x=x, y=y, wd=w, ht=h, color=HLC.get(color, color), w=w)
+def HEART(x, y, s=1.0):
+    return dict(k="heart", x=x, y=y, s=s, w=60 * s)
+def ARROW(x0, y0, x1, y1, color=BLUE):
+    return dict(k="arrow", x=x0, y=y0, x1=x1, y1=y1, color=color, w=math.hypot(x1 - x0, y1 - y0))
+
+def esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+# ---------- static background (desk + notebook), rendered once ----------
+def make_background(path):
+    rng = np.random.default_rng(7)
+    y, x = np.mgrid[0:HGT, 0:W].astype(np.float32)
+    # walnut desk: vertical planks, wavy grain
+    warp = np.sin(y / 140.0 + np.sin(x / 90.0) * 1.3) * 9 + np.sin(y / 37.0) * 2
+    grain = np.sin((x + warp) / 5.5) * 0.5 + np.sin((x + warp * 1.7) / 2.3) * 0.25
+    noise = rng.normal(0, 1, (HGT // 4, W // 4)).astype(np.float32)
+    noise = np.array(Image.fromarray(noise).resize((W, HGT), Image.BICUBIC))
+    t = 0.55 + 0.10 * grain + 0.05 * noise
+    plank = ((x // 270) % 2) * 0.05
+    t = t - plank
+    base = np.array([92, 58, 36], np.float32)
+    img = base[None, None, :] * t[..., None] * 1.25
+    seams = (np.abs((x % 270) - 0) < 2)
+    img[seams] *= 0.55
+    img = np.clip(img, 0, 255).astype(np.uint8)
+    bg = Image.fromarray(img, "RGB")
+    # paper shadow + paper
+    sh = Image.new("L", (W, HGT), 0)
+    from PIL import ImageDraw, ImageFilter
+    ImageDraw.Draw(sh).rectangle([PAGE_X0 + 10, PAGE_Y0 + 16, PAGE_X1 + 14, PAGE_Y1 + 22], fill=150)
+    sh = sh.filter(ImageFilter.GaussianBlur(14))
+    bg = Image.composite(Image.new("RGB", (W, HGT), (20, 12, 6)), bg, sh)
+    paper = np.full((PAGE_Y1 - PAGE_Y0, PAGE_X1 - PAGE_X0, 3), [250, 249, 243], np.float32)
+    pn = rng.normal(0, 2.2, paper.shape[:2]).astype(np.float32)
+    paper += pn[..., None]
+    py, px = np.mgrid[0:paper.shape[0], 0:paper.shape[1]]
+    paper *= (1 - 0.05 * (px / paper.shape[1]))[..., None]  # soft light falloff to the right
+    gx = ((px + 6) % 30) < 2
+    gy = ((py + 10) % 30) < 2
+    grid = gx | gy
+    paper[grid] = paper[grid] * 0.80 + np.array([150, 185, 220]) * 0.20
+    bg.paste(Image.fromarray(np.clip(paper, 0, 255).astype(np.uint8)), (PAGE_X0, PAGE_Y0))
+    d = ImageDraw.Draw(bg)
+    # spiral binding on the left edge
+    for yy in range(PAGE_Y0 + 30, PAGE_Y1 - 20, 44):
+        d.ellipse([PAGE_X0 + 18, yy - 7, PAGE_X0 + 32, yy + 7], fill=(60, 50, 44))
+        d.arc([PAGE_X0 - 30, yy - 16, PAGE_X0 + 34, yy + 14], 150, 350, fill=(55, 55, 60), width=9)
+        d.arc([PAGE_X0 - 30, yy - 17, PAGE_X0 + 34, yy + 12], 160, 330, fill=(190, 192, 200), width=3)
+    bg.save(path)
+
+# ---------- drawing a written item at progress p (0..1) ----------
+_cid = [0]
+def clip_reveal(x, y0, y1, w, p, inner):
+    _cid[0] += 1; c = f"rv{_cid[0]}"
+    return (f'<defs><clipPath id="{c}"><rect x="{x - 30}" y="{y0}" width="{30 + w * p + 6}" height="{y1 - y0}"/></clipPath></defs>'
+            f'<g clip-path="url(#{c})">{inner}</g>')
+
+def draw_item(it, p):
+    if p <= 0:
+        return ""
+    k = it["k"]
+    if k == "t":
+        fam = "Kalam" if it["font"] == "Kalam" else "Caveat"
+        fw = "bold" if it["bold"] or fam == "Caveat" else "normal"
+        inner = (f'<text x="{it["x"]}" y="{it["y"]}" font-family="{fam}" font-weight="{fw}" font-size="{it["size"]}" '
+                 f'fill="{it["color"]}">{esc(it["text"])}</text>')
+        return clip_reveal(it["x"], it["y"] - it["size"] * 1.1, it["y"] + it["size"] * 0.5, it["w"], p, inner)
+    if k == "h":
+        x, y, s = it["x"], it["y"], it["size"]
+        inner = (f'<circle cx="{x + 24}" cy="{y - s * 0.33}" r="27" fill="none" stroke="{it["color"]}" stroke-width="3.5"/>'
+                 f'<text x="{x + 24}" y="{y - s * 0.33 + 13}" text-anchor="middle" font-family="Kalam" font-weight="bold" font-size="36" fill="{it["color"]}">{it["num"]}</text>'
+                 f'<text x="{x + 70}" y="{y}" font-family="Kalam" font-weight="bold" font-size="{s}" fill="{it["color"]}">{esc(it["text"])}</text>')
+        return clip_reveal(x, y - s * 1.2, y + s * 0.5, it["w"], p, inner)
+    if k == "c":
+        x, y, s = it["x"], it["y"], it["size"]
+        mark = ""
+        if it.get("hl"):
+            hx, hw, hc = it["hl"]
+            mark = f'<rect x="{hx:.1f}" y="{y - s * 0.95:.1f}" width="{hw:.1f}" height="{s * 1.15:.1f}" rx="5" fill="{hc}" opacity="0.8"/>'
+        inner = (mark + f'<rect x="{x}" y="{y - s * 0.72}" width="26" height="26" fill="none" stroke="{RED}" stroke-width="3.2"/>'
+                 f'<path d="M{x + 4} {y - s * 0.72 + 13} L{x + 11} {y - s * 0.72 + 21} L{x + 30} {y - s * 0.72 - 4}" fill="none" stroke="{RED}" stroke-width="4" stroke-linecap="round"/>'
+                 f'<text x="{x + 44}" y="{y}" font-family="Kalam" font-size="{s}" fill="{it["color"]}">{esc(it["text"])}</text>')
+        return clip_reveal(x, y - s * 1.2, y + s * 0.5, it["w"], p, inner)
+    if k == "u":
+        x0, x1, y = it["x"], it["x1"], it["y"]
+        pts = " ".join(f"{x0 + (x1 - x0) * i / 40:.1f},{y + 4 * math.sin(i * 0.9):.1f}" for i in range(41))
+        inner = f'<polyline points="{pts}" fill="none" stroke="{it["color"]}" stroke-width="4" stroke-linecap="round"/>'
+        return clip_reveal(x0, y - 20, y + 20, it["w"], p, inner)
+    if k == "hl":
+        return f'<rect x="{it["x"]}" y="{it["y"]}" width="{it["wd"] * p:.1f}" height="{it["ht"]}" fill="{it["color"]}" opacity="0.75" rx="4"/>'
+    if k == "heart":
+        x, y, s = it["x"], it["y"], it["s"]
+        inner = (f'<path transform="translate({x},{y}) scale({s})" d="M30 50 C10 35 0 25 0 14 C0 4 8 -2 16 -2 C23 -2 28 3 30 8 '
+                 f'C32 3 37 -2 44 -2 C52 -2 60 4 60 14 C60 25 50 35 30 50 Z" fill="{RED}" stroke="#8f1414" stroke-width="2"/>')
+        return clip_reveal(x, y - 10, y + 60 * s, it["w"], p, inner)
+    if k == "arrow":
+        x0, y0, x1, y1 = it["x"], it["y"], it["x1"], it["y1"]
+        xe, ye = x0 + (x1 - x0) * p, y0 + (y1 - y0) * p
+        a = math.atan2(y1 - y0, x1 - x0)
+        head = ""
+        if p > 0.95:
+            hx1, hy1 = x1 - 16 * math.cos(a - 0.5), y1 - 16 * math.sin(a - 0.5)
+            hx2, hy2 = x1 - 16 * math.cos(a + 0.5), y1 - 16 * math.sin(a + 0.5)
+            head = f'<path d="M{hx1:.1f} {hy1:.1f} L{x1} {y1} L{hx2:.1f} {hy2:.1f}" fill="none" stroke="{it["color"]}" stroke-width="3.5" stroke-linecap="round"/>'
+        return f'<path d="M{x0} {y0} L{xe:.1f} {ye:.1f}" stroke="{it["color"]}" stroke-width="3.5" stroke-linecap="round"/>' + head
+    return ""
+
+def pen_tip(it, p):
+    """where the pen tip is while writing item `it` at progress p"""
+    k = it["k"]
+    if k == "arrow":
+        return it["x"] + (it["x1"] - it["x"]) * p, it["y"] + (it["y1"] - it["y"]) * p
+    if k == "hl":
+        return it["x"] + it["wd"] * p, it["y"] + it["ht"] * 0.8
+    if k == "heart":
+        return it["x"] + 30 * it["s"], it["y"] + 20 * it["s"]
+    base = it["y"] - (it.get("size", 30) * 0.25)
+    wob = math.sin(p * 60) * it.get("size", 30) * 0.12
+    return it["x"] + 30 + it["w"] * p, base + wob
+
+def hand(tx, ty):
+    """a right hand holding a red pen; the pen tip is at (tx, ty). Flat, warm 'real-ish' shading."""
+    a = math.radians(57)  # pen body points down-right from the tip
+    L = 360
+    ex, ey = tx + L * math.cos(a), ty + L * math.sin(a)
+    ux, uy = math.cos(a), math.sin(a)          # along the pen
+    nx, ny = -uy, ux                           # normal
+    def P(t, n):  # point t px along the pen and n px to its side
+        return tx + ux * t + nx * n, ty + uy * t + ny * n
+    def pts(lst):
+        return " ".join(f"{x:.1f},{y:.1f}" for x, y in (P(t, n) for t, n in lst))
+    skin, shade, line = "#efc4a2", "#d79f7c", "#9c6448"
+    s = ''
+    # sleeve going off the bottom-right edge
+    s += f'<polygon points="{pts([(245, -118), (245, 132), (1400, 170), (1400, -170)])}" fill="#2b3a55" stroke="#1a2436" stroke-width="4"/>'
+    s += f'<polygon points="{pts([(245, -118), (245, 132), (282, 134), (282, -120)])}" fill="#3a4c6e"/>'
+    # back of the hand / palm
+    s += f'<path d="M{P(110, -40)[0]:.1f} {P(110, -40)[1]:.1f} Q{P(150, -150)[0]:.1f} {P(150, -150)[1]:.1f} {P(260, -120)[0]:.1f} {P(260, -120)[1]:.1f} L{P(262, 135)[0]:.1f} {P(262, 135)[1]:.1f} Q{P(150, 150)[0]:.1f} {P(150, 150)[1]:.1f} {P(120, 60)[0]:.1f} {P(120, 60)[1]:.1f} Z" fill="{skin}" stroke="{line}" stroke-width="3"/>'
+    # knuckle creases
+    for t0 in (170, 200, 228):
+        s += f'<path d="M{P(t0, -95)[0]:.1f} {P(t0, -95)[1]:.1f} Q{P(t0 - 10, -110)[0]:.1f} {P(t0 - 10, -110)[1]:.1f} {P(t0 - 22, -100)[0]:.1f} {P(t0 - 22, -100)[1]:.1f}" fill="none" stroke="{shade}" stroke-width="3"/>'
+    # the pen (body, grip, clip, tip)
+    s += f'<polygon points="{pts([(0, 0), (34, -9), (34, 9)])}" fill="#c9c9c9" stroke="#555" stroke-width="2"/>'
+    s += f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="2.5" fill="#222"/>'
+    s += f'<polygon points="{pts([(34, -11), (L, -13), (L, 13), (34, 11)])}" fill="#d62424" stroke="#7a0f0f" stroke-width="2.5"/>'
+    s += f'<polygon points="{pts([(34, -11), (L, -13), (L, -5), (34, -4)])}" fill="#f05a5a" opacity="0.7"/>'
+    s += f'<polygon points="{pts([(34, -11), (95, -12), (95, 12), (34, 11)])}" fill="#2b2b2b" opacity="0.85"/>'
+    s += f'<polygon points="{pts([(L - 120, 12), (L - 10, 12), (L - 10, 20), (L - 110, 20)])}" fill="#f4f4f4" stroke="#888" stroke-width="2"/>'
+    # index finger lying along the top of the pen
+    s += f'<path d="M{P(70, -10)[0]:.1f} {P(70, -10)[1]:.1f} Q{P(62, -40)[0]:.1f} {P(62, -40)[1]:.1f} {P(95, -42)[0]:.1f} {P(95, -42)[1]:.1f} L{P(200, -70)[0]:.1f} {P(200, -70)[1]:.1f} L{P(200, -14)[0]:.1f} {P(200, -14)[1]:.1f} Z" fill="{skin}" stroke="{line}" stroke-width="3"/>'
+    s += f'<path d="M{P(72, -14)[0]:.1f} {P(72, -14)[1]:.1f} Q{P(68, -32)[0]:.1f} {P(68, -32)[1]:.1f} {P(86, -34)[0]:.1f} {P(86, -34)[1]:.1f}" fill="#f7dccb" stroke="{shade}" stroke-width="2"/>'
+    s += f'<path d="M{P(140, -55)[0]:.1f} {P(140, -55)[1]:.1f} L{P(140, -22)[0]:.1f} {P(140, -22)[1]:.1f}" stroke="{shade}" stroke-width="3"/>'
+    # thumb on the other side of the pen
+    s += f'<path d="M{P(85, 14)[0]:.1f} {P(85, 14)[1]:.1f} Q{P(80, 48)[0]:.1f} {P(80, 48)[1]:.1f} {P(120, 58)[0]:.1f} {P(120, 58)[1]:.1f} L{P(210, 80)[0]:.1f} {P(210, 80)[1]:.1f} L{P(200, 16)[0]:.1f} {P(200, 16)[1]:.1f} Z" fill="{skin}" stroke="{line}" stroke-width="3"/>'
+    s += f'<path d="M{P(90, 18)[0]:.1f} {P(90, 18)[1]:.1f} Q{P(88, 38)[0]:.1f} {P(88, 38)[1]:.1f} {P(108, 42)[0]:.1f} {P(108, 42)[1]:.1f}" fill="#f7dccb" stroke="{shade}" stroke-width="2"/>'
+    # middle finger tucked under
+    s += f'<path d="M{P(110, 20)[0]:.1f} {P(110, 20)[1]:.1f} Q{P(100, 0)[0]:.1f} {P(100, 0)[1]:.1f} {P(120, -6)[0]:.1f} {P(120, -6)[1]:.1f}" fill="none" stroke="{line}" stroke-width="3"/>'
+    # soft shadow under the hand
+    shadow = f'<g opacity="0.25" transform="translate(18,26)"><polygon points="{pts([(60, -50), (260, -130), (1400, -170), (1400, 170), (260, 150), (80, 60)])}" fill="#000"/></g>'
+    k = 1.4  # overall hand size, scaled about the pen tip
+    return f'<g transform="translate({tx:.1f},{ty:.1f}) scale({k}) translate({-tx:.1f},{-ty:.1f})">{shadow}{s}</g>'
+
+def hook_box(text, y=1000):
+    lines = text.split("\n")
+    fs = 50
+    wmax = max(len(l) for l in lines) * fs * 0.53
+    bw, bh = min(960, wmax + 70), 30 + len(lines) * fs * 1.18
+    s = f'<rect x="{540 - bw / 2:.0f}" y="{y - bh / 2:.0f}" width="{bw:.0f}" height="{bh:.0f}" rx="18" fill="#0b0b0b" opacity="0.94"/>'
+    for i, l in enumerate(lines):
+        yy = y - bh / 2 + 15 + fs * 0.98 + i * fs * 1.18
+        s += f'<text x="540" y="{yy:.0f}" text-anchor="middle" font-family="Inter" font-weight="bold" font-size="{fs}" fill="#ffffff">{esc(l)}</text>'
+    return s
+
+# ---------- timeline ----------
+def schedule(page, durs):
+    """-> list of (item, t_start, t_end) — items of a scene share its time, longer items get more of it"""
+    out, t = [], 0.0
+    for sc, d in zip(page, durs):
+        items = sc["items"]
+        tot = sum(max(40, it["w"]) for it in items) or 1
+        usable = d * 0.86
+        tt = t + d * 0.04
+        for it in items:
+            dd = usable * max(40, it["w"]) / tot
+            out.append((it, tt, tt + dd)); tt += dd
+        t += d
+    return out
+
+def frame_svg(sched, t, title, bgpath, show_hand=True):
+    s = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{HGT}">'
+    s += f'<image href="file://{bgpath}" x="0" y="0" width="{W}" height="{HGT}"/>'
+    s += f'<text x="{PAGE_X1 - 40}" y="{PAGE_Y1 - 26}" text-anchor="end" font-family="Caveat" font-weight="bold" font-size="34" fill="{GREY}">{SIGN}</text>'
+    # highlighters first (behind ink)
+    tip = None
+    for it, a, b in sched:
+        p = 0 if t < a else 1 if t >= b else (t - a) / (b - a)
+        if it["k"] == "hl":
+            s += draw_item(it, p)
+    for it, a, b in sched:
+        p = 0 if t < a else 1 if t >= b else (t - a) / (b - a)
+        if it["k"] != "hl":
+            s += draw_item(it, p)
+        if p > 0:
+            tip = pen_tip(it, p)
+            if p >= 1:  # resting: lift slightly off the end of what was just written
+                tip = (tip[0] + 10, tip[1] + 18)
+    if show_hand:
+        if tip is None:
+            tip = (620, 760)
+        s += hand(*tip)
+    s += hook_box(title)
+    return s + "</svg>"
+
+# ---------- voice ----------
+TTS = "/home/claude/tts"
+GEMINI_MODEL = "gemini-3.8-flash-tts"
+GEMINI_VOICE = "Charon"
+GEMINI_STYLE = ("Warm, calm, encouraging dad explaining money to his teenage son at the kitchen table. "
+                "Conversational, clear, natural pace, a little smile in the voice. Not salesy.")
+
+def gemini_tts(text, voice=GEMINI_VOICE, style=GEMINI_STYLE):
+    """returns (float32 mono array, sample_rate) or raises"""
+    import urllib.request
+    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+    if not key:
+        raise RuntimeError("no GEMINI_API_KEY")
+    body = {"contents": [{"role": "user", "parts": [{"text": text, "speech_metadata": {"style": style}}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent",
+                                 data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        d = json.load(r)
+    part = d["candidates"][0]["content"]["parts"][0]
+    inl = part.get("inlineData") or part.get("inline_data")
+    raw = base64.b64decode(inl["data"])
+    mime = inl.get("mimeType", inl.get("mime_type", ""))
+    if raw[:4] == b"RIFF":
+        with wave.open(io.BytesIO(raw)) as w:
+            sr, ch, sw = w.getframerate(), w.getnchannels(), w.getsampwidth()
+            a = np.frombuffer(w.readframes(w.getnframes()), np.int16 if sw == 2 else np.int32).astype(np.float32)
+            a = a.reshape(-1, ch).mean(1) / (32768.0 if sw == 2 else 2 ** 31)
+    else:  # headerless 16-bit PCM (rate=NNNN in the mime type, default 24 kHz)
+        sr = 24000
+        for kv in mime.split(";"):
+            if "rate=" in kv:
+                sr = int(kv.split("=")[1])
+        a = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+    # trim leading/trailing silence
+    nz = np.where(np.abs(a) > 0.01)[0]
+    if len(nz):
+        a = a[max(0, nz[0] - int(0.05 * sr)): nz[-1] + int(0.08 * sr)]
+    return a, sr
+
+def kokoro_tts(text, voice="am_michael", speed=1.05):
+    from kokoro_onnx import Kokoro
+    os.makedirs(TTS, exist_ok=True)
+    for f, u in (("kokoro-v1.0.onnx", "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx"),
+                 ("voices-v1.0.bin", "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin")):
+        if not os.path.exists(f"{TTS}/{f}") or os.path.getsize(f"{TTS}/{f}") < 1e6:
+            subprocess.run(["curl", "-sL", "-m", "600", "-o", f"{TTS}/{f}", u], check=True)
+    global _KK
+    try:
+        _KK
+    except NameError:
+        _KK = Kokoro(f"{TTS}/kokoro-v1.0.onnx", f"{TTS}/voices-v1.0.bin")
+    a, sr = _KK.create(text, voice=voice, speed=speed, lang="en-us")
+    return np.asarray(a, np.float32), sr
+
+def voice_lines(lines, prefer="gemini"):
+    """-> (list of arrays at 24 kHz, engine name). Uses Gemini for every line or, if any line fails, Kokoro for all."""
+    def rs(a, sr):
+        if sr == 24000:
+            return a
+        n = int(len(a) * 24000 / sr)
+        return np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype(np.float32)
+    if prefer == "gemini":
+        try:
+            out = [rs(*gemini_tts(l)) for l in lines]
+            return out, f"gemini ({GEMINI_MODEL}, voice {GEMINI_VOICE})"
+        except Exception as e:
+            print("Gemini TTS unavailable, falling back to Kokoro:", repr(e)[:300])
+    return [rs(*kokoro_tts(l)) for l in lines], "kokoro (am_michael)"
+
+# ---------- build ----------
+def build(page, title, out_mp4, work, gap=0.5, fps=24):
+    import soundfile as sf
+    install_fonts()
+    shutil.rmtree(work, ignore_errors=True); os.makedirs(work)
+    auds, engine = voice_lines([sc["line"] for sc in page])
+    durs, segs = [], []
+    for i, a in enumerate(auds):
+        d = round((len(a) / 24000 + (gap if i < len(auds) - 1 else 1.2)) * fps) / fps
+        seg = np.zeros(int(round(d * 24000)), np.float32); seg[:len(a)] = a[:len(seg)]
+        durs.append(d); segs.append(seg)
+    a = np.concatenate(segs); a = a / (np.abs(a).max() + 1e-9) * 0.9
+    sf.write(f"{work}/vo.wav", a, 24000)
+    bg = f"{work}/bg.png"; make_background(bg)
+    sched = schedule(page, durs)
+    total = sum(durs); n = int(round(total * fps))
+    for f in range(n):
+        open(f"{work}/f{f:05d}.svg", "w").write(frame_svg(sched, f / fps, title, bg))
+    subprocess.run(f"cd {work} && ls f*.svg | xargs -P 8 -I{{}} sh -c 'rsvg-convert -w {W} \"$1\" -o \"${{1%.svg}}.png\" && rm \"$1\"' _ {{}}", shell=True, check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(fps), "-i", f"{work}/f%05d.png", "-i", f"{work}/vo.wav",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                    "-ar", "48000", "-shortest", out_mp4], check=True)
+    print("seconds", round(total, 2), "voice:", engine, "->", out_mp4)
+    return total, engine
+
+def stills(page, title, outdir, times=None):
+    """renders the finished page (and a mid-write frame) for review, without voice: assumes 4 s per scene"""
+    install_fonts(); os.makedirs(outdir, exist_ok=True)
+    bg = f"{outdir}/bg.png"; make_background(bg)
+    durs = [4.0] * len(page); sched = schedule(page, durs)
+    times = times or [1.5, sum(durs) * 0.45, sum(durs) - 0.01]
+    for i, t in enumerate(times):
+        p = f"{outdir}/st{i}.svg"; open(p, "w").write(frame_svg(sched, t, title, bg))
+        subprocess.run(["rsvg-convert", "-w", "540", p, "-o", p[:-4] + ".png"], check=True)
