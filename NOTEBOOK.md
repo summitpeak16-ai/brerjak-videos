@@ -70,4 +70,7 @@ a dad helping his son with homework: just a notebook, a hand and a pen.
 - Gemini key: saved as a Claude Code NETWORK SECRET on the Default environment — `GEMINI_API_KEY` reads empty, the proxy adds
   the real key to requests to generativelanguage.googleapis.com. nb_lib.gemini_tts sends a placeholder key for that reason.
   (gemini-flash-lite-latest answered a test in the user's new session; gemini-flash-latest gave a temporary 503.)
+- Voice engine (NB_VOICE env, default chatterbox): Chatterbox (local, free, MIT) -> Gemini -> Kokoro fallback chain.
+  `pip install --break-system-packages chatterbox-tts` (~9 min, pulls torch). ~9x slower than real time on CPU
+  (n01 voice took ~8 min). Put a 10-20 s clean recording of the user at pipeline/notebook/assets/voice.wav to clone his voice.
 - Setup in a fresh session: `sh setup.sh`; `pip install --break-system-packages kokoro-onnx soundfile`; fonts install themselves.

@@ -374,7 +374,43 @@ def kokoro_tts(text, voice="am_michael", speed=1.05):
     a, sr = _KK.create(text, voice=voice, speed=speed, lang="en-us")
     return np.asarray(a, np.float32), sr
 
-def voice_lines(lines, prefer="gemini"):
+_CB = [None]
+CB_VOICE = os.path.join(HERE, "assets", "voice.wav")  # optional ~15 s sample of the user's voice to clone
+def chatterbox_tts(text, exaggeration=0.45, cfg_weight=0.5):
+    """Chatterbox (Resemble AI, MIT licence), local and free. Clones assets/voice.wav if present."""
+    import torch
+    from chatterbox.tts import ChatterboxTTS
+    if _CB[0] is None:
+        torch.set_num_threads(max(1, os.cpu_count() or 1))
+        _CB[0] = ChatterboxTTS.from_pretrained(device="cpu")
+    m = _CB[0]
+    kw = dict(exaggeration=exaggeration, cfg_weight=cfg_weight)
+    if os.path.exists(CB_VOICE):
+        kw["audio_prompt_path"] = CB_VOICE
+    w = m.generate(text, **kw)
+    a = w.squeeze(0).cpu().numpy().astype(np.float32)
+    nz = np.where(np.abs(a) > 0.01)[0]
+    if len(nz):
+        a = a[max(0, nz[0] - int(0.05 * m.sr)): nz[-1] + int(0.08 * m.sr)]
+    return a, m.sr
+
+VOICE_ENGINE = os.environ.get("NB_VOICE", "chatterbox")  # chatterbox | gemini | kokoro
+def voice_lines(lines, prefer=None):
+    prefer = prefer or VOICE_ENGINE
+    if prefer == "chatterbox":
+        try:
+            def rs(a, sr):
+                if sr == 24000: return a
+                n = int(len(a) * 24000 / sr)
+                return np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype(np.float32)
+            out = [rs(*chatterbox_tts(l)) for l in lines]
+            return out, "chatterbox" + (" (cloned voice)" if os.path.exists(CB_VOICE) else " (default voice)")
+        except Exception as e:
+            print("Chatterbox failed, trying Gemini then Kokoro:", repr(e)[:300])
+            prefer = "gemini"
+    return _voice_lines_gk(lines, prefer)
+
+def _voice_lines_gk(lines, prefer="gemini"):
     """-> (list of arrays at 24 kHz, engine name). Uses Gemini for every line or, if any line fails, Kokoro for all."""
     def rs(a, sr):
         if sr == 24000:
