@@ -328,9 +328,9 @@ GEMINI_STYLE = ("Warm, calm, encouraging dad explaining money to his teenage son
 def gemini_tts(text, voice=GEMINI_VOICE, style=GEMINI_STYLE):
     """returns (float32 mono array, sample_rate) or raises"""
     import urllib.request
-    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-    if not key:
-        raise RuntimeError("no GEMINI_API_KEY")
+    # The key is a Claude Code *network secret*: the environment's proxy adds the real key to requests to
+    # generativelanguage.googleapis.com, so the variable may be empty or a placeholder here. Send whatever we have.
+    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or "placeholder"
     body = {"contents": [{"role": "user", "parts": [{"text": text, "speech_metadata": {"style": style}}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}

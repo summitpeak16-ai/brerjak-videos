@@ -67,4 +67,7 @@ a dad helping his son with homework: just a notebook, a hand and a pen.
 - The user still has to approve switching the nightly scheduled task (trig_01Kpg2ewf3oH8dAFMP3WjiwE) from the old
   "money" Shorts (MONEY.md) to these notebook Shorts with the Gemini voice. Not switched yet.
 - Open questions for the user: named product picks (the reference names banks/funds) vs generic; target length (~80 s ok?).
+- Gemini key: saved as a Claude Code NETWORK SECRET on the Default environment — `GEMINI_API_KEY` reads empty, the proxy adds
+  the real key to requests to generativelanguage.googleapis.com. nb_lib.gemini_tts sends a placeholder key for that reason.
+  (gemini-flash-lite-latest answered a test in the user's new session; gemini-flash-latest gave a temporary 503.)
 - Setup in a fresh session: `sh setup.sh`; `pip install --break-system-packages kokoro-onnx soundfile`; fonts install themselves.
