@@ -57,6 +57,9 @@ a dad helping his son with homework: just a notebook, a hand and a pen.
 28. Money Moves for Your First Job
 29. Renting vs Buying: The Real Math
 30. How Much House Can You Actually Afford?
+31. Sinking Funds: Stop Big Bills From Surprising You
+32. What Is a Credit Utilization Ratio? (Keep It Low)
+33. Traditional IRA vs Roth IRA: Pay Tax Now or Later?
 
 ## Rendering (v2, cinematic) — use build_point2 / stills_point2
 - Background = assets/bg_blender.png + assets/lightmap.png, rendered ONCE with Blender (pip `bpy`, Cycles, CPU):
@@ -91,3 +94,4 @@ a dad helping his son with homework: just a notebook, a hand and a pen.
 
 ## Log
 - n01 — 2026-12-27 — Roth IRA Explained Simply (2027) 📝💵 #finance #money #success (READY, not yet posted)
+- n02 — 2026-12-28 — How To Buy A House (Beginner Steps) 📝💵 #finance #money #success (READY, not yet posted)

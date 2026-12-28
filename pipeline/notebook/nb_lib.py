@@ -510,7 +510,7 @@ def draw_item2(it):
                 f'<text x="{x + 34}" y="{y}" font-family="Kalam" font-size="{s}" fill="{it["color"]}">{esc(it["text"])}</text>')
     if k == "sec":
         x, y, s, c = it["x"], it["y"], it["size"], it["color"]
-        wtx = tw(it["text"], s)
+        wtx = tw(it["text"], s) + 1.2 * len(it["text"])  # letter-spacing=2
         return (f'<circle cx="{x + 24}" cy="{y - s * 0.33:.1f}" r="25" fill="none" stroke="{c}" stroke-width="3"/>'
                 f'<text x="{x + 24}" y="{y - s * 0.33 + 12:.1f}" text-anchor="middle" font-family="Kalam" font-size="34" fill="{c}">{it["num"]}</text>'
                 f'<text x="{x + 64}" y="{y}" font-family="Kalam" font-size="{s}" letter-spacing="2" fill="{c}">{esc(it["text"])}</text>'
