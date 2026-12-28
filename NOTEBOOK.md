@@ -66,6 +66,12 @@ a dad helping his son with homework: just a notebook, a hand and a pen.
 - Motion: moving soft shadow (grows/fades when the hand lifts), tilt by position, pen tap on landing, motion blur on fast
   moves, handheld camera drift, 24 fps, frames rendered in parallel. ~3-4 min for frames + voice time.
 
+- Arm (v3): articulated. assets/make_arm_parts.py -> hand_part.png (real hand + pen, pivots at the wrist) + sleeve;
+  nb_lib.arm_pose: elbow fixed off-screen bottom-right (slight drift), forearm (sleeve drawn per frame) aims at the
+  elbow, wrist bends 0.62x the forearm swing, micro hover motion, tap on landing. Chatterbox lines cached per text.
+- A full 3D Blender hand was evaluated and rejected: no realistic rigged hand model available, a scripted one looks
+  like a mannequin, and Cycles on this 2-core CPU is ~10-20 s/frame (hours per Short).
+
 ## Status / handoff (2026-12-27)
 - Sample n01 (Roth IRA) built in point mode: pipeline/notebook/n01_roth_ira.py -> /home/claude/short/notebook/n01-roth-ira.mp4 (~80 s).
   So far voiced with Kokoro only, because the session that built it started before GEMINI_API_KEY was added.

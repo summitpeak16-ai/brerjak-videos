@@ -403,7 +403,15 @@ def voice_lines(lines, prefer=None):
                 if sr == 24000: return a
                 n = int(len(a) * 24000 / sr)
                 return np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype(np.float32)
-            out = [rs(*chatterbox_tts(l)) for l in lines]
+            import hashlib
+            cache = os.path.join(TTS, "cb_cache"); os.makedirs(cache, exist_ok=True)
+            out = []
+            for l in lines:  # cache each line so re-renders of the same script skip the slow voice step
+                p = os.path.join(cache, hashlib.md5((l + str(os.path.exists(CB_VOICE))).encode()).hexdigest() + ".npy")
+                if os.path.exists(p):
+                    out.append(np.load(p))
+                else:
+                    v = rs(*chatterbox_tts(l)); np.save(p, v); out.append(v)
             return out, "chatterbox" + (" (cloned voice)" if os.path.exists(CB_VOICE) else " (default voice)")
         except Exception as e:
             print("Chatterbox failed, trying Gemini then Kokoro:", repr(e)[:300])
@@ -841,3 +849,105 @@ def stills_point2(page, title, outdir, times=(1.0, 6.0, 15.0, 28.0)):
     for i, t in enumerate(times):
         _frame_v2((t, 24, outdir, sum(durs), durs[0]))
         os.replace(f"{outdir}/f{int(round(t * 24)):05d}.png", f"{outdir}/v{i}.png")
+
+# =====================================================================================================
+# ARTICULATED ARM: the hand (real photo, assets/hand_part.png) pivots at the wrist; the forearm (sleeve) is drawn
+# every frame from the wrist to a fixed elbow off-screen bottom-right, so the arm swings and bends like a real one
+# instead of a picture sliding around. Built by assets/make_arm_parts.py.
+# =====================================================================================================
+HAND_PART = os.path.join(ASSETS, "hand_part.png")
+HP_TIP, HP_WRIST, WRIST_W = (216.6, 565.8), (641.7, 981.0), 231.3
+ELBOW = (1230.0, 2330.0)
+_HP = {}
+def _hp_variant(a):
+    k = round(a * 2) / 2
+    if k not in _HP:
+        from PIL import ImageFilter
+        im = Image.open(HAND_PART).convert("RGBA")
+        r = im.rotate(k, resample=Image.BICUBIC, center=HP_TIP)
+        sh = r.split()[3].filter(ImageFilter.GaussianBlur(16))
+        _HP[k] = (r, sh)
+    return _HP[k]
+
+def _rot(v, a_deg):
+    """rotate a y-down vector by a_deg counter-clockwise (as seen on screen), like PIL.Image.rotate"""
+    a = math.radians(a_deg); x, y = v
+    return (x * math.cos(a) + y * math.sin(a), -x * math.sin(a) + y * math.cos(a))
+
+def _vis_angle(dx, dy):
+    return math.degrees(math.atan2(-dy, dx))
+
+def arm_pose(tip, t, lift):
+    """-> (hand_angle, wrist_xy, elbow_xy)"""
+    E = (ELBOW[0] + 14 * math.sin(t * 0.47), ELBOW[1] + 10 * math.sin(t * 0.39 + 0.7))
+    v0 = (HP_WRIST[0] - HP_TIP[0], HP_WRIST[1] - HP_TIP[1])
+    # rest: forearm angle when the tip is mid-page and the hand is unrotated
+    T0 = (560.0, 820.0)
+    W0 = (T0[0] + v0[0], T0[1] + v0[1]); psi0 = _vis_angle(E[0] - W0[0], E[1] - W0[1])
+    a = 0.0
+    for _ in range(4):
+        rv = _rot(v0, a); Wr = (tip[0] + rv[0], tip[1] + rv[1])
+        psi = _vis_angle(E[0] - Wr[0], E[1] - Wr[1])
+        a = 0.62 * (psi - psi0) + 1.1 * math.sin(t * 2.1) * (1 - lift) + 3.0 * lift
+    rv = _rot(v0, a)
+    return a, (tip[0] + rv[0], tip[1] + rv[1]), E
+
+def sleeve_layer(Wp, E):
+    """RGBA crop + offset of a shaded sweater sleeve from the wrist Wp to past the elbow E (cuff at the wrist)"""
+    dx, dy = E[0] - Wp[0], E[1] - Wp[1]; L = math.hypot(dx, dy) + 400
+    ux, uy = dx / math.hypot(dx, dy), dy / math.hypot(dx, dy); nx, ny = -uy, ux
+    hw0 = WRIST_W / 2 + 17
+    ends = [(Wp[0] + nx * s * (hw0 + 10), Wp[1] + ny * s * (hw0 + 10)) for s in (-1, 1)] + \
+           [(Wp[0] + ux * L + nx * s * (hw0 + 0.05 * L + 10), Wp[1] + uy * L + ny * s * (hw0 + 0.05 * L + 10)) for s in (-1, 1)]
+    x0 = int(max(0, min(p[0] for p in ends))); x1 = int(min(W, max(p[0] for p in ends)) + 1)
+    y0 = int(max(0, min(p[1] for p in ends))); y1 = int(min(HGT, max(p[1] for p in ends)) + 1)
+    if x1 <= x0 or y1 <= y0:
+        return None, 0, 0
+    yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+    rx, ry = xx - Wp[0], yy - Wp[1]
+    s = rx * ux + ry * uy            # along the forearm
+    q = rx * nx + ry * ny            # across
+    hw = hw0 + 0.05 * np.clip(s, 0, None)
+    tt = q / hw
+    top = 8 * tt ** 2
+    inside = (np.abs(tt) < 1) & (s >= top)
+    shade = 0.62 + 0.38 * np.sqrt(np.clip(1 - tt ** 2, 0, 1))
+    cuff = s < 52
+    col = np.where(cuff[..., None], np.array([236, 236, 232], np.float32), np.array([34, 86, 62], np.float32)) * shade[..., None]
+    col[((q % 7) < 1.5) & cuff] *= 0.88
+    for f0 in (260, 520, 900):
+        col *= (1 - np.exp(-((s - f0 - 30 * tt) / 18) ** 2) * 0.10)[..., None]
+    edge = np.clip((1 - np.abs(tt)) * hw / 2.5, 0, 1) * np.clip((s - top) / 1.5, 0, 1)
+    rgba = np.dstack([np.clip(col, 0, 255), np.where(inside, edge * 255, 0)]).astype(np.uint8)
+    return Image.fromarray(rgba, "RGBA"), x0, y0
+
+def _comp_arm(fr, tip, lift, t):
+    from PIL import ImageFilter
+    a, Wp, E = arm_pose(tip, t, lift)
+    r, hsh = _hp_variant(a)
+    sl, sx, sy = sleeve_layer(Wp, E)
+    dx, dy = 16 + 34 * lift, 22 + 46 * lift
+    op = 0.40 - 0.14 * lift
+    # shadows first
+    if sl is not None:
+        small = sl.split()[3].resize((max(1, sl.size[0] // 4), max(1, sl.size[1] // 4))).filter(ImageFilter.GaussianBlur(4)).resize(sl.size)
+        s_img = Image.new("RGBA", sl.size, (20, 12, 6, 0)); s_img.putalpha(small.point(lambda v: int(v * op)))
+        _paste_any_xy(fr, s_img, sx + dx, sy + dy)
+    h_img = Image.new("RGBA", r.size, (20, 12, 6, 0)); h_img.putalpha(hsh.point(lambda v: int(v * op)))
+    _paste_any_xy(fr, h_img, tip[0] - HP_TIP[0] + dx, tip[1] - HP_TIP[1] + dy)
+    # hand, then the sleeve over the wrist
+    _paste_any_xy(fr, r, tip[0] - HP_TIP[0], tip[1] - HP_TIP[1])
+    if sl is not None:
+        fr.alpha_composite(sl, (sx, sy))
+
+USE_ARM = os.path.exists(HAND_PART)
+_old_comp_hand = _comp_hand
+def _comp_hand(fr, tip, angle, lift, t=None):
+    if USE_ARM:
+        return _comp_arm(fr, tip, lift, _CUR_T[0] if t is None else t)
+    return _old_comp_hand(fr, tip, angle, lift)
+_CUR_T = [0.0]
+_old_frame_v2 = _frame_v2
+def _frame_v2(args):
+    _CUR_T[0] = args[0]
+    return _old_frame_v2(args)
