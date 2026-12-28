@@ -88,3 +88,6 @@ a dad helping his son with homework: just a notebook, a hand and a pen.
   `pip install --break-system-packages chatterbox-tts` (~9 min, pulls torch). ~9x slower than real time on CPU
   (n01 voice took ~8 min). Put a 10-20 s clean recording of the user at pipeline/notebook/assets/voice.wav to clone his voice.
 - Setup in a fresh session: `sh setup.sh`; `pip install --break-system-packages kokoro-onnx soundfile`; fonts install themselves.
+
+## Log
+- n01 — 2026-12-27 — Roth IRA Explained Simply (2027) 📝💵 #finance #money #success (READY, not yet posted)
