@@ -25,3 +25,46 @@ a dad helping his son with homework: just a notebook, a hand and a pen.
 - Voice: Gemini 3.8 Flash TTS (warm dad style) when GEMINI_API_KEY is set, else Kokoro am_michael.
 - Rules: every figure checked that day (IRS limits etc.), math checked in code and shown in the docstring;
   generic picks (no brand/ticker endorsements unless the user asks); footer "Educational, not financial advice."
+
+## Topic backlog (take the first unused; log what was made below)
+1. How to Buy a House (Beginner Steps)
+2. From $30K to $100K With Index Funds (no stock picking)
+3. How to Know When to Invest in the Stock Market
+4. The Stock Market Will Make Me a Millionaire: What I Check First
+5. Roth IRA vs Roth 401(k): Which One Should You Use?
+6. 4 Baby Steps to Financial Freedom
+7. 4 Bank Accounts You Need in 2027
+8. 401(k) Explained in Simple Steps (2027 limit $25,500, IRS IR-2026-136)
+9. How to Start Investing With Just $50
+10. Things to Do Before Spending Your Paycheck
+11. Roth IRA Explained in Simple Steps (sample n01 exists)
+12. Debit Card vs Credit Card: When to Use Each
+13. High-Yield Savings Accounts Explained
+14. The Emergency Fund: How Much and Where to Keep It
+15. Paycheck Rules That Changed My Finances (50/30/20)
+16. How Credit Scores Actually Work
+17. Pay Off Debt: Avalanche vs Snowball
+18. Why Credit Card Interest Is So Dangerous (avg APR 24.00% Dec 2026, LendingTree)
+19. Should You Overpay Your Mortgage or Invest?
+20. How to Read Your Pay Stub
+21. What Is an Index Fund? (Explained Simply)
+22. ETFs vs Mutual Funds
+23. Compound Interest: Why Starting at 20 Beats 30
+24. Dollar-Cost Averaging Explained
+25. The Stock Market Is Crashing… Should You Sell Everything?
+26. Retiring With $1M as a 9-5 Employee
+27. The Easiest Ways to Make Your Kids Rich
+28. Money Moves for Your First Job
+29. Renting vs Buying: The Real Math
+30. How Much House Can You Actually Afford?
+
+## Status / handoff (2026-12-27)
+- Sample n01 (Roth IRA) built in point mode: pipeline/notebook/n01_roth_ira.py -> /home/claude/short/notebook/n01-roth-ira.mp4 (~80 s).
+  So far voiced with Kokoro only, because the session that built it started before GEMINI_API_KEY was added.
+- NEXT: re-render n01 with the Gemini voice (`cd pipeline/notebook && python3 n01_roth_ira.py`; the log line must say
+  "voice: gemini ..."), check it, send it to the user. Fix nb_lib.gemini_tts if the API call shape is wrong
+  (model gemini-3.8-flash-tts; style goes in speech_metadata.style; output is WAV).
+- The user still has to approve switching the nightly scheduled task (trig_01Kpg2ewf3oH8dAFMP3WjiwE) from the old
+  "money" Shorts (MONEY.md) to these notebook Shorts with the Gemini voice. Not switched yet.
+- Open questions for the user: named product picks (the reference names banks/funds) vs generic; target length (~80 s ok?).
+- Setup in a fresh session: `sh setup.sh`; `pip install --break-system-packages kokoro-onnx soundfile`; fonts install themselves.
