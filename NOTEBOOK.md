@@ -94,4 +94,4 @@ a dad helping his son with homework: just a notebook, a hand and a pen.
 
 ## Log
 - n01 — 2026-12-27 — Roth IRA Explained Simply (2027) 📝💵 #finance #money #success (READY, not yet posted)
-- n02 — 2026-12-28 — How To Buy A House (Beginner Steps) 📝💵 #finance #money #success (READY, not yet posted)
+- n02 — 2026-12-28 — How To Buy A House (Beginner Steps) 📝💵 #finance #money #success (posted https://youtube.com/shorts/a3JYe9DniWk)
