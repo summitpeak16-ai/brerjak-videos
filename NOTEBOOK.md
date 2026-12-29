@@ -60,6 +60,9 @@ a dad helping his son with homework: just a notebook, a hand and a pen.
 31. Sinking Funds: Stop Big Bills From Surprising You
 32. What Is a Credit Utilization Ratio? (Keep It Low)
 33. Traditional IRA vs Roth IRA: Pay Tax Now or Later?
+34. What Is an HSA? The Triple Tax Advantage
+35. Your 401(k) Match Is Free Money (Don't Leave It)
+36. Car Buying: The 20/4/10 Rule Explained
 
 ## Rendering (v2, cinematic) — use build_point2 / stills_point2
 - Background = assets/bg_blender.png + assets/lightmap.png, rendered ONCE with Blender (pip `bpy`, Cycles, CPU):
@@ -95,3 +98,4 @@ a dad helping his son with homework: just a notebook, a hand and a pen.
 ## Log
 - n01 — 2026-12-27 — Roth IRA Explained Simply (2027) 📝💵 #finance #money #success (READY, not yet posted)
 - n02 — 2026-12-28 — How To Buy A House (Beginner Steps) 📝💵 #finance #money #success (posted https://youtube.com/shorts/a3JYe9DniWk)
+- n03 — 2026-12-29 — $30K to $100K With Index Funds (No Stock Picking) 📝💵 #finance #money #success (READY, not yet posted)
