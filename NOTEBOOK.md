@@ -106,4 +106,4 @@ a dad helping his son with homework: just a notebook, a hand and a pen.
 - n02 — 2026-12-28 — How To Buy A House (Beginner Steps) 📝💵 #finance #money #success (posted https://youtube.com/shorts/a3JYe9DniWk)
 - n03 — 2026-12-29 — $30K to $100K With Index Funds (No Stock Picking) 📝💵 #finance #money #success (posted https://youtube.com/shorts/JFWn8NtM0lc)
 - n04 — 2026-12-30 — How To Know When To Invest In Stocks (4 Checks) 📝💵 #finance #money #success (posted https://youtube.com/shorts/aHCIZgVpYXw)
-- n05 — 2026-12-31 — Can The Stock Market Make You A Millionaire? (The Math) 📝💵 #finance #money #success (READY, not yet posted)
+- n05 — 2026-12-31 — Can The Stock Market Make You A Millionaire? (The Math) 📝💵 #finance #money #success (posted https://youtube.com/shorts/M4DaYxJCoUw)
