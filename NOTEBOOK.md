@@ -69,6 +69,9 @@ a dad helping his son with homework: just a notebook, a hand and a pen.
 40. What Is a Brokerage Account? (Explained Simply)
 41. Expense Ratios: The Tiny Fee That Costs You Thousands
 42. Required Minimum Distributions (RMDs) Explained
+43. What Is a 529 Plan? (Saving for College)
+44. Backdoor Roth IRA Explained Simply
+45. Emergency Fund or Investing First? The Order
 
 ## Rendering (v2, cinematic) — use build_point2 / stills_point2
 - Background = assets/bg_blender.png + assets/lightmap.png, rendered ONCE with Blender (pip `bpy`, Cycles, CPU):
@@ -107,3 +110,4 @@ a dad helping his son with homework: just a notebook, a hand and a pen.
 - n03 — 2026-12-29 — $30K to $100K With Index Funds (No Stock Picking) 📝💵 #finance #money #success (posted https://youtube.com/shorts/JFWn8NtM0lc)
 - n04 — 2026-12-30 — How To Know When To Invest In Stocks (4 Checks) 📝💵 #finance #money #success (posted https://youtube.com/shorts/aHCIZgVpYXw)
 - n05 — 2026-12-31 — Can The Stock Market Make You A Millionaire? (The Math) 📝💵 #finance #money #success (posted https://youtube.com/shorts/M4DaYxJCoUw)
+- n06 — 2027-01-01 — Roth IRA vs Roth 401(k): Which One To Use (2027) 📝💵 #finance #money #success (READY, not yet posted)
