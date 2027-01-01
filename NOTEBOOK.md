@@ -110,4 +110,4 @@ a dad helping his son with homework: just a notebook, a hand and a pen.
 - n03 — 2026-12-29 — $30K to $100K With Index Funds (No Stock Picking) 📝💵 #finance #money #success (posted https://youtube.com/shorts/JFWn8NtM0lc)
 - n04 — 2026-12-30 — How To Know When To Invest In Stocks (4 Checks) 📝💵 #finance #money #success (posted https://youtube.com/shorts/aHCIZgVpYXw)
 - n05 — 2026-12-31 — Can The Stock Market Make You A Millionaire? (The Math) 📝💵 #finance #money #success (posted https://youtube.com/shorts/M4DaYxJCoUw)
-- n06 — 2027-01-01 — Roth IRA vs Roth 401(k): Which One To Use (2027) 📝💵 #finance #money #success (READY, not yet posted)
+- n06 — 2027-01-01 — Roth IRA vs Roth 401(k): Which One To Use (2027) 📝💵 #finance #money #success (posted https://youtube.com/shorts/z7YBKXtxWXc)
