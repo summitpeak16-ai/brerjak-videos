@@ -72,6 +72,9 @@ a dad helping his son with homework: just a notebook, a hand and a pen.
 43. What Is a 529 Plan? (Saving for College)
 44. Backdoor Roth IRA Explained Simply
 45. Emergency Fund or Investing First? The Order
+46. Net Worth Explained: The One Number to Track
+47. How to Negotiate Your First Salary (Why $5K Matters)
+48. Bills You Can Lower With One Phone Call
 
 ## Rendering (v2, cinematic) — use build_point2 / stills_point2
 - Background = assets/bg_blender.png + assets/lightmap.png, rendered ONCE with Blender (pip `bpy`, Cycles, CPU):
@@ -111,3 +114,4 @@ a dad helping his son with homework: just a notebook, a hand and a pen.
 - n04 — 2026-12-30 — How To Know When To Invest In Stocks (4 Checks) 📝💵 #finance #money #success (posted https://youtube.com/shorts/aHCIZgVpYXw)
 - n05 — 2026-12-31 — Can The Stock Market Make You A Millionaire? (The Math) 📝💵 #finance #money #success (posted https://youtube.com/shorts/M4DaYxJCoUw)
 - n06 — 2027-01-01 — Roth IRA vs Roth 401(k): Which One To Use (2027) 📝💵 #finance #money #success (posted https://youtube.com/shorts/z7YBKXtxWXc)
+- n07 — 2027-01-02 — 4 Baby Steps To Financial Freedom (In Order) 📝💵 #finance #money #success (READY, not yet posted)
