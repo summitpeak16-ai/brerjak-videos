@@ -114,4 +114,4 @@ a dad helping his son with homework: just a notebook, a hand and a pen.
 - n04 — 2026-12-30 — How To Know When To Invest In Stocks (4 Checks) 📝💵 #finance #money #success (posted https://youtube.com/shorts/aHCIZgVpYXw)
 - n05 — 2026-12-31 — Can The Stock Market Make You A Millionaire? (The Math) 📝💵 #finance #money #success (posted https://youtube.com/shorts/M4DaYxJCoUw)
 - n06 — 2027-01-01 — Roth IRA vs Roth 401(k): Which One To Use (2027) 📝💵 #finance #money #success (posted https://youtube.com/shorts/z7YBKXtxWXc)
-- n07 — 2027-01-02 — 4 Baby Steps To Financial Freedom (In Order) 📝💵 #finance #money #success (READY, not yet posted)
+- n07 — 2027-01-02 — 4 Baby Steps To Financial Freedom (In Order) 📝💵 #finance #money #success (posted https://youtube.com/shorts/vr7Rd3A96oU)
